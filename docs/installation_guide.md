@@ -6,6 +6,18 @@ For discovery, copy the seven sibling folders into the host's user skill directo
 Use `~/.agents/skills` for Codex, `~/.claude/skills` for Claude Code or `~/.copilot/skills` for Copilot.
 Check for existing folders before copying. Keep local customizations and review any name collisions.
 
+From the extracted package or repository, run the command for your host.
+
+```sh
+python install.py codex
+python install.py claude
+python install.py copilot
+```
+
+Use `python install.py codex --check` to verify a copy. Replace codex with the selected host.
+The installer leaves differing folders untouched. Use `--destination PATH` for a custom skills
+directory. Restart the host after installation. The installer copies skills only.
+
 From the repository root, use a Python virtual environment with your MCUXpresso SDK dependencies.
 Install the additional packages and run the tool checks.
 
