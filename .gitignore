@@ -6,3 +6,4 @@ SDK/
 fpoc_config.json
 target_board_docs/
 requirements/
+dist/

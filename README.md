@@ -6,7 +6,8 @@ build the project and track each feature through functional acceptance.
 
 **This local adaptation of Board Migrator 1.0.0 includes NXP proprietary software.**
 See [LICENSE.txt](LICENSE.txt) and [the AI addendum](LICENSE_ADDENDUM.txt).
-The supplied SPDX file describes the upstream package.
+The supplied SPDX file describes the upstream package. The [release build](docs/release.md)
+adds an SPDX inventory of the adaptation and SHA-256 checksums.
 
 ## Start a demonstration
 
@@ -44,5 +45,8 @@ results, evidence and sign-off. Unavailable hardware stays **pending** in the fi
 
 See the [walkthrough](docs/getting_started.md), [architecture](docs/ARCHITECTURE.md),
 [phase sequence](skills/fpoc/references/phases.md) and [resume instructions](docs/JOURNAL_AND_MEMORY.md).
+
+For a console demonstration on the FRDM-MCXN947 or RT1170 EVKB see the
+[hardware pilot](docs/hardware_pilot.md).
 
 Run repository tests with `python -m unittest discover -s tests -v` after installing the Python dependencies.
