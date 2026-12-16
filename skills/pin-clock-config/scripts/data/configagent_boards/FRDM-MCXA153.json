@@ -1,0 +1,28 @@
+{
+  "board": "FRDM-MCXA153",
+  "default_soc": "MCXA153VLH",
+  "compatible_soc": [
+    "MCXA132VFM",
+    "MCXA132VFT",
+    "MCXA132VLF",
+    "MCXA133VFM",
+    "MCXA133VFT",
+    "MCXA133VLF",
+    "MCXA142VFM",
+    "MCXA142VFT",
+    "MCXA142VLF",
+    "MCXA142VLH",
+    "MCXA143VFM",
+    "MCXA143VFT",
+    "MCXA143VLF",
+    "MCXA143VLH",
+    "MCXA152VFM",
+    "MCXA152VFT",
+    "MCXA152VLF",
+    "MCXA152VLH",
+    "MCXA153VFM",
+    "MCXA153VFT",
+    "MCXA153VLF",
+    "MCXA153VLH"
+  ]
+}

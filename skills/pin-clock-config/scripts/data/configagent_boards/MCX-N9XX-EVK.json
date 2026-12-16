@@ -1,0 +1,14 @@
+{
+  "board": "MCX-N9XX-EVK",
+  "default_soc": "MCXN947VDFT",
+  "compatible_soc": [
+    "MCXN946VAB",
+    "MCXN946VDFT",
+    "MCXN946VKLT",
+    "MCXN946VPBT",
+    "MCXN947VAB",
+    "MCXN947VDFT",
+    "MCXN947VKLT",
+    "MCXN947VPBT"
+  ]
+}

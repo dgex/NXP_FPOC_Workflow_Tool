@@ -1,0 +1,14 @@
+{
+  "board": "FRDM-MCXE247",
+  "default_soc": "MCXE247VLQ",
+  "compatible_soc": [
+    "MCXE245VLF",
+    "MCXE245VLH",
+    "MCXE245VLL",
+    "MCXE246VLH",
+    "MCXE246VLL",
+    "MCXE246VLQ",
+    "MCXE247VLL",
+    "MCXE247VLQ"
+  ]
+}

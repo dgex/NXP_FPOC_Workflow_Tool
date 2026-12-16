@@ -1,0 +1,18 @@
+{
+  "board": "FRDM-MCXC242",
+  "default_soc": "MCXC242VLH",
+  "compatible_soc": [
+    "MCXC141VFM",
+    "MCXC141VLH",
+    "MCXC142VFM",
+    "MCXC143VFM",
+    "MCXC143VFT",
+    "MCXC144VFM",
+    "MCXC144VFT",
+    "MCXC242VFM",
+    "MCXC242VLH",
+    "MCXC243VFT",
+    "MCXC244VFM",
+    "MCXC244VFT"
+  ]
+}

@@ -1,0 +1,647 @@
+[
+  {
+    "pin_num": "1",
+    "pin_signal": "PTE0/CLKOUT32K/SPI1_MISO/LPUART1_TX/RTC_CLKOUT/CMP0_OUT/I2C1_SDA",
+    "peripherals": {
+      "GPIOE": "GPIO, 0",
+      "SIM": "LPUART1_MOD_OUT",
+      "SPI1": "MISO",
+      "LPUART1": "TX",
+      "RTC": "CLKOUT",
+      "CMP0": "OUT",
+      "I2C1": "SDA"
+    }
+  },
+  {
+    "pin_num": "2",
+    "pin_signal": "PTE1/SPI1_MOSI/LPUART1_RX/SPI1_MISO/I2C1_SCL",
+    "peripherals": {
+      "GPIOE": "GPIO, 1",
+      "SPI1": "MISO",
+      "LPUART1": "RX",
+      "I2C1": "SCL"
+    }
+  },
+  {
+    "pin_num": "3",
+    "pin_signal": "VDD3",
+    "peripherals": {
+      "SUPPLY": "VDD, 0"
+    }
+  },
+  {
+    "pin_num": "4",
+    "pin_signal": "VSS4",
+    "peripherals": {
+      "SUPPLY": "VSS, 0"
+    }
+  },
+  {
+    "pin_num": "5",
+    "pin_signal": "USB0_DP",
+    "peripherals": {
+      "USB0": "DP"
+    }
+  },
+  {
+    "pin_num": "6",
+    "pin_signal": "USB0_DM",
+    "peripherals": {
+      "USB0": "DM"
+    }
+  },
+  {
+    "pin_num": "7",
+    "pin_signal": "USB_VDD",
+    "peripherals": {
+      "USB0": "VDD"
+    }
+  },
+  {
+    "pin_num": "8",
+    "pin_signal": "ADC0_DP1/ADC0_SE1/PTE16/SPI0_PCS0/UART2_TX/TPM_CLKIN0/FXIO0_D0",
+    "peripherals": {
+      "ADC0": "SE, 1",
+      "GPIOE": "GPIO, 16",
+      "SPI0": "PCS0",
+      "UART2": "TX",
+      "TPM0": "CLKIN",
+      "TPM1": "CLKIN",
+      "TPM2": "CLKIN",
+      "FLEXIO": "D, 0"
+    }
+  },
+  {
+    "pin_num": "9",
+    "pin_signal": "ADC0_DP0/ADC0_SE0/PTE20/TPM1_CH0/LPUART0_TX/FXIO0_D4",
+    "peripherals": {
+      "ADC0": "SE, 0",
+      "GPIOE": "GPIO, 20",
+      "TPM1": "CH, 0",
+      "LPUART0": "TX",
+      "SIM": "LPUART0_MOD_OUT",
+      "FLEXIO": "D, 4"
+    }
+  },
+  {
+    "pin_num": "10",
+    "pin_signal": "ADC0_DM0/ADC0_SE4a/PTE21/TPM1_CH1/LPUART0_RX/FXIO0_D5",
+    "peripherals": {
+      "ADC0": "SE, 4a",
+      "GPIOE": "GPIO, 21",
+      "TPM1": "CH, 1",
+      "LPUART0": "RX",
+      "FLEXIO": "D, 5"
+    }
+  },
+  {
+    "pin_num": "11",
+    "pin_signal": "ADC0_DP3/ADC0_SE3/PTE22/TPM2_CH0/UART2_TX/FXIO0_D6",
+    "peripherals": {
+      "ADC0": "SE, 3",
+      "GPIOE": "GPIO, 22",
+      "TPM2": "CH, 0",
+      "UART2": "TX",
+      "FLEXIO": "D, 6"
+    }
+  },
+  {
+    "pin_num": "12",
+    "pin_signal": "ADC0_DM3/ADC0_SE7a/PTE23/TPM2_CH1/UART2_RX/FXIO0_D7",
+    "peripherals": {
+      "ADC0": "SE, 7a",
+      "GPIOE": "GPIO, 23",
+      "TPM2": "CH, 1",
+      "UART2": "RX",
+      "FLEXIO": "D, 7"
+    }
+  },
+  {
+    "pin_num": "13",
+    "pin_signal": "VDDA",
+    "peripherals": {
+      "ADC0": "VALTH",
+      "SUPPLY": "VDDA, 0"
+    }
+  },
+  {
+    "pin_num": "14",
+    "pin_signal": "VREF_OUT",
+    "peripherals": {
+      "ADC0": "VREFH",
+      "VREF": "OUT"
+    }
+  },
+  {
+    "pin_num": "15",
+    "pin_signal": "VREFL",
+    "peripherals": {
+      "ADC0": "VREFL"
+    }
+  },
+  {
+    "pin_num": "16",
+    "pin_signal": "VSSA",
+    "peripherals": {
+      "ADC0": "VALTL",
+      "SUPPLY": "VSSA, 1"
+    }
+  },
+  {
+    "pin_num": "17",
+    "pin_signal": "CMP0_IN5/ADC0_SE4b/PTE29/TPM0_CH2/TPM_CLKIN0",
+    "peripherals": {
+      "CMP0": "IN, 5",
+      "ADC0": "SE, 4b",
+      "GPIOE": "GPIO, 29",
+      "TPM0": "CLKIN",
+      "TPM1": "CLKIN",
+      "TPM2": "CLKIN"
+    }
+  },
+  {
+    "pin_num": "18",
+    "pin_signal": "ADC0_SE23/CMP0_IN4/PTE30/TPM0_CH3/TPM_CLKIN1/LPUART1_TX/LPTMR0_ALT1",
+    "peripherals": {
+      "ADC0": "SE, 23",
+      "CMP0": "IN, 4",
+      "GPIOE": "GPIO, 30",
+      "TPM0": "CLKIN",
+      "TPM1": "CLKIN",
+      "TPM2": "CLKIN",
+      "LPUART1": "TX",
+      "SIM": "LPUART1_MOD_OUT",
+      "LPTMR0": "ALT, 1"
+    }
+  },
+  {
+    "pin_num": "19",
+    "pin_signal": "PTE31/TPM0_CH4",
+    "peripherals": {
+      "GPIOE": "GPIO, 31",
+      "TPM0": "CH, 4"
+    }
+  },
+  {
+    "pin_num": "20",
+    "pin_signal": "PTE24/TPM0_CH0/I2C0_SCL",
+    "peripherals": {
+      "GPIOE": "GPIO, 24",
+      "TPM0": "CH, 0",
+      "I2C0": "SCL"
+    }
+  },
+  {
+    "pin_num": "21",
+    "pin_signal": "PTE25/TPM0_CH1/I2C0_SDA",
+    "peripherals": {
+      "GPIOE": "GPIO, 25",
+      "TPM0": "CH, 1",
+      "I2C0": "SDA"
+    }
+  },
+  {
+    "pin_num": "22",
+    "pin_signal": "PTA0/TPM0_CH5/SWD_CLK",
+    "peripherals": {
+      "GPIOA": "GPIO, 0",
+      "TPM0": "CH, 5",
+      "SWD": "CLK"
+    }
+  },
+  {
+    "pin_num": "23",
+    "pin_signal": "PTA1/LPUART0_RX/TPM2_CH0",
+    "peripherals": {
+      "GPIOA": "GPIO, 1",
+      "LPUART0": "RX",
+      "TPM2": "CH, 0"
+    }
+  },
+  {
+    "pin_num": "24",
+    "pin_signal": "PTA2/LPUART0_TX/TPM2_CH1",
+    "peripherals": {
+      "GPIOA": "GPIO, 2",
+      "LPUART0": "TX",
+      "SIM": "LPUART0_MOD_OUT",
+      "TPM2": "CH, 1"
+    }
+  },
+  {
+    "pin_num": "25",
+    "pin_signal": "PTA3/I2C1_SCL/TPM0_CH0/SWD_DIO",
+    "peripherals": {
+      "GPIOA": "GPIO, 3",
+      "I2C1": "SCL",
+      "TPM0": "CH, 0",
+      "SWD": "DIO"
+    }
+  },
+  {
+    "pin_num": "26",
+    "pin_signal": "PTA4/I2C1_SDA/TPM0_CH1/NMI_b",
+    "peripherals": {
+      "GPIOA": "GPIO, 4",
+      "I2C1": "SDA",
+      "TPM0": "CH, 1",
+      "SystemControl": "NMI"
+    }
+  },
+  {
+    "pin_num": "27",
+    "pin_signal": "PTA5/USB_CLKIN/TPM0_CH2",
+    "peripherals": {
+      "GPIOA": "GPIO, 5",
+      "USB0": "CLKIN",
+      "TPM0": "CH, 2"
+    }
+  },
+  {
+    "pin_num": "28",
+    "pin_signal": "PTA12/TPM1_CH0",
+    "peripherals": {
+      "GPIOA": "GPIO, 12",
+      "TPM1": "CH, 0"
+    }
+  },
+  {
+    "pin_num": "29",
+    "pin_signal": "PTA13/TPM1_CH1",
+    "peripherals": {
+      "GPIOA": "GPIO, 13",
+      "TPM1": "CH, 1"
+    }
+  },
+  {
+    "pin_num": "30",
+    "pin_signal": "VDD36",
+    "peripherals": {
+      "SUPPLY": "VDD, 2"
+    }
+  },
+  {
+    "pin_num": "31",
+    "pin_signal": "VSS37",
+    "peripherals": {
+      "SUPPLY": "VSS, 1"
+    }
+  },
+  {
+    "pin_num": "32",
+    "pin_signal": "EXTAL0/PTA18/LPUART1_RX/TPM_CLKIN0",
+    "peripherals": {
+      "OSC0": "EXTAL0",
+      "GPIOA": "GPIO, 18",
+      "LPUART1": "RX",
+      "TPM0": "CLKIN",
+      "TPM1": "CLKIN",
+      "TPM2": "CLKIN"
+    }
+  },
+  {
+    "pin_num": "33",
+    "pin_signal": "XTAL0/PTA19/LPUART1_TX/TPM_CLKIN1/LPTMR0_ALT1",
+    "peripherals": {
+      "OSC0": "XTAL0",
+      "GPIOA": "GPIO, 19",
+      "LPUART1": "TX",
+      "SIM": "LPUART1_MOD_OUT",
+      "TPM0": "CLKIN",
+      "TPM1": "CLKIN",
+      "TPM2": "CLKIN",
+      "LPTMR0": "ALT, 1"
+    }
+  },
+  {
+    "pin_num": "34",
+    "pin_signal": "PTA20/RESET_b",
+    "peripherals": {
+      "GPIOA": "GPIO, 20",
+      "RCM": "RESET"
+    }
+  },
+  {
+    "pin_num": "35",
+    "pin_signal": "ADC0_SE8/PTB0/LLWU_P5/I2C0_SCL/TPM1_CH0/SPI1_MOSI/SPI1_MISO",
+    "peripherals": {
+      "ADC0": "SE, 8",
+      "GPIOB": "GPIO, 0",
+      "LLWU": "P, 5",
+      "I2C0": "SCL",
+      "TPM1": "CH, 0",
+      "SPI1": "MISO"
+    }
+  },
+  {
+    "pin_num": "36",
+    "pin_signal": "ADC0_SE9/PTB1/I2C0_SDA/TPM1_CH1/SPI1_MISO/SPI1_MOSI",
+    "peripherals": {
+      "ADC0": "SE, 9",
+      "GPIOB": "GPIO, 1",
+      "I2C0": "SDA",
+      "TPM1": "CH, 1",
+      "SPI1": "MOSI"
+    }
+  },
+  {
+    "pin_num": "37",
+    "pin_signal": "ADC0_SE12/PTB2/I2C0_SCL/TPM2_CH0",
+    "peripherals": {
+      "ADC0": "SE, 12",
+      "GPIOB": "GPIO, 2",
+      "I2C0": "SCL",
+      "TPM2": "CH, 0"
+    }
+  },
+  {
+    "pin_num": "38",
+    "pin_signal": "ADC0_SE13/PTB3/I2C0_SDA/TPM2_CH1",
+    "peripherals": {
+      "ADC0": "SE, 13",
+      "GPIOB": "GPIO, 3",
+      "I2C0": "SDA",
+      "TPM2": "CH, 1"
+    }
+  },
+  {
+    "pin_num": "39",
+    "pin_signal": "PTB16/SPI1_MOSI/LPUART0_RX/TPM_CLKIN0/SPI1_MISO",
+    "peripherals": {
+      "GPIOB": "GPIO, 16",
+      "SPI1": "MISO",
+      "LPUART0": "RX",
+      "TPM0": "CLKIN",
+      "TPM1": "CLKIN",
+      "TPM2": "CLKIN"
+    }
+  },
+  {
+    "pin_num": "40",
+    "pin_signal": "PTB17/SPI1_MISO/LPUART0_TX/TPM_CLKIN1/SPI1_MOSI",
+    "peripherals": {
+      "GPIOB": "GPIO, 17",
+      "SPI1": "MOSI",
+      "LPUART0": "TX",
+      "SIM": "LPUART0_MOD_OUT",
+      "TPM0": "CLKIN",
+      "TPM1": "CLKIN",
+      "TPM2": "CLKIN"
+    }
+  },
+  {
+    "pin_num": "41",
+    "pin_signal": "PTB18/TPM2_CH0",
+    "peripherals": {
+      "GPIOB": "GPIO, 18",
+      "TPM2": "CH, 0"
+    }
+  },
+  {
+    "pin_num": "42",
+    "pin_signal": "PTB19/TPM2_CH1",
+    "peripherals": {
+      "GPIOB": "GPIO, 19",
+      "TPM2": "CH, 1"
+    }
+  },
+  {
+    "pin_num": "43",
+    "pin_signal": "ADC0_SE14/PTC0/EXTRG_IN/USB_SOF_OUT/CMP0_OUT",
+    "peripherals": {
+      "ADC0": "TRG, B",
+      "GPIOC": "GPIO, 0",
+      "FLEXIO": "TRG_CH, 0",
+      "TPM0": "TRG",
+      "TPM1": "TRG",
+      "TPM2": "TRG",
+      "USB0": "SOF_OUT",
+      "CMP0": "OUT"
+    }
+  },
+  {
+    "pin_num": "44",
+    "pin_signal": "ADC0_SE15/PTC1/LLWU_P6/RTC_CLKIN/I2C1_SCL/TPM0_CH0",
+    "peripherals": {
+      "ADC0": "SE, 15",
+      "GPIOC": "GPIO, 1",
+      "LLWU": "P, 6",
+      "RTC": "CLKIN",
+      "I2C1": "SCL",
+      "TPM0": "CH, 0"
+    }
+  },
+  {
+    "pin_num": "45",
+    "pin_signal": "ADC0_SE11/PTC2/I2C1_SDA/TPM0_CH1",
+    "peripherals": {
+      "ADC0": "SE, 11",
+      "GPIOC": "GPIO, 2",
+      "I2C1": "SDA",
+      "TPM0": "CH, 1"
+    }
+  },
+  {
+    "pin_num": "46",
+    "pin_signal": "PTC3/LLWU_P7/SPI1_SCK/LPUART1_RX/TPM0_CH2/CLKOUT",
+    "peripherals": {
+      "GPIOC": "GPIO, 3",
+      "LLWU": "P, 7",
+      "SPI1": "SCK",
+      "LPUART1": "RX",
+      "TPM0": "CH, 2",
+      "SIM": "CLKOUT"
+    }
+  },
+  {
+    "pin_num": "47",
+    "pin_signal": "VSS53",
+    "peripherals": {
+      "SUPPLY": "VSS, 2"
+    }
+  },
+  {
+    "pin_num": "48",
+    "pin_signal": "VDD54",
+    "peripherals": {
+      "SUPPLY": "VDD, 3"
+    }
+  },
+  {
+    "pin_num": "49",
+    "pin_signal": "PTC4/LLWU_P8/SPI0_PCS0/LPUART1_TX/TPM0_CH3/SPI1_PCS0",
+    "peripherals": {
+      "GPIOC": "GPIO, 4",
+      "LLWU": "P, 8",
+      "SPI0": "PCS0",
+      "LPUART1": "TX",
+      "SIM": "LPUART1_MOD_OUT",
+      "TPM0": "CH, 3",
+      "SPI1": "PCS0"
+    }
+  },
+  {
+    "pin_num": "50",
+    "pin_signal": "PTC5/LLWU_P9/SPI0_SCK/LPTMR0_ALT2/CMP0_OUT",
+    "peripherals": {
+      "GPIOC": "GPIO, 5",
+      "LLWU": "P, 9",
+      "SPI0": "SCK",
+      "LPTMR0": "ALT, 2",
+      "CMP0": "OUT"
+    }
+  },
+  {
+    "pin_num": "51",
+    "pin_signal": "CMP0_IN0/PTC6/LLWU_P10/SPI0_MOSI/EXTRG_IN/SPI0_MISO",
+    "peripherals": {
+      "CMP0": "IN, 0",
+      "GPIOC": "GPIO, 6",
+      "LLWU": "P, 10",
+      "SPI0": "MISO",
+      "ADC0": "TRG, B",
+      "FLEXIO": "TRG_CH, 0",
+      "TPM0": "TRG",
+      "TPM1": "TRG",
+      "TPM2": "TRG"
+    }
+  },
+  {
+    "pin_num": "52",
+    "pin_signal": "CMP0_IN1/PTC7/SPI0_MISO/USB_SOF_OUT/SPI0_MOSI",
+    "peripherals": {
+      "CMP0": "IN, 1",
+      "GPIOC": "GPIO, 7",
+      "SPI0": "MOSI",
+      "USB0": "SOF_OUT"
+    }
+  },
+  {
+    "pin_num": "53",
+    "pin_signal": "CMP0_IN2/PTC8/I2C0_SCL/TPM0_CH4",
+    "peripherals": {
+      "CMP0": "IN, 2",
+      "GPIOC": "GPIO, 8",
+      "I2C0": "SCL",
+      "TPM0": "CH, 4"
+    }
+  },
+  {
+    "pin_num": "54",
+    "pin_signal": "CMP0_IN3/PTC9/I2C0_SDA/TPM0_CH5",
+    "peripherals": {
+      "CMP0": "IN, 3",
+      "GPIOC": "GPIO, 9",
+      "I2C0": "SDA",
+      "TPM0": "CH, 5"
+    }
+  },
+  {
+    "pin_num": "55",
+    "pin_signal": "PTC10/I2C1_SCL",
+    "peripherals": {
+      "GPIOC": "GPIO, 10",
+      "I2C1": "SCL"
+    }
+  },
+  {
+    "pin_num": "56",
+    "pin_signal": "PTC11/I2C1_SDA",
+    "peripherals": {
+      "GPIOC": "GPIO, 11",
+      "I2C1": "SDA"
+    }
+  },
+  {
+    "pin_num": "57",
+    "pin_signal": "PTD0/SPI0_PCS0/TPM0_CH0/FXIO0_D0",
+    "peripherals": {
+      "GPIOD": "GPIO, 0",
+      "SPI0": "PCS0",
+      "TPM0": "CH, 0",
+      "FLEXIO": "D, 0"
+    }
+  },
+  {
+    "pin_num": "58",
+    "pin_signal": "ADC0_SE5b/PTD1/SPI0_SCK/TPM0_CH1/FXIO0_D1",
+    "peripherals": {
+      "ADC0": "SE, 5b",
+      "GPIOD": "GPIO, 1",
+      "SPI0": "SCK",
+      "TPM0": "CH, 1",
+      "FLEXIO": "D, 1"
+    }
+  },
+  {
+    "pin_num": "59",
+    "pin_signal": "PTD2/SPI0_MOSI/UART2_RX/TPM0_CH2/SPI0_MISO/FXIO0_D2",
+    "peripherals": {
+      "GPIOD": "GPIO, 2",
+      "SPI0": "MISO",
+      "UART2": "RX",
+      "TPM0": "CH, 2",
+      "FLEXIO": "D, 2"
+    }
+  },
+  {
+    "pin_num": "60",
+    "pin_signal": "PTD3/SPI0_MISO/UART2_TX/TPM0_CH3/SPI0_MOSI/FXIO0_D3",
+    "peripherals": {
+      "GPIOD": "GPIO, 3",
+      "SPI0": "MOSI",
+      "UART2": "TX",
+      "TPM0": "CH, 3",
+      "FLEXIO": "D, 3"
+    }
+  },
+  {
+    "pin_num": "61",
+    "pin_signal": "PTD4/LLWU_P14/SPI1_PCS0/UART2_RX/TPM0_CH4/FXIO0_D4",
+    "peripherals": {
+      "GPIOD": "GPIO, 4",
+      "LLWU": "P, 14",
+      "SPI1": "PCS0",
+      "UART2": "RX",
+      "TPM0": "CH, 4",
+      "FLEXIO": "D, 4"
+    }
+  },
+  {
+    "pin_num": "62",
+    "pin_signal": "ADC0_SE6b/PTD5/SPI1_SCK/UART2_TX/TPM0_CH5/FXIO0_D5",
+    "peripherals": {
+      "ADC0": "SE, 6b",
+      "GPIOD": "GPIO, 5",
+      "SPI1": "SCK",
+      "UART2": "TX",
+      "TPM0": "CH, 5",
+      "FLEXIO": "D, 5"
+    }
+  },
+  {
+    "pin_num": "63",
+    "pin_signal": "ADC0_SE7b/PTD6/LLWU_P15/SPI1_MOSI/LPUART0_RX/I2C1_SDA/SPI1_MISO/FXIO0_D6",
+    "peripherals": {
+      "ADC0": "SE, 7b",
+      "GPIOD": "GPIO, 6",
+      "LLWU": "P, 15",
+      "SPI1": "MISO",
+      "LPUART0": "RX",
+      "I2C1": "SDA",
+      "FLEXIO": "D, 6"
+    }
+  },
+  {
+    "pin_num": "64",
+    "pin_signal": "PTD7/SPI1_MISO/LPUART0_TX/I2C1_SCL/SPI1_MOSI/FXIO0_D7",
+    "peripherals": {
+      "GPIOD": "GPIO, 7",
+      "SPI1": "MOSI",
+      "LPUART0": "TX",
+      "SIM": "LPUART0_MOD_OUT",
+      "I2C1": "SCL",
+      "FLEXIO": "D, 7"
+    }
+  }
+]

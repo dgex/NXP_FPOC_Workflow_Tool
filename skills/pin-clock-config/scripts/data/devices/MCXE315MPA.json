@@ -1,0 +1,1444 @@
+[
+  {
+    "pin_num": "79",
+    "pin_signal": "PTA0",
+    "peripherals": {
+      "SIUL2": "EIRQ, 0",
+      "EMIOS_0": "RELOAD_OUT, 0",
+      "LCU_0": "LC2_OUT, 3",
+      "FLEXIO": "EXTTRG_OUT, 3",
+      "EMIOS_1": "RELOAD_OUT, 0",
+      "LPSPI_0": "RXDATA_TRG",
+      "TRGMUX": "TRGMUX_OUT, 3",
+      "LOGIC": "LOGIC1",
+      "LPCMP_0": "OUT",
+      "EDMA": "DONE, 7",
+      "LPI2C_0": "TARGET_TRGOUT",
+      "LPSPI_1": "RXDATA_TRG",
+      "LPSPI_2": "RXDATA_TRG",
+      "LPUART_0": "CTS",
+      "LPUART_1": "RXIDLE_TRG",
+      "LPUART_2": "RXIDLE_TRG",
+      "LCU_1": "LC2_OUT, 3",
+      "PIT_0": "TRIG, 4",
+      "PIT_1": "TRIG, 3",
+      "ARM": "CM7_0_TXEV",
+      "ADC_0": "IN, 32"
+    }
+  },
+  {
+    "pin_num": "78",
+    "pin_signal": "PTA1",
+    "peripherals": {
+      "SIUL2": "EIRQ, 1",
+      "EMIOS_0": "RELOAD_OUT, 0",
+      "LPUART_0": "RXIDLE_TRG",
+      "FLEXIO": "EXTTRG_OUT, 3",
+      "LCU_0": "LC2_OUT, 3",
+      "LPSPI_0": "RXDATA_TRG",
+      "TRGMUX": "TRGMUX_OUT, 0",
+      "LOGIC": "LOGIC1",
+      "LPCMP_0": "OUT",
+      "EDMA": "DONE, 7",
+      "EMIOS_1": "RELOAD_OUT, 0",
+      "LPI2C_0": "TARGET_TRGOUT",
+      "LPSPI_1": "RXDATA_TRG",
+      "LPSPI_2": "RXDATA_TRG",
+      "LPUART_1": "RXIDLE_TRG",
+      "LPUART_2": "RXIDLE_TRG",
+      "LCU_1": "LC2_OUT, 3",
+      "PIT_0": "TRIG, 4",
+      "PIT_1": "TRIG, 3",
+      "ARM": "CM7_0_TXEV",
+      "ADC_0": "IN, 33",
+      "WKPU": "WKPU, 5"
+    }
+  },
+  {
+    "pin_num": "73",
+    "pin_signal": "PTA2",
+    "peripherals": {
+      "SIUL2": "EIRQ, 2",
+      "FCCU": "EIN, 0",
+      "EMIOS_1": "EMIOS_CH, 19_Y",
+      "FLEXIO": "FXIO_D, 4",
+      "LCU_0": "LC0_OUT, 3",
+      "ADC_1": "IN, 71",
+      "WKPU": "WKPU, 0",
+      "LPUART_0": "RX",
+      "LPSPI_1": "SDI"
+    }
+  },
+  {
+    "pin_num": "72",
+    "pin_signal": "PTA3",
+    "peripherals": {
+      "SIUL2": "EIRQ, 3",
+      "FCCU": "EIN, 1",
+      "EMIOS_1": "EMIOS_CH, 20_Y",
+      "LPSPI_1": "SCK",
+      "LCU_0": "LC0_OUT, 2",
+      "FLEXIO": "FXIO_D, 5",
+      "LPUART_0": "TX",
+      "ADC_1": "IN, 41"
+    }
+  },
+  {
+    "pin_num": "98",
+    "pin_signal": "PTA4",
+    "peripherals": {
+      "SIUL2": "EIRQ, 4",
+      "FLEXIO": "FXIO_D, 6",
+      "LPCMP_0": "OUT",
+      "JTAG": "TMS",
+      "SWD": "DIO",
+      "LPI2C_1": "SDA",
+      "ADC_1": "IN, 39"
+    }
+  },
+  {
+    "pin_num": "97",
+    "pin_signal": "PTA5",
+    "peripherals": {
+      "SIUL2": "EIRQ, 5",
+      "SYSTEM": "RESET_b"
+    }
+  },
+  {
+    "pin_num": "58",
+    "pin_signal": "PTA6",
+    "peripherals": {
+      "SIUL2": "EIRQ, 6",
+      "LPSPI_1": "PCS1",
+      "EMIOS_1": "EMIOS_CH, 13_H",
+      "LPSPI_3": "PCS1",
+      "WKPU": "WKPU, 15",
+      "ADC_0": "IN, 42",
+      "ADC_1": "IN, 42",
+      "FLEXCAN_0": "RX",
+      "LPUART_3": "RX",
+      "LPUART_1": "CTS"
+    }
+  },
+  {
+    "pin_num": "57",
+    "pin_signal": "PTA7",
+    "peripherals": {
+      "SIUL2": "EIRQ, 7",
+      "LPUART_3": "TX",
+      "LPSPI_0": "PCS1",
+      "EMIOS_1": "EMIOS_CH, 11_H",
+      "FLEXCAN_0": "TX",
+      "LPUART_1": "RTS",
+      "FLEXIO": "FXIO_D, 9",
+      "ADC_0": "IN, 35"
+    }
+  },
+  {
+    "pin_num": "100",
+    "pin_signal": "PTA8",
+    "peripherals": {
+      "SIUL2": "EIRQ, 16",
+      "EMIOS_1": "EMIOS_CH, 12_H",
+      "LPSPI_2": "SDO",
+      "FLEXIO": "FXIO_D, 6",
+      "WKPU": "WKPU, 23",
+      "ADC_0": "IN, 2",
+      "LPUART_2": "RX"
+    }
+  },
+  {
+    "pin_num": "99",
+    "pin_signal": "PTA9",
+    "peripherals": {
+      "SIUL2": "EIRQ, 17",
+      "LPUART_2": "TX",
+      "LPSPI_2": "PCS0",
+      "FLEXIO": "FXIO_D, 7",
+      "LPSPI_3": "PCS0",
+      "WKPU": "WKPU, 21",
+      "ADC_0": "IN, 7"
+    }
+  },
+  {
+    "pin_num": "92",
+    "pin_signal": "PTA10",
+    "peripherals": {
+      "SIUL2": "EIRQ, 18",
+      "EMIOS_0": "EMIOS_CH, 12_H",
+      "FLEXIO": "FXIO_D, 0",
+      "JTAG": "TDO",
+      "SWD": "SWO",
+      "WKPU": "WKPU, 32",
+      "ADC_0": "IN, 2"
+    }
+  },
+  {
+    "pin_num": "91",
+    "pin_signal": "PTA11",
+    "peripherals": {
+      "SIUL2": "EIRQ, 19",
+      "FLEXCAN_1": "TX",
+      "EMIOS_0": "EMIOS_CH, 13_H",
+      "EMIOS_1": "EMIOS_CH, 1_H",
+      "FLEXIO": "FXIO_D, 1",
+      "LPCMP_0": "RRT",
+      "LPSPI_1": "PCS0",
+      "ADC_1": "IN, 34"
+    }
+  },
+  {
+    "pin_num": "90",
+    "pin_signal": "PTA12",
+    "peripherals": {
+      "SIUL2": "EIRQ, 20",
+      "LPSPI_1": "PCS5",
+      "EMIOS_0": "EMIOS_CH, 14_H",
+      "SYSTEM": "CLKOUT_STANDBY",
+      "FLEXIO": "FXIO_D, 9",
+      "EMIOS_1": "EMIOS_CH, 2_H",
+      "ADC_1": "IN, 0",
+      "FLEXCAN_1": "RX"
+    }
+  },
+  {
+    "pin_num": "89",
+    "pin_signal": "PTA13",
+    "peripherals": {
+      "SIUL2": "EIRQ, 21",
+      "LPSPI_1": "PCS4",
+      "EMIOS_0": "EMIOS_CH, 15_H",
+      "FLEXIO": "FXIO_D, 8",
+      "EMIOS_1": "EMIOS_CH, 3_H",
+      "WKPU": "WKPU, 4",
+      "ADC_1": "IN, 1"
+    }
+  },
+  {
+    "pin_num": "88",
+    "pin_signal": "PTA14",
+    "peripherals": {
+      "SIUL2": "EIRQ, 22",
+      "EMIOS_1": "EMIOS_CH, 4_H",
+      "LPSPI_1": "PCS3",
+      "FLEXIO": "FXIO_D, 14",
+      "ADC_1": "IN, 4"
+    }
+  },
+  {
+    "pin_num": "83",
+    "pin_signal": "PTA15",
+    "peripherals": {
+      "SIUL2": "EIRQ, 23",
+      "EMIOS_0": "EMIOS_CH, 10_H",
+      "LPSPI_0": "PCS3",
+      "LPSPI_2": "PCS3",
+      "ADC_1": "IN, 7",
+      "WKPU": "WKPU, 20"
+    }
+  },
+  {
+    "pin_num": "82",
+    "pin_signal": "PTA16",
+    "peripherals": {
+      "SIUL2": "EIRQ, 4",
+      "EMIOS_0": "EMIOS_CH, 11_H",
+      "LPSPI_1": "PCS2",
+      "LPSPI_0": "PCS4",
+      "ADC_1": "IN, 37",
+      "WKPU": "WKPU, 31"
+    }
+  },
+  {
+    "pin_num": "54",
+    "pin_signal": "PTB0",
+    "peripherals": {
+      "SIUL2": "EIRQ, 8",
+      "LPI2C_0": "SDAS",
+      "FLEXIO": "FXIO_D, 14",
+      "LPSPI_0": "PCS0",
+      "EMIOS_0": "EMIOS_CH, 3_G",
+      "LCU_1": "LC1_OUT, 1",
+      "EMIOS_1": "EMIOS_CH, 6_H",
+      "HSE": "TAMPER_LOOP_OUT0",
+      "ADC_1": "IN, 38",
+      "ADC_0": "IN, 38",
+      "WKPU": "WKPU, 7",
+      "FLEXCAN_0": "RX",
+      "LPUART_0": "RX"
+    }
+  },
+  {
+    "pin_num": "53",
+    "pin_signal": "PTB1",
+    "peripherals": {
+      "SIUL2": "EIRQ, 9",
+      "LPI2C_0": "SCLS",
+      "LPUART_0": "TX",
+      "LPSPI_0": "SDO",
+      "EMIOS_0": "EMIOS_CH, 7_G",
+      "FLEXCAN_0": "TX",
+      "EMIOS_1": "EMIOS_CH, 5_H",
+      "LCU_1": "LC1_OUT, 0",
+      "ADC_1": "IN, 39",
+      "ADC_0": "IN, 39",
+      "HSE": "TAMPER_EXT_IN0"
+    }
+  },
+  {
+    "pin_num": "48",
+    "pin_signal": "PTB2",
+    "peripherals": {
+      "SIUL2": "EIRQ, 10",
+      "ADC_1": "EXTRG_SYNC",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LPSPI_2": "TRG",
+      "LCU_1": "SYNC, 2",
+      "WKPU": "WKPU, 8",
+      "TRGMUX": "TRGMUX_IN, 3",
+      "ADC_0": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "EMIOS_1": "OUT_DIS, 3",
+      "FLEXIO": "EXTTRG, 3",
+      "LCU_0": "SYNC, 2",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "47",
+    "pin_signal": "PTB3",
+    "peripherals": {
+      "SIUL2": "EIRQ, 11",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LPSPI_2": "TRG",
+      "ADC_0": "EXTRG_SYNC",
+      "LCU_1": "SYNC, 2",
+      "TRGMUX": "TRGMUX_IN, 2",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "EMIOS_1": "OUT_DIS, 3",
+      "FLEXIO": "EXTTRG, 3",
+      "LCU_0": "SYNC, 2",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "28",
+    "pin_signal": "PTB4",
+    "peripherals": {
+      "SIUL2": "EIRQ, 12",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LPSPI_0": "TRG",
+      "EMIOS_1": "OUT_DIS, 3",
+      "SYSTEM": "CLKOUT_STANDBY",
+      "TRGMUX": "TRGMUX_IN, 1",
+      "ADC_0": "EXTRG_SYNC",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "FLEXIO": "EXTTRG, 3",
+      "LCU_0": "SYNC, 2",
+      "LCU_1": "SYNC, 2",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPSPI_2": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "27",
+    "pin_signal": "PTB5",
+    "peripherals": {
+      "SIUL2": "EIRQ, 13",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LPSPI_0": "TRG",
+      "SYSTEM": "CLKOUT_RUN",
+      "EMIOS_1": "OUT_DIS, 3",
+      "TRGMUX": "TRGMUX_IN, 0",
+      "ADC_0": "EXTRG_SYNC",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "FLEXIO": "EXTTRG, 3",
+      "LCU_0": "SYNC, 2",
+      "LCU_1": "SYNC, 2",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPSPI_2": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "77",
+    "pin_signal": "PTB8",
+    "peripherals": {
+      "SIUL2": "EIRQ, 14",
+      "EMIOS_1": "EMIOS_CH, 15_H",
+      "LCU_0": "LC2_OUT, 3",
+      "LPSPI_0": "PCS5",
+      "ADC_0": "IN, 71",
+      "WKPU": "WKPU, 25"
+    }
+  },
+  {
+    "pin_num": "76",
+    "pin_signal": "PTB9",
+    "peripherals": {
+      "SIUL2": "EIRQ, 15",
+      "EMIOS_1": "EMIOS_CH, 16_X",
+      "LCU_0": "LC2_OUT, 2",
+      "ADC_0": "IN, 79",
+      "WKPU": "WKPU, 17"
+    }
+  },
+  {
+    "pin_num": "75",
+    "pin_signal": "PTB10",
+    "peripherals": {
+      "SIUL2": "EIRQ, 24",
+      "EMIOS_1": "EMIOS_CH, 17_Y",
+      "LCU_0": "LC2_OUT, 1",
+      "ADC_0": "IN, 87"
+    }
+  },
+  {
+    "pin_num": "74",
+    "pin_signal": "PTB11",
+    "peripherals": {
+      "SIUL2": "EIRQ, 25",
+      "EMIOS_1": "EMIOS_CH, 18_Y",
+      "LCU_0": "LC2_OUT, 0",
+      "ADC_0": "IN, 95",
+      "WKPU": "WKPU, 16",
+      "LPI2C_0": "HREQ"
+    }
+  },
+  {
+    "pin_num": "68",
+    "pin_signal": "PTB12",
+    "peripherals": {
+      "SIUL2": "EIRQ, 26",
+      "LPSPI_3": "PCS3",
+      "EMIOS_0": "EMIOS_CH, 0_X",
+      "LCU_0": "LC0_OUT, 2",
+      "ADC_1": "IN, 79",
+      "WKPU": "WKPU, 12",
+      "ADC_0": "IN, 41"
+    }
+  },
+  {
+    "pin_num": "67",
+    "pin_signal": "PTB13",
+    "peripherals": {
+      "SIUL2": "EIRQ, 27",
+      "LPSPI_3": "PCS2",
+      "EMIOS_0": "EMIOS_CH, 1_G",
+      "FLEXIO": "FXIO_D, 8",
+      "LCU_0": "LC0_OUT, 3",
+      "ADC_0": "IN, 32",
+      "ADC_1": "IN, 32",
+      "WKPU": "WKPU, 11"
+    }
+  },
+  {
+    "pin_num": "66",
+    "pin_signal": "PTB14",
+    "peripherals": {
+      "SIUL2": "EIRQ, 28",
+      "EMIOS_0": "EMIOS_CH, 2_G",
+      "LPSPI_1": "SCK",
+      "LCU_0": "LC1_OUT, 3",
+      "ADC_0": "IN, 33",
+      "ADC_1": "IN, 33"
+    }
+  },
+  {
+    "pin_num": "65",
+    "pin_signal": "PTB15",
+    "peripherals": {
+      "SIUL2": "EIRQ, 29",
+      "EMIOS_0": "EMIOS_CH, 3_G",
+      "LPSPI_1": "SDI",
+      "ADC_1": "IN, 35",
+      "WKPU": "WKPU, 33"
+    }
+  },
+  {
+    "pin_num": "64",
+    "pin_signal": "PTB16",
+    "peripherals": {
+      "SIUL2": "EIRQ, 30",
+      "EMIOS_0": "EMIOS_CH, 4_G",
+      "LPSPI_1": "SDO",
+      "WKPU": "WKPU, 13",
+      "ADC_1": "IN, 36"
+    }
+  },
+  {
+    "pin_num": "63",
+    "pin_signal": "PTB17",
+    "peripherals": {
+      "SIUL2": "EIRQ, 31",
+      "EMIOS_0": "EMIOS_CH, 5_G",
+      "LPSPI_1": "PCS3",
+      "EMIOS_1": "EMIOS_CH, 7_H",
+      "LPSPI_3": "PCS0",
+      "ADC_1": "IN, 87",
+      "WKPU": "WKPU, 14"
+    }
+  },
+  {
+    "pin_num": "40",
+    "pin_signal": "PTC0",
+    "peripherals": {
+      "SIUL2": "EIRQ, 0",
+      "EMIOS_0": "EMIOS_CH, 14_H"
+    }
+  },
+  {
+    "pin_num": "39",
+    "pin_signal": "PTC1",
+    "peripherals": {
+      "SIUL2": "EIRQ, 1",
+      "EMIOS_0": "EMIOS_CH, 15_H",
+      "FLEXIO": "FXIO_D, 5"
+    }
+  },
+  {
+    "pin_num": "30",
+    "pin_signal": "PTC2",
+    "peripherals": {
+      "SIUL2": "EIRQ, 2",
+      "EMIOS_0": "EMIOS_CH, 2_G",
+      "LPSPI_3": "PCS2",
+      "LPSPI_0": "PCS2",
+      "LPCMP_0": "IN, 2",
+      "FLEXCAN_0": "RX",
+      "FLEXCAN_1": "RX",
+      "LPUART_0": "RX"
+    }
+  },
+  {
+    "pin_num": "29",
+    "pin_signal": "PTC3",
+    "peripherals": {
+      "SIUL2": "EIRQ, 3",
+      "EMIOS_0": "EMIOS_CH, 3_G",
+      "FLEXCAN_0": "TX",
+      "LPUART_0": "TX",
+      "FLEXCAN_1": "TX",
+      "LPCMP_0": "IN, 4"
+    }
+  },
+  {
+    "pin_num": "96",
+    "pin_signal": "PTC4",
+    "peripherals": {
+      "SIUL2": "EIRQ, 4",
+      "EMIOS_0": "EMIOS_CH, 8_X",
+      "FLEXIO": "FXIO_D, 5",
+      "LPI2C_1": "SCL",
+      "JTAG": "TCK",
+      "SWD": "CLK"
+    }
+  },
+  {
+    "pin_num": "95",
+    "pin_signal": "PTC5",
+    "peripherals": {
+      "SIUL2": "EIRQ, 5",
+      "EMIOS_0": "EMIOS_CH, 16_X",
+      "FLEXIO": "FXIO_D, 4",
+      "ADC_1": "IN, 38",
+      "JTAG": "TDI",
+      "LPI2C_1": "HREQ"
+    }
+  },
+  {
+    "pin_num": "81",
+    "pin_signal": "PTC6",
+    "peripherals": {
+      "SIUL2": "EIRQ, 6",
+      "LPI2C_1": "SDA",
+      "FLEXIO": "FXIO_D, 11",
+      "LPSPI_1": "PCS1",
+      "LCU_0": "LC1_OUT, 3",
+      "EMIOS_1": "EMIOS_CH, 6_H",
+      "LPSPI_0": "PCS1",
+      "ADC_0": "MA, 2",
+      "WKPU": "WKPU, 3",
+      "ADC_1": "IN, 42",
+      "FLEXCAN_2": "RX",
+      "LPUART_1": "RX"
+    }
+  },
+  {
+    "pin_num": "80",
+    "pin_signal": "PTC7",
+    "peripherals": {
+      "SIUL2": "EIRQ, 7",
+      "FLEXIO": "FXIO_D, 10",
+      "LPUART_1": "TX",
+      "LPI2C_1": "SCL",
+      "LCU_0": "LC1_OUT, 2",
+      "EMIOS_1": "EMIOS_CH, 7_H",
+      "LPSPI_0": "PCS0",
+      "FLEXCAN_2": "TX",
+      "WKPU": "WKPU, 2",
+      "ADC_1": "IN, 40",
+      "LPI2C_0": "HREQ"
+    }
+  },
+  {
+    "pin_num": "56",
+    "pin_signal": "PTC8",
+    "peripherals": {
+      "SIUL2": "EIRQ, 16",
+      "LPI2C_0": "SCL",
+      "FLEXCAN_1": "TX",
+      "EMIOS_1": "EMIOS_CH, 9_H",
+      "LCU_1": "LC1_OUT, 3",
+      "LPSPI_0": "SCK",
+      "FLEXIO": "FXIO_D, 12",
+      "ADC_0": "IN, 36",
+      "LPUART_1": "RX",
+      "LPUART_0": "CTS"
+    }
+  },
+  {
+    "pin_num": "55",
+    "pin_signal": "PTC9",
+    "peripherals": {
+      "SIUL2": "EIRQ, 17",
+      "LPI2C_0": "SDA",
+      "LPUART_1": "TX",
+      "LPUART_0": "RTS",
+      "EMIOS_1": "EMIOS_CH, 8_X",
+      "LCU_1": "LC1_OUT, 2",
+      "LPSPI_0": "SDI",
+      "FLEXIO": "FXIO_D, 13",
+      "ADC_0": "IN, 37",
+      "WKPU": "WKPU, 10",
+      "FLEXCAN_1": "RX"
+    }
+  },
+  {
+    "pin_num": "52",
+    "pin_signal": "PTC10",
+    "peripherals": {
+      "SIUL2": "EIRQ, 18",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LPSPI_2": "TRG",
+      "LCU_1": "SYNC, 2",
+      "EMIOS_1": "OUT_DIS, 3",
+      "LCU_0": "SYNC, 2",
+      "ADC_1": "EXTRG_SYNC",
+      "TRGMUX": "TRGMUX_IN, 11",
+      "ADC_0": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "FLEXIO": "EXTTRG, 3",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "51",
+    "pin_signal": "PTC11",
+    "peripherals": {
+      "SIUL2": "EIRQ, 19",
+      "EMIOS_1": "OUT_DIS, 3",
+      "FLEXIO": "EXTTRG, 3",
+      "LCU_1": "SYNC, 2",
+      "LCU_0": "SYNC, 2",
+      "WKPU": "WKPU, 18",
+      "ADC_0": "EXTRG_SYNC",
+      "TRGMUX": "TRGMUX_IN, 10",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPSPI_2": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "50",
+    "pin_signal": "PTC12",
+    "peripherals": {
+      "SIUL2": "EIRQ, 20",
+      "ADC_1": "MA, 2",
+      "EMIOS_1": "EMIOS_CH, 2_H",
+      "EMIOS_0": "EMIOS_CH, 22_X",
+      "LPSPI_2": "PCS1",
+      "LCU_1": "LC2_OUT, 1"
+    }
+  },
+  {
+    "pin_num": "49",
+    "pin_signal": "PTC13",
+    "peripherals": {
+      "SIUL2": "EIRQ, 21",
+      "EMIOS_1": "EMIOS_CH, 3_H",
+      "EMIOS_0": "EMIOS_CH, 23_X",
+      "ADC_1": "MA, 1",
+      "LCU_1": "LC2_OUT, 0"
+    }
+  },
+  {
+    "pin_num": "46",
+    "pin_signal": "PTC14",
+    "peripherals": {
+      "SIUL2": "EIRQ, 22",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LPSPI_2": "TRG",
+      "ADC_0": "EXTRG_SYNC",
+      "EMIOS_1": "OUT_DIS, 3",
+      "LCU_1": "SYNC, 2",
+      "FLEXCAN_2": "RX",
+      "TRGMUX": "TRGMUX_IN, 9",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "FLEXIO": "EXTTRG, 3",
+      "LCU_0": "SYNC, 2",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "45",
+    "pin_signal": "PTC15",
+    "peripherals": {
+      "SIUL2": "EIRQ, 23",
+      "FLEXCAN_2": "TX",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LPSPI_2": "TRG",
+      "ADC_0": "EXTRG_SYNC",
+      "LPUART_2": "TRG",
+      "LCU_1": "SYNC, 2",
+      "LPI2C_1": "SCL",
+      "TRGMUX": "TRGMUX_IN, 8",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "EMIOS_1": "OUT_DIS, 3",
+      "FLEXIO": "EXTTRG, 3",
+      "LCU_0": "SYNC, 2",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "44",
+    "pin_signal": "PTC16",
+    "peripherals": {
+      "SIUL2": "GPIO, 80",
+      "LPSPI_3": "SDI",
+      "EMIOS_1": "EMIOS_CH, 9_H",
+      "LPI2C_1": "SDA",
+      "FLEXIO": "FXIO_D, 15",
+      "ADC_0": "IN, 38",
+      "FLEXCAN_2": "RX",
+      "LPUART_2": "RX"
+    }
+  },
+  {
+    "pin_num": "43",
+    "pin_signal": "PTC17",
+    "peripherals": {
+      "SIUL2": "GPIO, 81",
+      "LPSPI_3": "SCK",
+      "FLEXCAN_2": "TX",
+      "LPI2C_1": "SCLS",
+      "FLEXIO": "FXIO_D, 2"
+    }
+  },
+  {
+    "pin_num": "4",
+    "pin_signal": "PTD0",
+    "peripherals": {
+      "SIUL2": "EIRQ, 8",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LPSPI_3": "SDO",
+      "FLEXIO": "EXTTRG, 3",
+      "TRGMUX": "TRGMUX_IN, 7",
+      "LOGIC": "LOGIC1",
+      "LPCMP_0": "WIN_SMP",
+      "EDMA": "DONE, 7",
+      "EMIOS_1": "OUT_DIS, 3",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPSPI_2": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LCU_0": "SYNC, 2",
+      "LCU_1": "SYNC, 2",
+      "PIT_0": "TRIG, 4",
+      "PIT_1": "TRIG, 3",
+      "ARM": "CM7_0_RXEV",
+      "WKPU": "WKPU, 6",
+      "ADC_0": "EXTRG_SYNC",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "3",
+    "pin_signal": "PTD1",
+    "peripherals": {
+      "SIUL2": "EIRQ, 9",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LPSPI_3": "SCK",
+      "FLEXIO": "EXTTRG, 3",
+      "TRGMUX": "TRGMUX_IN, 6",
+      "LOGIC": "LOGIC1",
+      "LPCMP_0": "WIN_SMP",
+      "EDMA": "DONE, 7",
+      "EMIOS_1": "OUT_DIS, 3",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPSPI_2": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LCU_0": "SYNC, 2",
+      "LCU_1": "SYNC, 2",
+      "PIT_0": "TRIG, 4",
+      "PIT_1": "TRIG, 3",
+      "ARM": "CM7_0_RXEV",
+      "ADC_0": "EXTRG_SYNC",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "71",
+    "pin_signal": "PTD2",
+    "peripherals": {
+      "SIUL2": "EIRQ, 10",
+      "LCU_0": "SYNC, 2",
+      "EMIOS_1": "OUT_DIS, 3",
+      "LPSPI_1": "TRG",
+      "FLEXIO": "EXTTRG, 3",
+      "LPUART_3": "TRG",
+      "WKPU": "WKPU, 9",
+      "ADC_0": "EXTRG_SYNC",
+      "TRGMUX": "TRGMUX_IN, 5",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LCU_1": "SYNC, 2",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_2": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG"
+    }
+  },
+  {
+    "pin_num": "70",
+    "pin_signal": "PTD3",
+    "peripherals": {
+      "SIUL2": "EIRQ, 11",
+      "EMIOS_1": "OUT_DIS, 3",
+      "LPSPI_1": "TRG",
+      "FLEXIO": "EXTTRG, 3",
+      "LCU_0": "SYNC, 2",
+      "SYSTEM": "NMI_b",
+      "WKPU": "WKPU, 1",
+      "ADC_0": "EXTRG_SYNC",
+      "LPUART_3": "TRG",
+      "TRGMUX": "TRGMUX_IN, 4",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "EMIOS_0": "OUT_DIS, 3",
+      "LCU_1": "SYNC, 2",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_2": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG"
+    }
+  },
+  {
+    "pin_num": "69",
+    "pin_signal": "PTD4",
+    "peripherals": {
+      "SIUL2": "EIRQ, 12",
+      "EMIOS_1": "EMIOS_CH, 23_X",
+      "LPSPI_1": "PCS1",
+      "LCU_0": "LC1_OUT, 2",
+      "ADC_0": "IN, 43",
+      "WKPU": "WKPU, 22"
+    }
+  },
+  {
+    "pin_num": "33",
+    "pin_signal": "PTD5",
+    "peripherals": {
+      "SIUL2": "EIRQ, 13",
+      "EMIOS_0": "OUT_DIS, 3",
+      "FLEXIO": "EXTTRG, 3",
+      "LPSPI_0": "TRG",
+      "TRGMUX": "TRGMUX_IN, 7",
+      "ADC_0": "EXTRG_SYNC",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "EMIOS_1": "OUT_DIS, 3",
+      "LCU_0": "SYNC, 2",
+      "LCU_1": "SYNC, 2",
+      "LPCMP_0": "WIN_SMP",
+      "LPI2C_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPSPI_2": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "32",
+    "pin_signal": "PTD6",
+    "peripherals": {
+      "SIUL2": "EIRQ, 14",
+      "FLEXIO": "FXIO_D, 13",
+      "EMIOS_1": "EMIOS_CH, 12_H",
+      "LPSPI_0": "PCS0",
+      "LPCMP_0": "IN, 7",
+      "LPUART_2": "RX"
+    }
+  },
+  {
+    "pin_num": "31",
+    "pin_signal": "PTD7",
+    "peripherals": {
+      "SIUL2": "EIRQ, 15",
+      "LPUART_2": "TX",
+      "LPSPI_3": "PCS3",
+      "LPSPI_0": "PCS3",
+      "LPCMP_0": "IN, 6"
+    }
+  },
+  {
+    "pin_num": "42",
+    "pin_signal": "PTD8",
+    "peripherals": {
+      "SIUL2": "EIRQ, 24",
+      "LPSPI_3": "SDO",
+      "LPI2C_1": "SDA",
+      "FLEXIO": "FXIO_D, 11",
+      "EMIOS_0": "EMIOS_CH, 12_H"
+    }
+  },
+  {
+    "pin_num": "41",
+    "pin_signal": "PTD9",
+    "peripherals": {
+      "SIUL2": "EIRQ, 25",
+      "LPI2C_1": "SCL",
+      "FLEXIO": "FXIO_D, 10",
+      "EMIOS_0": "EMIOS_CH, 13_H"
+    }
+  },
+  {
+    "pin_num": "36",
+    "pin_signal": "PTD10",
+    "peripherals": {
+      "SIUL2": "EIRQ, 26",
+      "EMIOS_0": "EMIOS_CH, 16_X",
+      "EMIOS_1": "EMIOS_CH, 10_H",
+      "LPSPI_0": "SDI",
+      "SYSTEM": "CLKOUT_RUN"
+    }
+  },
+  {
+    "pin_num": "35",
+    "pin_signal": "PTD11",
+    "peripherals": {
+      "SIUL2": "EIRQ, 27",
+      "EMIOS_0": "EMIOS_CH, 17_Y",
+      "LPSPI_0": "SCK",
+      "LPUART_2": "CTS"
+    }
+  },
+  {
+    "pin_num": "34",
+    "pin_signal": "PTD12",
+    "peripherals": {
+      "SIUL2": "EIRQ, 28",
+      "EMIOS_0": "EMIOS_CH, 18_Y",
+      "LPUART_2": "RTS",
+      "LPSPI_0": "SDO",
+      "LPI2C_1": "HREQ"
+    }
+  },
+  {
+    "pin_num": "25",
+    "pin_signal": "PTD13",
+    "peripherals": {
+      "SIUL2": "EIRQ, 29",
+      "EMIOS_0": "EMIOS_CH, 20_Y",
+      "FLEXIO": "FXIO_D, 7",
+      "LPI2C_0": "SDA",
+      "WKPU": "WKPU, 24",
+      "LPUART_1": "RX"
+    }
+  },
+  {
+    "pin_num": "24",
+    "pin_signal": "PTD14",
+    "peripherals": {
+      "SIUL2": "EIRQ, 30",
+      "EMIOS_0": "EMIOS_CH, 21_Y",
+      "LPUART_1": "TX",
+      "LPI2C_0": "SCL",
+      "LPCMP_0": "RRT",
+      "SYSTEM": "CLKOUT_RUN"
+    }
+  },
+  {
+    "pin_num": "22",
+    "pin_signal": "PTD15",
+    "peripherals": {
+      "SIUL2": "EIRQ, 31",
+      "FLEXIO": "FXIO_D, 10",
+      "EMIOS_0": "EMIOS_CH, 0_X",
+      "EMIOS_1": "EMIOS_CH, 14_H",
+      "LPSPI_0": "SCK",
+      "LPCMP_0": "IN, 1",
+      "LPUART_2": "CTS"
+    }
+  },
+  {
+    "pin_num": "21",
+    "pin_signal": "PTD16",
+    "peripherals": {
+      "SIUL2": "GPIO, 112",
+      "EMIOS_0": "EMIOS_CH, 1_G",
+      "LPSPI_0": "SDI",
+      "EMIOS_1": "EMIOS_CH, 15_H",
+      "LPUART_2": "RTS",
+      "LPCMP_0": "IN, 5"
+    }
+  },
+  {
+    "pin_num": "20",
+    "pin_signal": "PTD17",
+    "peripherals": {
+      "SIUL2": "EIRQ, 24",
+      "EMIOS_0": "EMIOS_CH, 18_Y",
+      "LPSPI_3": "PCS0",
+      "FLEXIO": "FXIO_D, 9",
+      "LPUART_2": "RX"
+    }
+  },
+  {
+    "pin_num": "94",
+    "pin_signal": "PTE0",
+    "peripherals": {
+      "SIUL2": "EIRQ, 0",
+      "LPSPI_0": "SDI",
+      "FLEXIO": "FXIO_D, 3",
+      "WKPU": "WKPU, 26",
+      "ADC_1": "IN, 2"
+    }
+  },
+  {
+    "pin_num": "93",
+    "pin_signal": "PTE1",
+    "peripherals": {
+      "SIUL2": "EIRQ, 1",
+      "LPSPI_0": "SCK",
+      "FLEXIO": "FXIO_D, 2",
+      "ADC_1": "IN, 3"
+    }
+  },
+  {
+    "pin_num": "85",
+    "pin_signal": "PTE2",
+    "peripherals": {
+      "SIUL2": "EIRQ, 2",
+      "LPSPI_0": "SDO",
+      "EMIOS_0": "EMIOS_CH, 3_G",
+      "EMIOS_1": "EMIOS_CH, 8_X",
+      "FLEXIO": "FXIO_D, 13",
+      "ADC_0": "MA, 0",
+      "WKPU": "WKPU, 27",
+      "ADC_1": "IN, 5",
+      "LPUART_1": "CTS"
+    }
+  },
+  {
+    "pin_num": "18",
+    "pin_signal": "PTE3",
+    "peripherals": {
+      "SIUL2": "EIRQ, 3",
+      "EMIOS_0": "OUT_DIS, 3",
+      "FLEXIO": "EXTTRG, 3",
+      "LPUART_2": "TRG",
+      "LPCMP_0": "WIN_SMP",
+      "TRGMUX": "TRGMUX_IN, 6",
+      "ADC_0": "EXTRG_SYNC",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "ARM": "CM7_0_RXEV",
+      "EMIOS_1": "OUT_DIS, 3",
+      "LCU_0": "SYNC, 2",
+      "LCU_1": "SYNC, 2",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPSPI_2": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "84",
+    "pin_signal": "PTE6",
+    "peripherals": {
+      "SIUL2": "EIRQ, 6",
+      "LPSPI_0": "PCS2",
+      "LPUART_1": "RTS",
+      "EMIOS_1": "EMIOS_CH, 14_H",
+      "FLEXIO": "FXIO_D, 12",
+      "ADC_0": "MA, 1",
+      "ADC_1": "IN, 6",
+      "WKPU": "WKPU, 29"
+    }
+  },
+  {
+    "pin_num": "59",
+    "pin_signal": "PTE7",
+    "peripherals": {
+      "SIUL2": "GPIO, 135",
+      "EMIOS_0": "EMIOS_CH, 7_G",
+      "LPSPI_3": "SCK",
+      "FLEXIO": "FXIO_D, 11"
+    }
+  },
+  {
+    "pin_num": "26",
+    "pin_signal": "PTE8",
+    "peripherals": {
+      "SIUL2": "EIRQ, 7",
+      "LPSPI_3": "PCS1",
+      "EMIOS_0": "EMIOS_CH, 6_G",
+      "FLEXIO": "FXIO_D, 8",
+      "LPCMP_0": "IN, 3"
+    }
+  },
+  {
+    "pin_num": "23",
+    "pin_signal": "PTE9",
+    "peripherals": {
+      "SIUL2": "EIRQ, 8",
+      "EMIOS_0": "EMIOS_CH, 7_G",
+      "EMIOS_1": "EMIOS_CH, 13_H",
+      "FLEXIO": "FXIO_D, 11",
+      "LPCMP_0": "IN, 0",
+      "LPUART_2": "CTS"
+    }
+  },
+  {
+    "pin_num": "6",
+    "pin_signal": "PTE10",
+    "peripherals": {
+      "SIUL2": "EIRQ, 9",
+      "LPSPI_3": "SDI",
+      "LPSPI_2": "RXDATA_TRG",
+      "EMIOS_0": "RELOAD_OUT, 0",
+      "SYSTEM": "CLKOUT_STANDBY",
+      "FLEXIO": "EXTTRG_OUT, 3",
+      "TRGMUX": "TRGMUX_OUT, 4",
+      "LOGIC": "LOGIC1",
+      "LPCMP_0": "OUT",
+      "EDMA": "DONE, 7",
+      "EMIOS_1": "RELOAD_OUT, 0",
+      "LPI2C_0": "TARGET_TRGOUT",
+      "LPSPI_0": "RXDATA_TRG",
+      "LPSPI_1": "RXDATA_TRG",
+      "LPUART_0": "RXIDLE_TRG",
+      "LPUART_1": "RXIDLE_TRG",
+      "LPUART_2": "RXIDLE_TRG",
+      "LCU_0": "LC2_OUT, 3",
+      "LCU_1": "LC2_OUT, 3",
+      "PIT_0": "TRIG, 4",
+      "PIT_1": "TRIG, 3",
+      "ARM": "CM7_0_TXEV",
+      "ADC_0": "IN, 5"
+    }
+  },
+  {
+    "pin_num": "5",
+    "pin_signal": "PTE11",
+    "peripherals": {
+      "SIUL2": "EIRQ, 10",
+      "LPSPI_2": "TRG",
+      "EMIOS_0": "OUT_DIS, 3",
+      "FLEXIO": "EXTTRG, 3",
+      "TRGMUX": "TRGMUX_IN, 8",
+      "LOGIC": "LOGIC1",
+      "LPCMP_0": "WIN_SMP",
+      "EDMA": "DONE, 7",
+      "EMIOS_1": "OUT_DIS, 3",
+      "LPI2C_0": "TRG",
+      "LPSPI_0": "TRG",
+      "LPSPI_1": "TRG",
+      "LPUART_0": "TRG",
+      "LPUART_1": "TRG",
+      "LPUART_2": "TRG",
+      "LCU_0": "SYNC, 2",
+      "LCU_1": "SYNC, 2",
+      "PIT_0": "TRIG, 4",
+      "PIT_1": "TRIG, 3",
+      "ARM": "CM7_0_RXEV",
+      "WKPU": "WKPU, 28",
+      "ADC_0": "EXTRG_SYNC",
+      "ADC_1": "EXTRG_SYNC",
+      "BCTU": "TRIG, 47",
+      "LPUART_3": "TRG"
+    }
+  },
+  {
+    "pin_num": "19",
+    "pin_signal": "PTE12",
+    "peripherals": {
+      "SIUL2": "EIRQ, 11",
+      "LPCMP_0": "RRT",
+      "LPUART_2": "TX",
+      "EMIOS_1": "EMIOS_CH, 5_H",
+      "FLEXIO": "FXIO_D, 7"
+    }
+  },
+  {
+    "pin_num": "7",
+    "pin_signal": "PTE13",
+    "peripherals": {
+      "SIUL2": "EIRQ, 12",
+      "EMIOS_1": "EMIOS_CH, 5_H",
+      "LPSPI_2": "PCS0",
+      "FLEXIO": "FXIO_D, 5",
+      "ADC_1": "IN, 43"
+    }
+  },
+  {
+    "pin_num": "2",
+    "pin_signal": "PTE15",
+    "peripherals": {
+      "SIUL2": "EIRQ, 14",
+      "FCCU": "EIN, 0",
+      "LPSPI_2": "RXDATA_TRG",
+      "EMIOS_0": "RELOAD_OUT, 0",
+      "FLEXIO": "EXTTRG_OUT, 3",
+      "TRGMUX": "TRGMUX_OUT, 6",
+      "LOGIC": "LOGIC1",
+      "LPCMP_0": "OUT",
+      "EDMA": "DONE, 7",
+      "EMIOS_1": "RELOAD_OUT, 0",
+      "LPI2C_0": "TARGET_TRGOUT",
+      "LPSPI_0": "RXDATA_TRG",
+      "LPSPI_1": "RXDATA_TRG",
+      "LPUART_0": "RXIDLE_TRG",
+      "LPUART_1": "CTS",
+      "LPUART_2": "RXIDLE_TRG",
+      "LCU_0": "LC2_OUT, 3",
+      "LCU_1": "LC2_OUT, 3",
+      "PIT_0": "TRIG, 4",
+      "PIT_1": "TRIG, 3",
+      "ARM": "CM7_0_TXEV",
+      "ADC_0": "IN, 3",
+      "LPUART_3": "RX"
+    }
+  },
+  {
+    "pin_num": "1",
+    "pin_signal": "PTE16",
+    "peripherals": {
+      "SIUL2": "EIRQ, 15",
+      "FCCU": "EIN, 1",
+      "LPUART_3": "TX",
+      "LPSPI_2": "RXDATA_TRG",
+      "EMIOS_0": "RELOAD_OUT, 0",
+      "LPUART_1": "RXIDLE_TRG",
+      "FLEXIO": "EXTTRG_OUT, 3",
+      "TRGMUX": "TRGMUX_OUT, 7",
+      "LOGIC": "LOGIC1",
+      "LPCMP_0": "OUT",
+      "EDMA": "DONE, 7",
+      "EMIOS_1": "RELOAD_OUT, 0",
+      "LPI2C_0": "TARGET_TRGOUT",
+      "LPSPI_0": "RXDATA_TRG",
+      "LPSPI_1": "RXDATA_TRG",
+      "LPUART_0": "RXIDLE_TRG",
+      "LPUART_2": "RXIDLE_TRG",
+      "LCU_0": "LC2_OUT, 3",
+      "LCU_1": "LC2_OUT, 3",
+      "PIT_0": "TRIG, 4",
+      "PIT_1": "TRIG, 3",
+      "ARM": "CM7_0_TXEV",
+      "ADC_0": "IN, 4",
+      "WKPU": "WKPU, 19"
+    }
+  },
+  {
+    "pin_num": "15",
+    "pin_signal": "EXTAL",
+    "peripherals": {
+      "FXOSC": "EXTAL"
+    }
+  },
+  {
+    "pin_num": "17",
+    "pin_signal": "XTAL",
+    "peripherals": {
+      "FXOSC": "XTAL"
+    }
+  },
+  {
+    "pin_num": "13",
+    "pin_signal": "V11_13",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "60",
+    "pin_signal": "V11_60",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "11",
+    "pin_signal": "V25",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "10",
+    "pin_signal": "VDD_HV_A_10",
+    "peripherals": {
+      "LPCMP_0": "DAC_8bit_VREFH1"
+    }
+  },
+  {
+    "pin_num": "37",
+    "pin_signal": "VDD_HV_A_37",
+    "peripherals": {
+      "LPCMP_0": "DAC_8bit_VREFH1"
+    }
+  },
+  {
+    "pin_num": "62",
+    "pin_signal": "VDD_HV_A_62",
+    "peripherals": {
+      "LPCMP_0": "DAC_8bit_VREFH1"
+    }
+  },
+  {
+    "pin_num": "87",
+    "pin_signal": "VDD_HV_A_87",
+    "peripherals": {
+      "LPCMP_0": "DAC_8bit_VREFH1"
+    }
+  },
+  {
+    "pin_num": "8",
+    "pin_signal": "VREFH",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "9",
+    "pin_signal": "VREFL",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "12",
+    "pin_signal": "VSS_12",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "14",
+    "pin_signal": "VSS_14",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "16",
+    "pin_signal": "VSS_16",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "38",
+    "pin_signal": "VSS_38",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "61",
+    "pin_signal": "VSS_61",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "86",
+    "pin_signal": "VSS_86",
+    "peripherals": {}
+  }
+]

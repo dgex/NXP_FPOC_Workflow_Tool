@@ -1,0 +1,238 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nxp.com/board-migrator/migration_config.schema.json",
+  "title": "Board Migrator migration config",
+  "description": "OPTIONAL single JSON file that front-loads a board-migrator run: the project to port, the source/target board artifacts and documentation, the EVK SDK, explicit toolchain paths, and environment variables to apply to the local runtime for the session. The file is JSON-first with interactive fallback: when present it is the source of truth, and the agent only prompts for REQUIRED fields that are missing or invalid. Only inputs.source_project and inputs.evk_sdk are REQUIRED; every other field is OPTIONAL, including inputs.source_config and inputs.target_board_config (many projects have no vendor config artifact - the agent falls back to init code / documentation). A partial file is valid.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Project-level identity. Both fields optional; the agent derives/auto-detects and announces when absent.",
+      "properties": {
+        "demo_name": {
+          "type": "string",
+          "description": "Names the output tree; the freestanding project is created at ./output/${DEMO_NAME}/ (e.g. 'lpuart_gps', 'elcdif_sdcard'). If omitted, the agent derives it from the source project's purpose and announces it."
+
+        },
+        "target_is_evk": {
+          "type": "boolean",
+          "description": "true if the deliverable targets the EVK board itself; false if it targets a DISTINCT custom board. If omitted, the agent auto-detects by comparing the requested board name to the EVK board name in the SDK."
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Paths to the migration inputs. Only source_project and evk_sdk are REQUIRED for a complete run; the rest are OPTIONAL.",
+      "required": ["source_project", "evk_sdk"],
+      "properties": {
+        "source_project": {
+          "type": "string",
+          "description": "REQUIRED. Path to the original project to port (or a natural-language idea captured as text, if no code)."
+        },
+        "evk_sdk": {
+          "type": "string",
+          "description": "REQUIRED. Local path to the new board MCU's EVK SDK (the only SDK used for references, drivers, startup, linker, and the deliverable)."
+        },
+        "source_config": {
+          "type": "string",
+          "description": "OPTIONAL. The source's own machine-readable hardware config, if one exists: STM32CubeMX .ioc, Zephyr devicetree (.dts/.dtsi/.overlay), ESP-IDF sdkconfig, MCUXpresso .mex, Arduino pins_arduino.h, or the source linker/.map. MANY PROJECTS HAVE NONE - when absent the agent falls back to init code, then source_docs. Do not treat absence as an error."
+        },
+        "target_board_config": {
+          "type": "string",
+          "description": "OPTIONAL. The new/custom board's own structured artifact (its .ioc/dts/.mex), when the deliverable targets a DISTINCT custom board that has one. Irrelevant when target_is_evk is true; when absent, target_docs + chipdocs are the authority. Do not treat absence as an error."
+        },
+        "source_docs": {
+          "type": "string",
+          "description": "OPTIONAL. Folder of ALL relevant documentation for the SOURCE board/MCU (schematics, reference manuals, datasheets, pinouts, netlists, BOMs, app notes). Indexed page by page and reviewed in Phase 1 (bm.py inputs)."
+        },
+        "target_docs": {
+          "type": "string",
+          "description": "OPTIONAL. Folder of ALL relevant documentation for the TARGET/custom board/MCU (same kinds of files), when target != EVK. The netlist/pinout is the authority for which SoC pin each net routes to."
+        },
+        "evk_design": {
+          "type": "string",
+          "description": "OPTIONAL. A separate folder of the EVK's own board design files, if supplied. Supplements the EVK SDK board files as the EVK-layer source."
+        },
+        "source_netlist": {
+          "type": "string",
+          "description": "OPTIONAL. The SOURCE board's netlist exported from the CAD tool (KiCad .net, Telesis, Protel, IPC-D-356 or a CSV net list). Parsed by bm.py inputs tables; a netlist is the authority for which pin joins which net. Without it the schematic PDF is used and its facts are marked unreliable."
+        },
+        "source_bom": {
+          "type": "string",
+          "description": "OPTIONAL. The SOURCE board's bill of materials (CSV or XLSX). Shows which parts are populated (do-not-populate lines are marked)."
+        },
+        "target_netlist": {
+          "type": "string",
+          "description": "OPTIONAL. The TARGET/custom board's netlist (same formats as source_netlist). The authority for which SoC pin each net routes to when the target is not the EVK."
+        },
+        "target_bom": {
+          "type": "string",
+          "description": "OPTIONAL. The TARGET/custom board's bill of materials (CSV or XLSX)."
+        }
+      }
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL explicit paths to build/debug tools so the agent does not have to search PATH. Any field may be a directory (a bin/ folder to prepend to PATH) or a direct executable path. When a field is absent the agent falls back to normal PATH discovery.",
+      "properties": {
+        "arm_gcc_bin": {
+          "type": "string",
+          "description": "Path to the ARM GCC toolchain bin directory (containing arm-none-eabi-gcc), or the compiler executable itself."
+        },
+        "cmake": {
+          "type": "string",
+          "description": "Path to the cmake executable or its bin directory."
+        },
+        "ninja": {
+          "type": "string",
+          "description": "Path to the ninja executable or its bin directory."
+        },
+        "make": {
+          "type": "string",
+          "description": "Path to the make executable or its bin directory (alternative to ninja)."
+        },
+        "python": {
+          "type": "string",
+          "description": "Path to the python3 executable used to run the skill scripts."
+        },
+        "config_tools_path": {
+          "type": "string",
+          "description": "Path to the locally installed NXP Config Tools (MCUX_CFG_*), used by the pin-clock-config generator at Phase 6. Equivalent to setting MCUX_CONFIG_TOOLS_PATH."
+        },
+        "jlink": {
+          "type": "string",
+          "description": "Path to the SEGGER J-Link installation (used by the mcu-runtime-debug flash/verify step)."
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL shared lesson memory. OFF by default: it is used only when enabled is true (then it needs repo_url or repo_path; with neither, memory stays off). The agent clones it (scripts/memory.py sync), searches PROMOTED lessons at fixed points, proposes scrubbed lessons AS IT WORKS (each is committed on a run branch), and at Phase 9 pushes that branch (never the default branch) and prints the pull-request link. A human reviews the pull request and promotes lessons. Leave it off, or set enabled=false, to turn all of this off.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Set true to use the shared lesson memory. Default false: a missing block, a missing key or any other value means off."
+        },
+        "repo_url": {
+          "type": "string",
+          "description": "Git URL of the knowledge repository. Needed when enabled is true, unless repo_path is set. There is no default."
+        },
+        "repo_path": {
+          "type": "string",
+          "description": "OPTIONAL local clone to use as-is instead of cloning repo_url (reviewers, tests, offline work). Falls back to $BOARDMIG_MEMORY_REPO. When set, sync does not touch git."
+        },
+        "cache_dir": {
+          "type": "string",
+          "description": "OPTIONAL folder for the tool-owned clone. Default ~/.boardmig/memory/<hash of repo_url>. Do not edit it by hand: sync resets it."
+        },
+        "publish": {
+          "type": "string",
+          "enum": ["branch", "off"],
+          "description": "branch (default): push this run's lesson branch at Phase 9 and print the pull-request link. off: keep them local."
+        },
+        "pr_link_template": {
+          "type": "string",
+          "description": "OPTIONAL pull-request URL for the run branch, used when the server prints no link in its reply to the push. Placeholders: {host} {owner} {repo} {branch} {branch_urlencoded}, filled from repo_url. Example: https://{host}/{owner}/{repo}/compare/{branch}. Not needed for github.com and gitlab.com."
+        },
+        "scrub_terms": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "OPTIONAL extra words the lesson scrubber must remove (customer, product and board names). The source folder name and demo name are always scrubbed."
+        }
+      }
+    },
+    "index": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL page index of the documents (scripts/inputs_index.py, Phase 1). The index of a run always lives in output/inputs_index/. Setting cache_dir adds a shared cache keyed by the file hash, so a large manual is indexed once across migrations. Without cache_dir no shared cache is used.",
+      "properties": {
+        "cache_dir": {
+          "type": "string",
+          "description": "OPTIONAL folder for the shared index cache. Derived text is stored there, on this machine only; it is never sent anywhere and never goes into shared lesson memory."
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "description": "OPTIONAL environment variables applied to the local session only if they are not already set (e.g. MCUX_CONFIG_TOOLS_PATH, ARMGCC_DIR). Keys are variable names; values are strings.",
+      "additionalProperties": { "type": "string" }
+    },
+    "guidelines": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL extra coding guideline files. The shipped default (references/guidelines/embedded_c_guidelines.md) is always used. scripts/guidelines.py resolve joins it with these files, in the listed order, into output/effective_guidelines.md. Where a listed file conflicts with the default, the listed file wins. Every listed path must exist; a missing file is an error, never skipped silently.",
+      "properties": {
+        "files": {
+          "type": "array",
+          "description": "Paths of guideline files (Markdown or plain text), in priority order: a later file wins over an earlier one.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "debug": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL limits of the debug budget (mcu-runtime-debug/scripts/debug_budget.py, Phase 7). Each milestone has its own budget, and the clock starts at the first flash of the milestone, so the time spent on the build is not counted. Without this block the defaults apply: 15 minutes and 5 iterations.",
+      "properties": {
+        "max_minutes": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "OPTIONAL wall-clock limit of one milestone, in minutes, counted from its first flash. Default 15."
+        },
+        "max_iterations": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "OPTIONAL limit of failed flash/reset/triage/rebuild iterations in one milestone. Default 5."
+        }
+      }
+    },
+    "additional_hardware": {
+      "type": "array",
+      "description": "OPTIONAL list of extra hardware attached to the board that the source project, its config artifact, and the board docs would not otherwise reveal - e.g. Arduino / mikroBUS / FeatherWing shields, click boards, sensor or memory breakouts, displays, external SD/flash modules, radios, or anything wired to a header/connector. The agent FOLDS these into the per-board HARDWARE INVENTORY (Phase 1) and counts them on the AVAILABLE side of feasibility (Phase 2) and in the board_map / capability_gaps (Phase 4). Absence is normal. Only 'name' is required per entry.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "REQUIRED. Human-readable name of the part or board (e.g. 'MIKROE Weather Click', 'Arduino motor shield', 'Adafruit 2.8in TFT')."
+          },
+          "type": {
+            "type": "string",
+            "enum": ["shield", "click", "breakout", "sensor", "display", "memory", "radio", "connector", "other"],
+            "description": "OPTIONAL category of the part."
+          },
+          "interface": {
+            "type": "string",
+            "description": "OPTIONAL bus/interface the part uses, free text (e.g. 'I2C', 'SPI', 'UART', 'GPIO', 'ADC', 'I2C + 2 GPIO')."
+          },
+          "connection": {
+            "type": "string",
+            "description": "OPTIONAL how/where the part attaches - the header, connector, socket, or nets (e.g. 'Arduino header J23, I2C0', 'mikroBUS socket 1', 'GPIO PTB0/PTB1')."
+          },
+          "part_number": {
+            "type": "string",
+            "description": "OPTIONAL primary part/chip number on the module (e.g. 'BME280', 'ILI9341'), useful for a chipdocs / datasheet lookup."
+          },
+          "docs": {
+            "type": "string",
+            "description": "OPTIONAL path to a file or folder of documentation for this part (datasheet, schematic, app note). Existence-checked like the other paths; read in Phase 1."
+          },
+          "notes": {
+            "type": "string",
+            "description": "OPTIONAL free-text notes (voltage domain, populated pull-ups, jumper settings, quirks)."
+          }
+        }
+      }
+    }
+  }
+}

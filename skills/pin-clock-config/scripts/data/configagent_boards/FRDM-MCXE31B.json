@@ -1,0 +1,13 @@
+{
+  "board": "FRDM-MCXE31B",
+  "default_soc": "MCXE31BMPB",
+  "compatible_soc": [
+    "MCXE315MLF",
+    "MCXE315MPA",
+    "MCXE316MLF",
+    "MCXE316MPA",
+    "MCXE317MPA",
+    "MCXE317MPB",
+    "MCXE31BMPB"
+  ]
+}

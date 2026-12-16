@@ -1,0 +1,10 @@
+{
+  "board": "FRDM-MCXA174",
+  "default_soc": "MCXA174VLL",
+  "compatible_soc": [
+    "MCXA174VLL",
+    "MCXA174VLH",
+    "MCXA174VLF",
+    "MCXA174VFM"
+  ]
+}

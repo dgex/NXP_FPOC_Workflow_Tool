@@ -1,0 +1,8 @@
+{
+  "board": "FRDM-IMXRT1186",
+  "default_soc": "MIMXRT1186CVJ8C",
+  "compatible_soc": [
+    "MIMXRT1186CVJ8C",
+    "MIMXRT1186XVJ8C"
+  ]
+}

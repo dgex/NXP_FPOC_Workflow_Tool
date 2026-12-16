@@ -1,0 +1,10 @@
+{
+  "board": "FRDM-MCXC444",
+  "default_soc": "MCXC444VLH",
+  "compatible_soc": [
+    "MCXC443VLH",
+    "MCXC443VMP",
+    "MCXC444VLH",
+    "MCXC444VMP"
+  ]
+}

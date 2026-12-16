@@ -1,0 +1,15 @@
+{
+  "board": "FRDM-MCXN236",
+  "default_soc": "MCXN236VDF",
+  "compatible_soc": [
+    "MCXN235VDF",
+    "MCXN235VKL",
+    "MCXN235VPB",
+    "MCXN236VDF",
+    "MCXN236VKL",
+    "MCXN236VPB",
+    "MCXN247VDFT",
+    "MCXN247VKLT",
+    "MCXN247VPBT"
+  ]
+}

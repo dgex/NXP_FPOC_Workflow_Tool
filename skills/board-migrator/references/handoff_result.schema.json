@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nxp.local/board-migrator/handoff_result.schema.json",
+  "title": "Hand-off result (returned by a worker)",
+  "description": "Written by the worker to the result_path of its work order (output/handoffs/<id>/result.json). It is a CLAIM: scripts/handoff.py verify recomputes every hash, checks what the worker really changed, and runs the artifact gates. A pass claim in this file is never trusted.",
+  "type": "object",
+  "required": ["schema_version", "id", "status", "outputs", "findings", "open_questions", "evidence"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "id": { "type": "string", "pattern": "^H-[0-9]{3,}$" },
+    "status": {
+      "type": "string",
+      "enum": ["done", "blocked", "needs_decision"],
+      "description": "done: every expected output was written. blocked: cannot continue, say why in findings. needs_decision: a user choice is needed, ask it through open_questions."
+    },
+    "summary": { "type": "string", "maxLength": 1000 },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "minLength": 1, "description": "Relative to output/." },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "description": "Optional, for example the feature id the finding is about." },
+          "severity": { "type": "string", "enum": ["info", "warning", "error"] },
+          "text": { "type": "string", "minLength": 1, "maxLength": 1000 }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "description": "Questions for the USER. The main agent asks them, records the answer verbatim and re-dispatches.",
+      "items": {
+        "type": "object",
+        "required": ["topic", "question", "options"],
+        "additionalProperties": false,
+        "properties": {
+          "topic": { "type": "string", "pattern": "^[a-z][a-z0-9_:.-]{1,60}$", "description": "Short snake_case topic, the journal decision topic." },
+          "question": { "type": "string", "minLength": 5, "maxLength": 500 },
+          "options": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+          "why": { "type": "string", "maxLength": 500 }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "ref"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "type": "string", "enum": ["file", "chipdocs", "chip-docs", "command", "journal"] },
+          "ref": { "type": "string", "minLength": 1, "description": "File path, chipdocs document and node, command line, or journal event." },
+          "note": { "type": "string", "maxLength": 500 }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "needs_decision" } } },
+      "then": { "properties": { "open_questions": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "blocked" } } },
+      "then": { "properties": { "findings": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "done" } } },
+      "then": { "properties": { "evidence": { "minItems": 1 } } }
+    }
+  ]
+}

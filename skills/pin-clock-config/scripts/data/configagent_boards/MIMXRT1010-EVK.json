@@ -1,0 +1,8 @@
+{
+  "board": "MIMXRT1010-EVK",
+  "default_soc": "MIMXRT1011DAE5A",
+  "compatible_soc": [
+    "MIMXRT1011CAE4A",
+    "MIMXRT1011DAE5A"
+  ]
+}

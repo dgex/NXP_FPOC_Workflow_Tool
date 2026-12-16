@@ -1,0 +1,10 @@
+{
+  "board": "FRDM-MCXA366",
+  "default_soc": "MCXA366VLQ",
+  "compatible_soc": [
+    "MCXA366VLH",
+    "MCXA366VLL",
+    "MCXA366VLQ",
+    "MCXA366VPN"
+  ]
+}

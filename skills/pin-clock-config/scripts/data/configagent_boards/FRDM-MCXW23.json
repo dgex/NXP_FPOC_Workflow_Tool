@@ -1,0 +1,10 @@
+{
+  "board": "FRDM-MCXW23",
+  "default_soc": "MCXW236BIHNAR",
+  "compatible_soc": [
+    "MCXW236BIUKAR",
+    "MCXW236BIHNAR",
+    "MCXW235BIUKAR",
+    "MCXW235BIHNAR"
+  ]
+}

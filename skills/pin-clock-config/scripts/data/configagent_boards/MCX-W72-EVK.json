@@ -1,0 +1,7 @@
+{
+  "board": "MCX-W72-EVK",
+  "default_soc": "MCXW727CMFTA",
+  "compatible_soc": [
+    "MCXW727CMFTA"
+  ]
+}

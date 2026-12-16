@@ -1,0 +1,1690 @@
+[
+  {
+    "pin_num": "A1",
+    "pin_signal": "P1_8/FREQME_CLK_IN0/LPUART1_RXD/LPI2C2_SDA/CT_INP8/CT0_MAT2/FLEXIO0_D16",
+    "peripherals": {
+      "GPIO1": "GPIO, 8",
+      "WUU0": "P, 10",
+      "FREQME0": "IN, 0",
+      "LPUART1": "RX",
+      "LPI2C2": "SDA",
+      "CTIMER0": "MATCH, 2",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 16",
+      "I3C0": "SDA"
+    }
+  },
+  {
+    "pin_num": "B1",
+    "pin_signal": "P1_9/FREQME_CLK_IN1/LPUART1_TXD/LPI2C2_SCL/CT_INP9/CT0_MAT3/FLEXIO0_D17",
+    "peripherals": {
+      "GPIO1": "GPIO, 9",
+      "FREQME0": "IN, 1",
+      "LPUART1": "TX",
+      "LPI2C2": "SCL",
+      "CTIMER0": "MATCH, 3",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 17",
+      "I3C0": "SCL"
+    }
+  },
+  {
+    "pin_num": "C3",
+    "pin_signal": "P1_10/LPUART1_RTS_B/LPI2C2_SDAS/CT2_MAT0/FLEXIO0_D18",
+    "peripherals": {
+      "GPIO1": "GPIO, 10",
+      "LPUART1": "RTS",
+      "LPI2C2": "SDAS",
+      "CTIMER2": "MATCH, 0",
+      "FLEXIO0": "D, 18",
+      "CAN0": "TX",
+      "ADC1": "A, 8"
+    }
+  },
+  {
+    "pin_num": "D3",
+    "pin_signal": "P1_11/TRIG_OUT2/LPUART1_CTS_B/LPI2C2_SCLS/CT2_MAT1/FLEXIO0_D19",
+    "peripherals": {
+      "GPIO1": "GPIO, 11",
+      "WUU0": "P, 11",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 2",
+      "LPUART1": "CTS",
+      "LPI2C2": "SCLS",
+      "CTIMER2": "MATCH, 1",
+      "FLEXIO0": "D, 19",
+      "I3C0": "PUR",
+      "CAN0": "RX",
+      "ADC1": "A, 9"
+    }
+  },
+  {
+    "pin_num": "D2",
+    "pin_signal": "P1_12/LPI2C1_SDA/LPUART2_RXD/CT2_MAT2/FLEXIO0_D20",
+    "peripherals": {
+      "GPIO1": "GPIO, 12",
+      "WUU0": "P, 12",
+      "LPI2C1": "SDA",
+      "LPUART2": "RX",
+      "CTIMER2": "MATCH, 2",
+      "FLEXIO0": "D, 20",
+      "CAN0": "RX",
+      "ADC1": "A, 10"
+    }
+  },
+  {
+    "pin_num": "D1",
+    "pin_signal": "P1_13/TRIG_IN3/LPI2C1_SCL/LPUART2_TXD/CT2_MAT3/FLEXIO0_D21",
+    "peripherals": {
+      "GPIO1": "GPIO, 13",
+      "INPUTMUX0": "TRIG_IN, 3",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "SCL",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TX",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 21",
+      "CTIMER2": "MATCH, 3",
+      "CAN0": "TX",
+      "ADC1": "A, 11"
+    }
+  },
+  {
+    "pin_num": "E4",
+    "pin_signal": "P1_14/LPI2C1_SCLS/LPUART2_RTS_B/CT_INP10/CT3_MAT0/FLEXIO0_D22",
+    "peripherals": {
+      "GPIO1": "GPIO, 14",
+      "LPI2C1": "SCLS",
+      "LPUART2": "RTS",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "MATCH, 0",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 22",
+      "ADC1": "A, 12"
+    }
+  },
+  {
+    "pin_num": "F4",
+    "pin_signal": "P1_15/LPI2C1_SDAS/LPUART2_CTS_B/CT_INP11/CT3_MAT1/FLEXIO0_D23",
+    "peripherals": {
+      "GPIO1": "GPIO, 15",
+      "LPI2C1": "SDAS",
+      "LPUART2": "CTS",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "MATCH, 1",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 23",
+      "ADC1": "A, 13"
+    }
+  },
+  {
+    "pin_num": "F3",
+    "pin_signal": "P1_29/RESET_B/SPC_LPREQ",
+    "peripherals": {
+      "GPIO1": "GPIO, 29",
+      "SYSCON": "RESET",
+      "WUU0": "RESET_b",
+      "SPC0": "REQ"
+    }
+  },
+  {
+    "pin_num": "F1",
+    "pin_signal": "P1_30/TRIG_OUT3/LPI2C0_SDA/CT_INP16/FLEXIO0_D30",
+    "peripherals": {
+      "GPIO1": "GPIO, 30",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 3",
+      "LPI2C0": "SDA",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 30",
+      "I3C0": "SDA",
+      "SCG0": "XTAL"
+    }
+  },
+  {
+    "pin_num": "F2",
+    "pin_signal": "P1_31/TRIG_IN4/LPI2C0_SCL/CT_INP17/FLEXIO0_D31",
+    "peripherals": {
+      "GPIO1": "GPIO, 31",
+      "INPUTMUX0": "TRIG_IN, 4",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "SCL",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 31",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "I3C0": "SCL",
+      "SCG0": "EXTAL"
+    }
+  },
+  {
+    "pin_num": "D4",
+    "pin_signal": "VSS0",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "D10",
+    "pin_signal": "VSS_ANA",
+    "peripherals": {
+      "SUPPLY": "VSS_ANA"
+    }
+  },
+  {
+    "pin_num": "H7",
+    "pin_signal": "VREFL/VSS",
+    "peripherals": {
+      "SUPPLY": "VSS",
+      "ADC0": "VREFL"
+    }
+  },
+  {
+    "pin_num": "H6",
+    "pin_signal": "VREFH",
+    "peripherals": {
+      "SUPPLY": "VREFH",
+      "ADC0": "VREFH"
+    }
+  },
+  {
+    "pin_num": "J5",
+    "pin_signal": "VDD_ANA",
+    "peripherals": {
+      "SUPPLY": "VDD_ANA",
+      "ADC0": "VDDA"
+    }
+  },
+  {
+    "pin_num": "E5",
+    "pin_signal": "VDD0",
+    "peripherals": {
+      "SUPPLY": "VDD",
+      "CMP0": "DAC_8bit_VREFH1",
+      "CMP1": "DAC_8bit_VREFH1"
+    }
+  },
+  {
+    "pin_num": "H1",
+    "pin_signal": "P4_2/CLKOUT/LPI2C2_SDAS/LPUART3_RXD/CT4_MAT0/PWM0_A2/FLEXIO0_D10",
+    "peripherals": {
+      "GPIO4": "GPIO, 2",
+      "WUU0": "P, 16",
+      "SYSCON": "CLKOUT",
+      "LPI2C2": "SDAS",
+      "LPUART3": "RX",
+      "CTIMER4": "MATCH, 0",
+      "FlexPWM0": "A, 2",
+      "FLEXIO0": "D, 10"
+    }
+  },
+  {
+    "pin_num": "H3",
+    "pin_signal": "P4_3/LPI2C2_SCL/LPUART4_TXD/CT4_MAT1/PWM0_B2/FLEXIO0_D11",
+    "peripherals": {
+      "GPIO4": "GPIO, 3",
+      "LPI2C2": "SCL",
+      "LPUART4": "TX",
+      "CTIMER4": "MATCH, 1",
+      "FlexPWM0": "B, 2",
+      "FLEXIO0": "D, 11"
+    }
+  },
+  {
+    "pin_num": "J3",
+    "pin_signal": "P4_4/LPI2C2_SDA/LPUART4_RXD/CT4_MAT2/PWM0_A1/FLEXIO0_D12",
+    "peripherals": {
+      "GPIO4": "GPIO, 4",
+      "LPI2C2": "SDA",
+      "LPUART4": "RX",
+      "CTIMER4": "MATCH, 2",
+      "FlexPWM0": "A, 1",
+      "FLEXIO0": "D, 12"
+    }
+  },
+  {
+    "pin_num": "K3",
+    "pin_signal": "P4_5/TRIG_OUT3/LPI2C2_SCLS/LPUART3_TXD/CT4_MAT3/PWM0_B1/FLEXIO0_D13",
+    "peripherals": {
+      "GPIO4": "GPIO, 5",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 3",
+      "LPI2C2": "SCLS",
+      "LPUART3": "TX",
+      "CTIMER4": "MATCH, 3",
+      "FlexPWM0": "B, 1",
+      "FLEXIO0": "D, 13"
+    }
+  },
+  {
+    "pin_num": "K1",
+    "pin_signal": "P4_6/TRIG_IN4/LPI2C2_HREQ/LPUART3_CTS_B/CT_INP6/PWM0_A0/FLEXIO0_D14",
+    "peripherals": {
+      "GPIO4": "GPIO, 6",
+      "WUU0": "P, 17",
+      "INPUTMUX0": "TRIG_IN, 4",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "A, 0",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "HREQ",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "CTS",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 14",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER"
+    }
+  },
+  {
+    "pin_num": "K2",
+    "pin_signal": "P4_7/TRIG_IN5/LPUART3_RTS_B/CT_INP7/PWM0_B0/FLEXIO0_D15",
+    "peripherals": {
+      "GPIO4": "GPIO, 7",
+      "INPUTMUX0": "TRIG_IN, 5",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "B, 0",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "RTS",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 15",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER"
+    }
+  },
+  {
+    "pin_num": "L2",
+    "pin_signal": "P2_0/TRIG_IN6/LPUART0_RXD/LPUART4_CTS_B/CT_INP16/CT2_MAT0/FLEXIO0_D8",
+    "peripherals": {
+      "GPIO2": "GPIO, 0",
+      "WUU0": "P, 18",
+      "INPUTMUX0": "TRIG_IN, 6",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "RX",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "CTS",
+      "FLEXIO0": "D, 8",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "MATCH, 0",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "ADC0": "A, 0"
+    }
+  },
+  {
+    "pin_num": "M2",
+    "pin_signal": "P2_1/TRIG_IN7/LPUART0_TXD/LPUART4_RTS_B/CT_INP17/CT2_MAT1/FLEXIO0_D9",
+    "peripherals": {
+      "GPIO2": "GPIO, 1",
+      "INPUTMUX0": "TRIG_IN, 7",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TX",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "RTS",
+      "FLEXIO0": "D, 9",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "MATCH, 1",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "ADC0": "A, 1"
+    }
+  },
+  {
+    "pin_num": "M1",
+    "pin_signal": "P2_2/TRIG_IN6/LPUART0_RTS_B/LPUART2_TXD/CT_INP12/CT2_MAT2/FLEXIO0_D10",
+    "peripherals": {
+      "GPIO2": "GPIO, 2",
+      "INPUTMUX0": "TRIG_IN, 6",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "RTS",
+      "LPUART1": "TRIG",
+      "LPUART2": "TX",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 10",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "MATCH, 2",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "ADC0": "A, 4",
+      "CMP0": "IN, 0N"
+    }
+  },
+  {
+    "pin_num": "N1",
+    "pin_signal": "P2_3/TRIG_IN7/LPUART0_CTS_B/LPUART2_RXD/CT_INP13/CT2_MAT3/FLEXIO0_D11",
+    "peripherals": {
+      "GPIO2": "GPIO, 3",
+      "WUU0": "P, 19",
+      "INPUTMUX0": "TRIG_IN, 7",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "CTS",
+      "LPUART1": "TRIG",
+      "LPUART2": "RX",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 11",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "MATCH, 3",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "CMP1": "IN, 0N",
+      "ADC1": "A, 4"
+    }
+  },
+  {
+    "pin_num": "N2",
+    "pin_signal": "P2_4/LPUART2_CTS_B/CT_INP14/CT1_MAT0/FLEXIO0_D12",
+    "peripherals": {
+      "GPIO2": "GPIO, 4",
+      "LPUART2": "CTS",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "MATCH, 0",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 12",
+      "ADC1": "A, 0"
+    }
+  },
+  {
+    "pin_num": "L3",
+    "pin_signal": "P2_5/LPUART2_RTS_B/CT_INP15/CT1_MAT1/FLEXIO0_D13",
+    "peripherals": {
+      "GPIO2": "GPIO, 5",
+      "LPUART2": "RTS",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "MATCH, 1",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 13",
+      "ADC1": "A, 1"
+    }
+  },
+  {
+    "pin_num": "M4",
+    "pin_signal": "P2_6/TRIG_OUT4/LPSPI1_PCS1/LPUART4_RXD/CT_INP18/CT1_MAT2/FLEXIO0_D14",
+    "peripherals": {
+      "GPIO2": "GPIO, 6",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 4",
+      "LPSPI1": "PCS1",
+      "LPUART4": "RX",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "MATCH, 2",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 14",
+      "ADC1": "A, 3"
+    }
+  },
+  {
+    "pin_num": "N4",
+    "pin_signal": "P2_7/TRIG_IN5/LPUART4_TXD/CT_INP19/CT1_MAT3/FLEXIO0_D15",
+    "peripherals": {
+      "GPIO2": "GPIO, 7",
+      "INPUTMUX0": "TRIG_IN, 5",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TX",
+      "FLEXIO0": "D, 15",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "MATCH, 3",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "ADC0": "A, 7",
+      "CMP0": "DAC_8bit_VREFH2",
+      "CMP1": "DAC_8bit_VREFH2",
+      "ADC1": "A, 7"
+    }
+  },
+  {
+    "pin_num": "L4",
+    "pin_signal": "P2_10/TRIG_OUT5/LPUART2_TXD/CT3_MAT2/FLEXIO0_D18",
+    "peripherals": {
+      "GPIO2": "GPIO, 10",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 5",
+      "LPUART2": "TX",
+      "CTIMER3": "MATCH, 2",
+      "FLEXIO0": "D, 18"
+    }
+  },
+  {
+    "pin_num": "K5",
+    "pin_signal": "P2_11/TRIG_IN4/LPUART2_RXD/CT3_MAT3/FLEXIO0_D19",
+    "peripherals": {
+      "GPIO2": "GPIO, 11",
+      "INPUTMUX0": "TRIG_IN, 4",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "RX",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 19",
+      "CTIMER3": "MATCH, 3"
+    }
+  },
+  {
+    "pin_num": "F7",
+    "pin_signal": "VSS1",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "F6",
+    "pin_signal": "VDD1",
+    "peripherals": {
+      "SUPPLY": "VDD",
+      "CMP0": "DAC_8bit_VREFH1",
+      "CMP1": "DAC_8bit_VREFH1"
+    }
+  },
+  {
+    "pin_num": "K6",
+    "pin_signal": "P2_12/USB0_VBUS_DET/LPSPI1_SCK/LPUART1_RXD/CT4_MAT0/CT0_MAT0/FLEXIO0_D20",
+    "peripherals": {
+      "GPIO2": "GPIO, 12",
+      "WUU0": "P, 20",
+      "USB0": "USB_VBUS_DET",
+      "LPSPI1": "SCK",
+      "LPUART1": "RX",
+      "CTIMER4": "MATCH, 0",
+      "CTIMER0": "MATCH, 0",
+      "FLEXIO0": "D, 20",
+      "CAN0": "RX",
+      "ADC0": "A, 5"
+    }
+  },
+  {
+    "pin_num": "L6",
+    "pin_signal": "P2_13/TRIG_IN8/LPSPI1_SDO/LPUART1_TXD/CT4_MAT1/CT0_MAT1/FLEXIO0_D21",
+    "peripherals": {
+      "GPIO2": "GPIO, 13",
+      "INPUTMUX0": "TRIG_IN, 8",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPUART0": "TRIG",
+      "LPUART1": "TX",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "LPSPI1": "OUT",
+      "CTIMER4": "MATCH, 1",
+      "CTIMER0": "MATCH, 1",
+      "FLEXIO0": "D, 21",
+      "CAN0": "TX",
+      "ADC1": "A, 5"
+    }
+  },
+  {
+    "pin_num": "N6",
+    "pin_signal": "P2_15/TRIG_OUT4/LPSPI1_SDI/LPUART1_RTS_B/CT4_MAT3/CT0_MAT2/FLEXIO0_D23",
+    "peripherals": {
+      "GPIO2": "GPIO, 15",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 4",
+      "LPSPI1": "IN",
+      "LPUART1": "RTS",
+      "CTIMER4": "MATCH, 3",
+      "CTIMER0": "MATCH, 2",
+      "FLEXIO0": "D, 23",
+      "ADC0": "A, 2"
+    }
+  },
+  {
+    "pin_num": "M6",
+    "pin_signal": "P2_16/LPSPI1_SDI/LPUART1_RTS_B/CT3_MAT0/CT0_MAT2/FLEXIO0_D24",
+    "peripherals": {
+      "GPIO2": "GPIO, 16",
+      "LPSPI1": "IN",
+      "LPUART1": "RTS",
+      "CTIMER3": "MATCH, 0",
+      "CTIMER0": "MATCH, 2",
+      "FLEXIO0": "D, 24",
+      "ADC0": "A, 6"
+    }
+  },
+  {
+    "pin_num": "M7",
+    "pin_signal": "P2_17/TRIG_IN9/LPSPI1_PCS0/LPUART1_CTS_B/CT3_MAT1/CT0_MAT3/FLEXIO0_D25",
+    "peripherals": {
+      "GPIO2": "GPIO, 17",
+      "INPUTMUX0": "TRIG_IN, 9",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPUART0": "TRIG",
+      "LPUART1": "CTS",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "LPSPI1": "PCS0",
+      "CTIMER3": "MATCH, 1",
+      "CTIMER0": "MATCH, 3",
+      "FLEXIO0": "D, 25",
+      "ADC1": "A, 6"
+    }
+  },
+  {
+    "pin_num": "M8",
+    "pin_signal": "P2_19/TRIG_OUT5/CT3_MAT3/FLEXIO0_D27",
+    "peripherals": {
+      "GPIO2": "GPIO, 19",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 5",
+      "CTIMER3": "MATCH, 3",
+      "FLEXIO0": "D, 27",
+      "ADC1": "A, 2"
+    }
+  },
+  {
+    "pin_num": "N8",
+    "pin_signal": "P2_20/TRIG_IN8/LPSPI1_PCS2/CT2_MAT0/FLEXIO0_D28",
+    "peripherals": {
+      "GPIO2": "GPIO, 20",
+      "INPUTMUX0": "TRIG_IN, 8",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "LPSPI1": "PCS2",
+      "CTIMER2": "MATCH, 0",
+      "FLEXIO0": "D, 28"
+    }
+  },
+  {
+    "pin_num": "L8",
+    "pin_signal": "P2_21/TRIG_IN9/LPSPI1_PCS3/CT2_MAT1/FLEXIO0_D29",
+    "peripherals": {
+      "GPIO2": "GPIO, 21",
+      "INPUTMUX0": "TRIG_IN, 9",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "LPSPI1": "PCS3",
+      "CTIMER2": "MATCH, 1",
+      "FLEXIO0": "D, 29"
+    }
+  },
+  {
+    "pin_num": "L9",
+    "pin_signal": "P2_23/TRIG_OUT5/CT2_MAT3/FLEXIO0_D31",
+    "peripherals": {
+      "GPIO2": "GPIO, 23",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 5",
+      "CTIMER2": "MATCH, 3",
+      "FLEXIO0": "D, 31"
+    }
+  },
+  {
+    "pin_num": "M11",
+    "pin_signal": "VDD_USB",
+    "peripherals": {
+      "SUPPLY": "VDD_USB"
+    }
+  },
+  {
+    "pin_num": "M10",
+    "pin_signal": "USB0_DM",
+    "peripherals": {
+      "USB0": "USB_DM",
+      "WUU0": "P, 28"
+    }
+  },
+  {
+    "pin_num": "N10",
+    "pin_signal": "USB0_DP",
+    "peripherals": {
+      "USB0": "USB_DP",
+      "WUU0": "P, 29"
+    }
+  },
+  {
+    "pin_num": "G2",
+    "pin_signal": "VSS2",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "N12",
+    "pin_signal": "P3_31/TRIG_IN10/LPI2C3_SDAS/LPUART4_CTS_B/CT0_MAT3/FLEXIO0_D31",
+    "peripherals": {
+      "GPIO3": "GPIO, 31",
+      "LPTMR0": "ALT, 2",
+      "INPUTMUX0": "TRIG_IN, 10",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "CTS",
+      "LPI2C3": "SDAS",
+      "CTIMER0": "MATCH, 3",
+      "FLEXIO0": "D, 31",
+      "ADC1": "A, 20"
+    }
+  },
+  {
+    "pin_num": "N13",
+    "pin_signal": "P3_30/TRIG_OUT6/LPI2C3_SCLS/LPUART4_RTS_B/CT0_MAT2/FLEXIO0_D30",
+    "peripherals": {
+      "GPIO3": "GPIO, 30",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 6",
+      "LPI2C3": "SCLS",
+      "LPUART4": "RTS",
+      "CTIMER0": "MATCH, 2",
+      "FLEXIO0": "D, 30",
+      "ADC1": "A, 21"
+    }
+  },
+  {
+    "pin_num": "M13",
+    "pin_signal": "P3_29/ISPMODE_N/LPI2C3_HREQ/CT_INP3/CT3_MAT3/FLEXIO0_D29",
+    "peripherals": {
+      "GPIO3": "GPIO, 29",
+      "WUU0": "P, 27",
+      "SYSCON": "ISPMODE",
+      "LPI2C3": "HREQ",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "MATCH, 3",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 29",
+      "ADC1": "A, 22"
+    }
+  },
+  {
+    "pin_num": "L11",
+    "pin_signal": "P3_28/TRIG_IN11/LPI2C3_SDA/LPUART4_RXD/CT_INP12/CT3_MAT2/FLEXIO0_D28",
+    "peripherals": {
+      "GPIO3": "GPIO, 28",
+      "WUU0": "P, 26",
+      "INPUTMUX0": "TRIG_IN, 11",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "RX",
+      "LPI2C3": "SDA",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "MATCH, 2",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 28"
+    }
+  },
+  {
+    "pin_num": "K11",
+    "pin_signal": "P3_27/TRIG_OUT7/LPI2C3_SCL/LPUART4_TXD/CT_INP13/CT3_MAT1/FLEXIO0_D27",
+    "peripherals": {
+      "GPIO3": "GPIO, 27",
+      "WUU0": "P, 30",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 7",
+      "LPI2C3": "SCL",
+      "LPUART4": "TX",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "MATCH, 1",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 27"
+    }
+  },
+  {
+    "pin_num": "K13",
+    "pin_signal": "P3_22/LPUART1_RTS_B/CT_INP10/FLEXIO0_D30",
+    "peripherals": {
+      "GPIO3": "GPIO, 22",
+      "LPUART1": "RTS",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 30"
+    }
+  },
+  {
+    "pin_num": "J10",
+    "pin_signal": "P3_21/TRIG_OUT1/LPI2C3_SCL/LPUART1_TXD/CT2_MAT3/FLEXIO0_D29",
+    "peripherals": {
+      "GPIO3": "GPIO, 21",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 1",
+      "LPI2C3": "SCL",
+      "LPUART1": "TX",
+      "CTIMER2": "MATCH, 3",
+      "FLEXIO0": "D, 29"
+    }
+  },
+  {
+    "pin_num": "H10",
+    "pin_signal": "P3_20/TRIG_OUT0/LPI2C3_SDA/LPUART1_RXD/CT2_MAT2/PWM0_X2/FLEXIO0_D28",
+    "peripherals": {
+      "GPIO3": "GPIO, 20",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 0",
+      "LPI2C3": "SDA",
+      "LPUART1": "RX",
+      "CTIMER2": "MATCH, 2",
+      "FlexPWM0": "X, 2",
+      "FLEXIO0": "D, 28"
+    }
+  },
+  {
+    "pin_num": "G11",
+    "pin_signal": "P3_19/LPUART4_TXD/CT2_MAT1/PWM0_X1/FLEXIO0_D27",
+    "peripherals": {
+      "GPIO3": "GPIO, 19",
+      "LPUART4": "TX",
+      "CTIMER2": "MATCH, 1",
+      "FlexPWM0": "X, 1",
+      "FLEXIO0": "D, 27"
+    }
+  },
+  {
+    "pin_num": "F10",
+    "pin_signal": "P3_18/LPUART4_RXD/CT2_MAT0/PWM0_X0/FLEXIO0_D26",
+    "peripherals": {
+      "GPIO3": "GPIO, 18",
+      "LPUART4": "RX",
+      "CTIMER2": "MATCH, 0",
+      "FlexPWM0": "X, 0",
+      "FLEXIO0": "D, 26"
+    }
+  },
+  {
+    "pin_num": "H11",
+    "pin_signal": "P3_17/LPUART4_CTS_B/CT_INP9/FLEXIO0_D25",
+    "peripherals": {
+      "GPIO3": "GPIO, 17",
+      "LPUART4": "CTS",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 25"
+    }
+  },
+  {
+    "pin_num": "H13",
+    "pin_signal": "P3_16/LPUART4_RTS_B/CT_INP8/FLEXIO0_D24",
+    "peripherals": {
+      "GPIO3": "GPIO, 16",
+      "LPUART4": "RTS",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 24"
+    }
+  },
+  {
+    "pin_num": "H12",
+    "pin_signal": "P3_15/LPUART2_TXD/LPUART3_RTS_B/CT_INP7/FLEXIO0_D23",
+    "peripherals": {
+      "GPIO3": "GPIO, 15",
+      "LPUART2": "TX",
+      "LPUART3": "RTS",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 23"
+    }
+  },
+  {
+    "pin_num": "G12",
+    "pin_signal": "P3_14/LPUART2_RXD/LPUART3_CTS_B/CT_INP6/PWM0_X2/FLEXIO0_D22",
+    "peripherals": {
+      "GPIO3": "GPIO, 14",
+      "WUU0": "P, 25",
+      "LPUART2": "RX",
+      "LPUART3": "CTS",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FlexPWM0": "X, 2",
+      "FLEXIO0": "D, 22"
+    }
+  },
+  {
+    "pin_num": "F12",
+    "pin_signal": "P3_13/LPUART2_CTS_B/LPUART3_RXD/CT1_MAT3/PWM0_X1/FLEXIO0_D21",
+    "peripherals": {
+      "GPIO3": "GPIO, 13",
+      "LPUART2": "CTS",
+      "LPUART3": "RX",
+      "CTIMER1": "MATCH, 3",
+      "FlexPWM0": "X, 1",
+      "FLEXIO0": "D, 21"
+    }
+  },
+  {
+    "pin_num": "F13",
+    "pin_signal": "P3_12/LPUART2_RTS_B/LPUART3_TXD/CT1_MAT2/PWM0_X0/FLEXIO0_D20",
+    "peripherals": {
+      "GPIO3": "GPIO, 12",
+      "LPUART2": "RTS",
+      "LPUART3": "TX",
+      "CTIMER1": "MATCH, 2",
+      "FlexPWM0": "X, 0",
+      "FLEXIO0": "D, 20"
+    }
+  },
+  {
+    "pin_num": "G6",
+    "pin_signal": "VSS3",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "E9",
+    "pin_signal": "VDD_P30",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "F11",
+    "pin_signal": "P3_11/TRIG_IN6/LPSPI1_PCS0/LPUART1_CTS_B/CT1_MAT1/PWM0_B2/FLEXIO0_D19",
+    "peripherals": {
+      "GPIO3": "GPIO, 11",
+      "WUU0": "P, 24",
+      "INPUTMUX0": "TRIG_IN, 6",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "B, 2",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "PCS0",
+      "LPUART0": "TRIG",
+      "LPUART1": "CTS",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 19",
+      "CTIMER1": "MATCH, 1"
+    }
+  },
+  {
+    "pin_num": "E11",
+    "pin_signal": "P3_10/TRIG_IN5/LPSPI1_SCK/LPUART1_RTS_B/CT1_MAT0/PWM0_A2/FLEXIO0_D18",
+    "peripherals": {
+      "GPIO3": "GPIO, 10",
+      "INPUTMUX0": "TRIG_IN, 5",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "A, 2",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "SCK",
+      "LPUART0": "TRIG",
+      "LPUART1": "RTS",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 18",
+      "CTIMER1": "MATCH, 0"
+    }
+  },
+  {
+    "pin_num": "D11",
+    "pin_signal": "P3_9/TRIG_IN4/LPSPI1_SDI/LPUART1_TXD/CT_INP5/PWM0_B1/FLEXIO0_D17",
+    "peripherals": {
+      "GPIO3": "GPIO, 9",
+      "INPUTMUX0": "TRIG_IN, 4",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "B, 1",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "IN",
+      "LPUART0": "TRIG",
+      "LPUART1": "TX",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 17",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER"
+    }
+  },
+  {
+    "pin_num": "D13",
+    "pin_signal": "P3_8/TRIG_IN3/LPSPI1_SDO/LPUART1_RXD/CT_INP4/PWM0_A1/FLEXIO0_D16",
+    "peripherals": {
+      "GPIO3": "GPIO, 8",
+      "WUU0": "P, 23",
+      "INPUTMUX0": "TRIG_IN, 3",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "A, 1",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "OUT",
+      "LPUART0": "TRIG",
+      "LPUART1": "RX",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 16",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "SYSCON": "CLKOUT"
+    }
+  },
+  {
+    "pin_num": "D12",
+    "pin_signal": "P3_7/TRIG_IN2/LPSPI1_PCS2/LPUART3_CTS_B/CT4_MAT3/PWM0_B0/FLEXIO0_D15",
+    "peripherals": {
+      "GPIO3": "GPIO, 7",
+      "INPUTMUX0": "TRIG_IN, 2",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "B, 0",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "PCS2",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "CTS",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 15",
+      "CTIMER4": "MATCH, 3"
+    }
+  },
+  {
+    "pin_num": "C12",
+    "pin_signal": "P3_6/CLKOUT/LPSPI1_PCS3/LPUART3_RTS_B/CT4_MAT2/PWM0_A0/FLEXIO0_D14",
+    "peripherals": {
+      "GPIO3": "GPIO, 6",
+      "SYSCON": "CLKOUT",
+      "LPSPI1": "PCS3",
+      "LPUART3": "RTS",
+      "CTIMER4": "MATCH, 2",
+      "FlexPWM0": "A, 0",
+      "FLEXIO0": "D, 14",
+      "FREQME0": "OUT, 1"
+    }
+  },
+  {
+    "pin_num": "B12",
+    "pin_signal": "P3_2/LPSPI1_PCS1/CT4_MAT0/FLEXIO0_D10",
+    "peripherals": {
+      "GPIO3": "GPIO, 2",
+      "LPSPI1": "PCS1",
+      "CTIMER4": "MATCH, 0",
+      "FLEXIO0": "D, 10"
+    }
+  },
+  {
+    "pin_num": "B13",
+    "pin_signal": "P3_1/TRIG_IN1/LPUART3_TXD/CT_INP17/PWM0_B0/FLEXIO0_D9",
+    "peripherals": {
+      "GPIO3": "GPIO, 1",
+      "INPUTMUX0": "TRIG_IN, 1",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "B, 0",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TX",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 9",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FREQME0": "OUT, 0"
+    }
+  },
+  {
+    "pin_num": "A13",
+    "pin_signal": "P3_0/TRIG_IN0/LPUART3_RXD/CT_INP16/PWM0_A0/FLEXIO0_D8",
+    "peripherals": {
+      "GPIO3": "GPIO, 0",
+      "WUU0": "P, 22",
+      "INPUTMUX0": "TRIG_IN, 0",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "A, 0",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "TRIG",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "RX",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 8",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER"
+    }
+  },
+  {
+    "pin_num": "G8",
+    "pin_signal": "VSS4",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "F8",
+    "pin_signal": "VDD_P31",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "H8",
+    "pin_signal": "VDD2",
+    "peripherals": {
+      "SUPPLY": "VDD",
+      "CMP0": "DAC_8bit_VREFH1",
+      "CMP1": "DAC_8bit_VREFH1"
+    }
+  },
+  {
+    "pin_num": "A12",
+    "pin_signal": "P0_0/TMS/SWDIO/LPUART0_RTS_B/LPSPI0_PCS0/CT_INP0/FLEXIO0_D0",
+    "peripherals": {
+      "GPIO0": "GPIO, 0",
+      "JTAG": "TMS",
+      "SWD": "SWDIO",
+      "LPUART0": "RTS",
+      "LPSPI0": "PCS0",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 0"
+    }
+  },
+  {
+    "pin_num": "C11",
+    "pin_signal": "P0_1/TCLK/SWCLK/LPUART0_CTS_B/LPSPI0_SDI/CT_INP1/FLEXIO0_D1",
+    "peripherals": {
+      "GPIO0": "GPIO, 1",
+      "JTAG": "TCLK",
+      "SWD": "SWCLK",
+      "LPUART0": "CTS",
+      "LPSPI0": "IN",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 1"
+    }
+  },
+  {
+    "pin_num": "C10",
+    "pin_signal": "P0_2/TDO/SWO/LPUART0_RXD/LPSPI0_SCK/CT0_MAT0/UTICK_CAP0/FLEXIO0_D2",
+    "peripherals": {
+      "GPIO0": "GPIO, 2",
+      "JTAG": "TDO",
+      "SWD": "SWO",
+      "LPUART0": "RX",
+      "LPSPI0": "SCK",
+      "CTIMER0": "MATCH, 0",
+      "UTICK0": "CAPTURE, 0",
+      "FLEXIO0": "D, 2",
+      "I3C0": "PUR"
+    }
+  },
+  {
+    "pin_num": "B10",
+    "pin_signal": "P0_3/TDI/LPUART0_TXD/LPSPI0_SDO/CT0_MAT1/UTICK_CAP1/FLEXIO0_D3/CMP0_OUT",
+    "peripherals": {
+      "GPIO0": "GPIO, 3",
+      "JTAG": "TDI",
+      "LPUART0": "TX",
+      "LPSPI0": "OUT",
+      "CTIMER0": "MATCH, 1",
+      "UTICK0": "CAPTURE, 1",
+      "FLEXIO0": "D, 3",
+      "CMP0": "OUT",
+      "CMP1": "IN, 1N",
+      "ADC0": "A, 14"
+    }
+  },
+  {
+    "pin_num": "A10",
+    "pin_signal": "P0_6/ISPMODE_N/LPI2C0_HREQ/LPSPI0_PCS1/CT_INP2/FLEXIO0_D6/CMP1_OUT",
+    "peripherals": {
+      "GPIO0": "GPIO, 6",
+      "SYSCON": "CLKOUT",
+      "LPI2C0": "HREQ",
+      "LPSPI0": "PCS1",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 6",
+      "CMP1": "OUT",
+      "WUU0": "P, 31",
+      "ADC0": "A, 15"
+    }
+  },
+  {
+    "pin_num": "J9",
+    "pin_signal": "VDD3",
+    "peripherals": {
+      "SUPPLY": "VDD",
+      "CMP0": "DAC_8bit_VREFH1",
+      "CMP1": "DAC_8bit_VREFH1"
+    }
+  },
+  {
+    "pin_num": "K4",
+    "pin_signal": "VSS5",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "D9",
+    "pin_signal": "P0_16/LPI2C0_SDA/LPSPI0_PCS2/CT0_MAT0/UTICK_CAP2/FLEXIO0_D0",
+    "peripherals": {
+      "GPIO0": "GPIO, 16",
+      "WUU0": "P, 2",
+      "LPI2C0": "SDA",
+      "LPSPI0": "PCS2",
+      "CTIMER0": "MATCH, 0",
+      "UTICK0": "CAPTURE, 2",
+      "FLEXIO0": "D, 0",
+      "I3C0": "SDA"
+    }
+  },
+  {
+    "pin_num": "D8",
+    "pin_signal": "P0_17/LPI2C0_SCL/LPSPI0_PCS3/CT0_MAT1/UTICK_CAP3/FLEXIO0_D1",
+    "peripherals": {
+      "GPIO0": "GPIO, 17",
+      "LPI2C0": "SCL",
+      "LPSPI0": "PCS3",
+      "CTIMER0": "MATCH, 1",
+      "UTICK0": "CAPTURE, 3",
+      "FLEXIO0": "D, 1",
+      "I3C0": "SCL"
+    }
+  },
+  {
+    "pin_num": "C8",
+    "pin_signal": "P0_18/LPI2C0_SCLS/CT0_MAT2/FLEXIO0_D2/CMP0_OUT",
+    "peripherals": {
+      "GPIO0": "GPIO, 18",
+      "LPI2C0": "SCLS",
+      "CTIMER0": "MATCH, 2",
+      "FLEXIO0": "D, 2",
+      "CMP0": "OUT",
+      "ADC0": "A, 8"
+    }
+  },
+  {
+    "pin_num": "A8",
+    "pin_signal": "P0_19/LPI2C0_SDAS/CT0_MAT3/FLEXIO0_D3/CMP1_OUT",
+    "peripherals": {
+      "GPIO0": "GPIO, 19",
+      "LPI2C0": "SDAS",
+      "CTIMER0": "MATCH, 3",
+      "FLEXIO0": "D, 3",
+      "CMP1": "OUT",
+      "WUU0": "P, 31",
+      "ADC0": "A, 9"
+    }
+  },
+  {
+    "pin_num": "B8",
+    "pin_signal": "P0_20/LPUART0_RXD/CT_INP0/FLEXIO0_D4",
+    "peripherals": {
+      "GPIO0": "GPIO, 20",
+      "LPUART0": "RX",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 4",
+      "ADC0": "A, 10"
+    }
+  },
+  {
+    "pin_num": "B7",
+    "pin_signal": "P0_21/LPUART0_TXD/CT_INP1/FLEXIO0_D5",
+    "peripherals": {
+      "GPIO0": "GPIO, 21",
+      "LPUART0": "TX",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 5",
+      "ADC0": "A, 11"
+    }
+  },
+  {
+    "pin_num": "B6",
+    "pin_signal": "P0_22/LPUART0_RTS_B/CT_INP2/CT0_MAT0/FLEXIO0_D6",
+    "peripherals": {
+      "GPIO0": "GPIO, 22",
+      "LPUART0": "RTS",
+      "CTIMER0": "MATCH, 0",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 6",
+      "ADC0": "A, 12"
+    }
+  },
+  {
+    "pin_num": "A6",
+    "pin_signal": "P0_23/LPUART0_CTS_B/CT_INP3/CT0_MAT1/FLEXIO0_D7",
+    "peripherals": {
+      "GPIO0": "GPIO, 23",
+      "LPUART0": "CTS",
+      "CTIMER0": "MATCH, 1",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 7",
+      "ADC0": "A, 13"
+    }
+  },
+  {
+    "pin_num": "C6",
+    "pin_signal": "P1_0/TRIG_IN0/LPSPI0_SDO/LPI2C1_SDA/CT_INP4/CT0_MAT2/FLEXIO0_D8",
+    "peripherals": {
+      "GPIO1": "GPIO, 0",
+      "WUU0": "P, 6",
+      "LPTMR0": "ALT, 3",
+      "INPUTMUX0": "TRIG_IN, 0",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "SDA",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "OUT",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 8",
+      "CTIMER0": "MATCH, 2",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "ADC0": "A, 16",
+      "CMP0": "IN, 3N"
+    }
+  },
+  {
+    "pin_num": "C5",
+    "pin_signal": "P1_1/TRIG_IN1/LPSPI0_SCK/LPI2C1_SCL/CT_INP5/CT0_MAT3/FLEXIO0_D9",
+    "peripherals": {
+      "GPIO1": "GPIO, 1",
+      "INPUTMUX0": "TRIG_IN, 1",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "SCL",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "SCK",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "TRIG",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 9",
+      "CTIMER0": "MATCH, 3",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "ADC0": "A, 17",
+      "CMP1": "IN, 3N"
+    }
+  },
+  {
+    "pin_num": "C4",
+    "pin_signal": "P1_2/TRIG_OUT0/LPSPI0_SDI/LPI2C1_SDAS/CT1_MAT0/CT_INP0/FLEXIO0_D10",
+    "peripherals": {
+      "GPIO1": "GPIO, 2",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 0",
+      "LPSPI0": "IN",
+      "LPI2C1": "SDAS",
+      "CTIMER1": "TRIGGER",
+      "CTIMER0": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 10",
+      "CAN0": "TX",
+      "ADC0": "A, 18"
+    }
+  },
+  {
+    "pin_num": "A4",
+    "pin_signal": "P1_3/TRIG_OUT1/LPSPI0_PCS0/LPI2C1_SCLS/CT1_MAT1/CT_INP1/FLEXIO0_D11",
+    "peripherals": {
+      "GPIO1": "GPIO, 3",
+      "WUU0": "P, 7",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 1",
+      "LPSPI0": "PCS0",
+      "LPI2C1": "SCLS",
+      "CTIMER1": "TRIGGER",
+      "CTIMER0": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "TRIGGER",
+      "FLEXIO0": "D, 11",
+      "CAN0": "RX",
+      "ADC0": "A, 19",
+      "CMP0": "IN, 1N"
+    }
+  },
+  {
+    "pin_num": "K10",
+    "pin_signal": "VSS6",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "B4",
+    "pin_signal": "P1_4/FREQME_CLK_IN0/LPSPI0_PCS3/LPUART2_RXD/CT1_MAT2/FLEXIO0_D12",
+    "peripherals": {
+      "GPIO1": "GPIO, 4",
+      "WUU0": "P, 8",
+      "FREQME0": "IN, 0",
+      "LPSPI0": "PCS3",
+      "LPUART2": "RX",
+      "CTIMER1": "MATCH, 2",
+      "FLEXIO0": "D, 12",
+      "ADC0": "A, 20",
+      "CMP0": "IN, 2N"
+    }
+  },
+  {
+    "pin_num": "B3",
+    "pin_signal": "P1_5/FREQME_CLK_IN1/LPSPI0_PCS2/LPUART2_TXD/CT1_MAT3/FLEXIO0_D13",
+    "peripherals": {
+      "GPIO1": "GPIO, 5",
+      "FREQME0": "IN, 1",
+      "LPSPI0": "PCS2",
+      "LPUART2": "TX",
+      "CTIMER1": "MATCH, 3",
+      "FLEXIO0": "D, 13",
+      "ADC0": "A, 21",
+      "CMP1": "IN, 2N"
+    }
+  },
+  {
+    "pin_num": "B2",
+    "pin_signal": "P1_6/TRIG_IN2/LPSPI0_PCS1/LPUART2_RTS_B/CT_INP6/CT4_MAT0/FLEXIO0_D14",
+    "peripherals": {
+      "GPIO1": "GPIO, 6",
+      "INPUTMUX0": "TRIG_IN, 2",
+      "QDC0": "CAP, 3",
+      "FlexPWM0": "PWM_EXTFORCE_TRG",
+      "AOI0": "IN, 15",
+      "AOI1": "IN, 15",
+      "LPI2C0": "TRIG",
+      "LPI2C1": "TRIG",
+      "LPI2C2": "TRIG",
+      "LPSPI0": "PCS1",
+      "LPSPI1": "TRIG",
+      "LPUART0": "TRIG",
+      "LPUART1": "TRIG",
+      "LPUART2": "RTS",
+      "LPUART3": "TRIG",
+      "LPUART4": "TRIG",
+      "FLEXIO0": "D, 14",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "MATCH, 0",
+      "CAN0": "TX",
+      "ADC0": "A, 22"
+    }
+  },
+  {
+    "pin_num": "A2",
+    "pin_signal": "P1_7/TRIG_OUT2/LPUART2_CTS_B/CT_INP7/CT4_MAT1/FLEXIO0_D15",
+    "peripherals": {
+      "GPIO1": "GPIO, 7",
+      "WUU0": "P, 9",
+      "AOI0": "OUT, 3",
+      "AOI1": "OUT, 3",
+      "INPUTMUX0": "TRIG_OUT, 2",
+      "LPUART2": "CTS",
+      "CTIMER0": "TRIGGER",
+      "CTIMER1": "TRIGGER",
+      "CTIMER2": "TRIGGER",
+      "CTIMER3": "TRIGGER",
+      "CTIMER4": "MATCH, 1",
+      "FLEXIO0": "D, 15",
+      "CAN0": "RX",
+      "ADC0": "A, 23"
+    }
+  }
+]

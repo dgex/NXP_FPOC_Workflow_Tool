@@ -1,0 +1,1463 @@
+[
+  {
+    "pin_num": "J1",
+    "pin_signal": "PIO0_0/FC0_SCK/CTIMER0_MAT0/I2S_BRIDGE_CLK_IN/GPIO_INT_BMAT/SEC_PIO0_0",
+    "peripherals": {
+      "GPIO": "PIO0, 0",
+      "PINT": "GPIOINTBMAT",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM0": "SCK",
+      "CTIMER0": "MATCH, 0",
+      "SYSCTL": "I2S_BRIDGE_CLK_IN",
+      "SECGPIO": "SECPIO0, 0"
+    }
+  },
+  {
+    "pin_num": "G3",
+    "pin_signal": "PIO0_1/FC0_TXD_SCL_MISO_WS/CTIMER0_MAT1/I2S_BRIDGE_WS_IN/SEC_PIO0_1",
+    "peripherals": {
+      "GPIO": "PIO0, 1",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM0": "TXD_SCL_MISO_WS",
+      "CTIMER0": "MATCH, 1",
+      "SYSCTL": "I2S_BRIDGE_WS_IN",
+      "SECGPIO": "SECPIO0, 1"
+    }
+  },
+  {
+    "pin_num": "H2",
+    "pin_signal": "PIO0_2/FC0_RXD_SDA_MOSI_DATA/CTIMER0_MAT2/I2S_BRIDGE_DATA_IN/SEC_PIO0_2",
+    "peripherals": {
+      "GPIO": "PIO0, 2",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM0": "RXD_SDA_MOSI_DATA",
+      "CTIMER0": "MATCH, 2",
+      "SYSCTL": "I2S_BRIDGE_DATA_IN",
+      "SECGPIO": "SECPIO0, 2"
+    }
+  },
+  {
+    "pin_num": "G2",
+    "pin_signal": "PIO0_3/FC0_CTS_SDA_SSEL0/CTIMER0_MAT3/FC1_SSEL2/SEC_PIO0_3",
+    "peripherals": {
+      "GPIO": "PIO0, 3",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM0": "CTS_SDA_SSEL0",
+      "CTIMER0": "MATCH, 3",
+      "FLEXCOMM1": "SSEL2",
+      "SECGPIO": "SECPIO0, 3"
+    }
+  },
+  {
+    "pin_num": "F4",
+    "pin_signal": "PIO0_4/FC0_RTS_SCL_SSEL1/CTIMER_INP0/FC1_SSEL3/CMP0_OUT/SEC_PIO0_4",
+    "peripherals": {
+      "GPIO": "PIO0, 4",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM0": "RTS_SCL_SSEL1",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "FLEXIO0": "TRIG, 0",
+      "FLEXCOMM1": "SSEL3",
+      "ACMP0": "ACMP_OUT",
+      "SECGPIO": "SECPIO0, 4"
+    }
+  },
+  {
+    "pin_num": "H3",
+    "pin_signal": "PIO0_5/FC0_SSEL2/SCT0_GPI0/SCT0_OUT0/CTIMER_INP1/SEC_PIO0_5/ADC0_0",
+    "peripherals": {
+      "GPIO": "PIO0, 5",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM0": "SSEL2",
+      "SCT0": "OUT, 0",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "FLEXIO0": "TRIG, 1",
+      "SECGPIO": "SECPIO0, 5",
+      "ADC0": "CH, 0"
+    }
+  },
+  {
+    "pin_num": "K1",
+    "pin_signal": "PIO0_6/FC0_SSEL3/SCT0_GPI1/SCT0_OUT1/CTIMER0_MAT0/SEC_PIO0_6/ADC0_8",
+    "peripherals": {
+      "GPIO": "PIO0, 6",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM0": "SSEL3",
+      "SCT0": "OUT, 1",
+      "CTIMER0": "MATCH, 0",
+      "SECGPIO": "SECPIO0, 6",
+      "ADC0": "CH, 8"
+    }
+  },
+  {
+    "pin_num": "E4",
+    "pin_signal": "PIO0_7/FC1_SCK/SCT0_GPI4/SCT0_OUT4/CTIMER1_MAT0/I2S_BRIDGE_CLK_OUT/SEC_PIO0_7",
+    "peripherals": {
+      "GPIO": "PIO0, 7",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM1": "SCK",
+      "SCT0": "OUT, 4",
+      "CTIMER1": "MATCH, 0",
+      "SYSCTL": "I2S_BRIDGE_CLK_OUT",
+      "SECGPIO": "SECPIO0, 7"
+    }
+  },
+  {
+    "pin_num": "G1 ",
+    "pin_signal": "PIO0_8/FC1_TXD_SCL_MISO_WS/SCT0_GPI5/SCT0_OUT5/CTIMER1_MAT1/I2S_BRIDGE_WS_OUT/SEC_PIO0_8",
+    "peripherals": {
+      "GPIO": "PIO0, 8",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM1": "TXD_SCL_MISO_WS",
+      "SCT0": "OUT, 5",
+      "CTIMER1": "MATCH, 1",
+      "SYSCTL": "I2S_BRIDGE_WS_OUT",
+      "SECGPIO": "SECPIO0, 8"
+    }
+  },
+  {
+    "pin_num": "F3",
+    "pin_signal": "PIO0_9/FC1_RXD_SDA_MOSI_DATA/SCT0_GPI6/SCT0_OUT6/CTIMER1_MAT2/I2S_BRIDGE_DATA_OUT/SEC_PIO0_9",
+    "peripherals": {
+      "GPIO": "PIO0, 9",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM1": "RXD_SDA_MOSI_DATA",
+      "SCT0": "OUT, 6",
+      "CTIMER1": "MATCH, 2",
+      "SYSCTL": "I2S_BRIDGE_DATA_OUT",
+      "SECGPIO": "SECPIO0, 9"
+    }
+  },
+  {
+    "pin_num": "F1",
+    "pin_signal": "PIO0_10/FC1_CTS_SDA_SSEL0/SCT0_GPI7/SCT0_OUT7/CTIMER1_MAT3/FC0_SSEL2/SEC_PIO0_10",
+    "peripherals": {
+      "GPIO": "PIO0, 10",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM1": "CTS_SDA_SSEL0",
+      "SCT0": "OUT, 7",
+      "CTIMER1": "MATCH, 3",
+      "FLEXCOMM0": "SSEL2",
+      "SECGPIO": "SECPIO0, 10"
+    }
+  },
+  {
+    "pin_num": "E3 ",
+    "pin_signal": "PIO0_11/FC1_RTS_SCL_SSEL1/SCT0_GPI0/SCT0_OUT8/CTIMER_INP2/FC0_SSEL3/SEC_PIO0_11",
+    "peripherals": {
+      "GPIO": "PIO0, 11",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM1": "RTS_SCL_SSEL1",
+      "SCT0": "OUT, 8",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "FLEXIO0": "TRIG, 2",
+      "FLEXCOMM0": "SSEL3",
+      "SECGPIO": "SECPIO0, 11"
+    }
+  },
+  {
+    "pin_num": "G5",
+    "pin_signal": "PIO0_12/FC1_SSEL2/SCT0_GPI2/SCT0_OUT2/CTIMER_INP3/SEC_PIO0_12/ADC0_1",
+    "peripherals": {
+      "GPIO": "PIO0, 12",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM1": "SSEL2",
+      "SCT0": "OUT, 2",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "FLEXIO0": "TRIG, 3",
+      "SECGPIO": "SECPIO0, 12",
+      "ADC0": "CH, 1"
+    }
+  },
+  {
+    "pin_num": "J2",
+    "pin_signal": "PIO0_13/FC1_SSEL3/SCT0_GPI3/SCT0_OUT3/CTIMER0_MAT1/SEC_PIO0_13/ADC0_9",
+    "peripherals": {
+      "GPIO": "PIO0, 13",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM1": "SSEL3",
+      "SCT0": "OUT, 3",
+      "CTIMER0": "MATCH, 1",
+      "SECGPIO": "SECPIO0, 13",
+      "ADC0": "CH, 9"
+    }
+  },
+  {
+    "pin_num": "K6",
+    "pin_signal": "PIO0_14/FC2_SCK/SCT0_GPI0/SCT0_OUT0/CTIMER2_MAT0/I2S_BRIDGE_CLK_IN/SEC_PIO0_14",
+    "peripherals": {
+      "GPIO": "PIO0, 14",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM2": "SCK",
+      "SCT0": "OUT, 0",
+      "CTIMER2": "MATCH, 0",
+      "SYSCTL": "I2S_BRIDGE_CLK_IN",
+      "SECGPIO": "SECPIO0, 14"
+    }
+  },
+  {
+    "pin_num": "K4",
+    "pin_signal": "PIO0_15/FC2_TXD_SCL_MISO_WS/SCT0_GPI1/SCT0_OUT1/CTIMER2_MAT1/I2S_BRIDGE_WS_IN/SEC_PIO0_15",
+    "peripherals": {
+      "GPIO": "PIO0, 15",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM2": "TXD_SCL_MISO_WS",
+      "SCT0": "OUT, 1",
+      "CTIMER2": "MATCH, 1",
+      "SYSCTL": "I2S_BRIDGE_WS_IN",
+      "SECGPIO": "SECPIO0, 15"
+    }
+  },
+  {
+    "pin_num": "M3",
+    "pin_signal": "PIO0_16/FC2_RXD_SDA_MOSI_DATA/SCT0_GPI2/SCT0_OUT2/CTIMER2_MAT2/I2S_BRIDGE_DATA_IN/SEC_PIO0_16",
+    "peripherals": {
+      "GPIO": "PIO0, 16",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM2": "RXD_SDA_MOSI_DATA",
+      "SCT0": "OUT, 2",
+      "CTIMER2": "MATCH, 2",
+      "SYSCTL": "I2S_BRIDGE_DATA_IN",
+      "SECGPIO": "SECPIO0, 16"
+    }
+  },
+  {
+    "pin_num": "M2",
+    "pin_signal": "PIO0_17/FC2_CTS_SDA_SSEL0/SCT0_GPI3/SCT0_OUT3/CTIMER2_MAT3/FC5_SSEL2/SEC_PIO0_17",
+    "peripherals": {
+      "GPIO": "PIO0, 17",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM2": "CTS_SDA_SSEL0",
+      "SCT0": "OUT, 3",
+      "CTIMER2": "MATCH, 3",
+      "FLEXCOMM5": "SSEL2",
+      "SECGPIO": "SECPIO0, 17"
+    }
+  },
+  {
+    "pin_num": "J4",
+    "pin_signal": "PIO0_18/FC2_RTS_SCL_SSEL1/SCT0_GPI6/SCT0_OUT6/CTIMER_INP4/FC5_SSEL3/SEC_PIO0_18",
+    "peripherals": {
+      "GPIO": "PIO0, 18",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM2": "RTS_SCL_SSEL1",
+      "SCT0": "OUT, 6",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "FLEXCOMM5": "SSEL3",
+      "SECGPIO": "SECPIO0, 18"
+    }
+  },
+  {
+    "pin_num": "H4",
+    "pin_signal": "PIO0_19/FC2_SSEL2/SCT0_GPI4/SCT0_OUT4/CTIMER_INP5/UTICK_CAP0/SEC_PIO0_19/ADC0_2",
+    "peripherals": {
+      "GPIO": "PIO0, 19",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM2": "SSEL2",
+      "SCT0": "OUT, 4",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "UTICK0": "CAPTURE, 0",
+      "SECGPIO": "SECPIO0, 19",
+      "ADC0": "CH, 2"
+    }
+  },
+  {
+    "pin_num": "M4",
+    "pin_signal": "PIO0_21/FC3_SCK/SCT0_GPI5/SCT0_OUT5/CTIMER3_MAT0/CTIMER_INP11/TRACECLK/SEC_PIO0_21",
+    "peripherals": {
+      "GPIO": "PIO0, 21",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM3": "SCK",
+      "SCT0": "OUT, 5",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "SWD": "TRACECLK",
+      "SECGPIO": "SECPIO0, 21"
+    }
+  },
+  {
+    "pin_num": "J5",
+    "pin_signal": "PIO0_22/FC3_TXD_SCL_MISO_WS/SCT0_GPI6/SCT0_OUT6/CTIMER3_MAT1/CTIMER_INP7/TRACEDATA_0/SEC_PIO0_22",
+    "peripherals": {
+      "GPIO": "PIO0, 22",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM3": "TXD_SCL_MISO_WS",
+      "SCT0": "OUT, 6",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "SWD": "TRACEDATA, 0",
+      "SECGPIO": "SECPIO0, 22"
+    }
+  },
+  {
+    "pin_num": "L5",
+    "pin_signal": "PIO0_23/FC3_RXD_SDA_MOSI_DATA/SCT0_GPI7/SCT0_OUT8/CTIMER3_MAT2/CTIMER0_MAT3/TRACEDATA_1/SEC_PIO0_23",
+    "peripherals": {
+      "GPIO": "PIO0, 23",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM3": "RXD_SDA_MOSI_DATA",
+      "SCT0": "OUT, 8",
+      "CTIMER3": "MATCH, 2",
+      "CTIMER0": "MATCH, 3",
+      "SWD": "TRACEDATA, 1",
+      "SECGPIO": "SECPIO0, 23"
+    }
+  },
+  {
+    "pin_num": "L4",
+    "pin_signal": "PIO0_24/FC3_CTS_SDA_SSEL0/SCT0_GPI2/SCT0_OUT9/CTIMER3_MAT3/FC2_SSEL2/TRACEDATA_2/CLKOUT/SEC_PIO0_24",
+    "peripherals": {
+      "GPIO": "PIO0, 24",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM3": "CTS_SDA_SSEL0",
+      "SCT0": "OUT, 9",
+      "CTIMER3": "MATCH, 3",
+      "FLEXCOMM2": "SSEL2",
+      "SWD": "TRACEDATA, 2",
+      "CLKCTL": "CLKOUT",
+      "SECGPIO": "SECPIO0, 24"
+    }
+  },
+  {
+    "pin_num": "H6 ",
+    "pin_signal": "PIO0_25/FC3_RTS_SCL_SSEL1/FREQME_GPIO_CLK/CTIMER_INP6/FC2_SSEL3/TRACEDATA_3/CLKIN/SEC_PIO0_25",
+    "peripherals": {
+      "GPIO": "PIO0, 25",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM3": "RTS_SCL_SSEL1",
+      "FREQME": "IN, 1",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "FLEXCOMM2": "SSEL3",
+      "SWD": "TRACEDATA, 3",
+      "CLKCTL": "CLKIN",
+      "SECGPIO": "SECPIO0, 25"
+    }
+  },
+  {
+    "pin_num": "M6",
+    "pin_signal": "PIO0_28/FC4_SCK/CTIMER4_MAT0/I2S_BRIDGE_CLK_OUT/SEC_PIO0_28",
+    "peripherals": {
+      "GPIO": "PIO0, 28",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM4": "SCK",
+      "CTIMER4": "MATCH, 0",
+      "SYSCTL": "I2S_BRIDGE_CLK_OUT",
+      "SECGPIO": "SECPIO0, 28"
+    }
+  },
+  {
+    "pin_num": "J7",
+    "pin_signal": "PIO0_29/FC4_TXD_SCL_MISO_WS/CTIMER4_MAT1/I2S_BRIDGE_WS_OUT/SEC_PIO0_29",
+    "peripherals": {
+      "GPIO": "PIO0, 29",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM4": "TXD_SCL_MISO_WS",
+      "CTIMER4": "MATCH, 1",
+      "SYSCTL": "I2S_BRIDGE_WS_OUT",
+      "SECGPIO": "SECPIO0, 29"
+    }
+  },
+  {
+    "pin_num": "L3",
+    "pin_signal": "PIO0_30/FC4_RXD_SDA_MOSI_DATA/CTIMER4_MAT2/I2S_BRIDGE_DATA_OUT/SEC_PIO0_30",
+    "peripherals": {
+      "GPIO": "PIO0, 30",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM4": "RXD_SDA_MOSI_DATA",
+      "CTIMER4": "MATCH, 2",
+      "SYSCTL": "I2S_BRIDGE_DATA_OUT",
+      "SECGPIO": "SECPIO0, 30"
+    }
+  },
+  {
+    "pin_num": "J6",
+    "pin_signal": "PIO0_31/FC4_CTS_SDA_SSEL0/SCT0_GPI0/SCT0_OUT6/CTIMER4_MAT3/FC3_SSEL2/SEC_PIO0_31",
+    "peripherals": {
+      "GPIO": "PIO0, 31",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM4": "CTS_SDA_SSEL0",
+      "SCT0": "OUT, 6",
+      "CTIMER4": "MATCH, 3",
+      "FLEXCOMM3": "SSEL2",
+      "SECGPIO": "SECPIO0, 31"
+    }
+  },
+  {
+    "pin_num": "L7",
+    "pin_signal": "PIO1_0/FC4_RTS_SCL_SSEL1/SCT0_GPI1/SCT0_OUT7/CTIMER_INP8/FC3_SSEL3",
+    "peripherals": {
+      "GPIO": "PIO1, 0",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM4": "RTS_SCL_SSEL1",
+      "SCT0": "OUT, 7",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "FLEXCOMM3": "SSEL3"
+    }
+  },
+  {
+    "pin_num": "F11",
+    "pin_signal": "PIO1_3/FC5_SCK/HS_SPI1_SCK",
+    "peripherals": {
+      "GPIO": "PIO1, 3",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM5": "SCK",
+      "FLEXCOMM16": "SCK"
+    }
+  },
+  {
+    "pin_num": "F12",
+    "pin_signal": "PIO1_4/FC5_TXD_SCL_MISO_WS/HS_SPI1_MISO",
+    "peripherals": {
+      "GPIO": "PIO1, 4",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM5": "TXD_SCL_MISO_WS",
+      "FLEXCOMM16": "MISO"
+    }
+  },
+  {
+    "pin_num": "E12",
+    "pin_signal": "PIO1_5/FC5_RXD_SDA_MOSI_DATA/HS_SPI1_MOSI",
+    "peripherals": {
+      "GPIO": "PIO1, 5",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM5": "RXD_SDA_MOSI_DATA",
+      "FLEXCOMM16": "MOSI"
+    }
+  },
+  {
+    "pin_num": "E9 ",
+    "pin_signal": "PIO1_6/FC5_CTS_SDA_SSEL0/SCT0_GPI4/SCT0_OUT4/FC4_SSEL2/HS_SPI1_SSELN0",
+    "peripherals": {
+      "GPIO": "PIO1, 6",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM5": "CTS_SDA_SSEL0",
+      "SCT0": "OUT, 4",
+      "FLEXCOMM4": "SSEL2",
+      "FLEXCOMM16": "SSEL0"
+    }
+  },
+  {
+    "pin_num": "F9",
+    "pin_signal": "PIO1_7/FC5_RTS_SCL_SSEL1/SCT0_GPI5/SCT0_OUT5/CTIMER_INP9/FC4_SSEL3/HS_SPI1_SSELN1",
+    "peripherals": {
+      "GPIO": "PIO1, 7",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "SMARTDMA": "TRIG, 7",
+      "FLEXCOMM5": "RTS_SCL_SSEL1",
+      "SCT0": "OUT, 5",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "FLEXCOMM4": "SSEL3",
+      "FLEXCOMM16": "SSEL1"
+    }
+  },
+  {
+    "pin_num": "L2",
+    "pin_signal": "PIO1_9/FC5_SSEL3/SCT0_GPI7/UTICK_CAP1/CTIMER1_MAT3/HS_SPI1_SSELN3",
+    "peripherals": {
+      "GPIO": "PIO1, 9",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM5": "SSEL3",
+      "SCT0": "IN, 6",
+      "UTICK0": "CAPTURE, 1",
+      "CTIMER1": "MATCH, 3",
+      "FLEXCOMM16": "SSEL3"
+    }
+  },
+  {
+    "pin_num": "D3",
+    "pin_signal": "PIO1_11/HS_SPI0_SCK/CTIMER2_MAT0",
+    "peripherals": {
+      "GPIO": "PIO1, 11",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM14": "SCK",
+      "CTIMER2": "MATCH, 0"
+    }
+  },
+  {
+    "pin_num": "E2",
+    "pin_signal": "PIO1_12/HS_SPI0_MISO/CTIMER2_MAT1",
+    "peripherals": {
+      "GPIO": "PIO1, 12",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM14": "MISO",
+      "CTIMER2": "MATCH, 1"
+    }
+  },
+  {
+    "pin_num": "D2",
+    "pin_signal": "PIO1_13/HS_SPI0_MOSI/CTIMER2_MAT2",
+    "peripherals": {
+      "GPIO": "PIO1, 13",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM14": "MOSI",
+      "CTIMER2": "MATCH, 2"
+    }
+  },
+  {
+    "pin_num": "C2",
+    "pin_signal": "PIO1_14/HS_SPI0_SSELN0/CTIMER2_MAT3",
+    "peripherals": {
+      "GPIO": "PIO1, 14",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM14": "SSEL0",
+      "CTIMER2": "MATCH, 3"
+    }
+  },
+  {
+    "pin_num": "D1",
+    "pin_signal": "PIO1_15/HS_SPI0_SSELN1/CTIMER3_MAT0",
+    "peripherals": {
+      "GPIO": "PIO1, 15",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXCOMM14": "SSEL1",
+      "CTIMER3": "MATCH, 0"
+    }
+  },
+  {
+    "pin_num": "A5",
+    "pin_signal": "PIO1_18/FLEXSPI0_SCLK/SCT0_GPI0/CTIMER3_MAT3",
+    "peripherals": {
+      "GPIO": "PIO1, 18",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXSPI0": "FLEXSPI_SCLK",
+      "SCT0": "IN, 6",
+      "CTIMER3": "MATCH, 3"
+    }
+  },
+  {
+    "pin_num": "D4",
+    "pin_signal": "PIO1_19/FLEXSPI0_SS0_N/SCT0_OUT0/CTIMER4_MAT0/CLKOUT",
+    "peripherals": {
+      "GPIO": "PIO1, 19",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXSPI0": "FLEXSPI_SS0_N",
+      "SCT0": "OUT, 0",
+      "CTIMER4": "MATCH, 0",
+      "CLKCTL": "CLKOUT"
+    }
+  },
+  {
+    "pin_num": "B5",
+    "pin_signal": "PIO1_20/FLEXSPI0_DATA0/SCT0_GPI1/CTIMER4_MAT1",
+    "peripherals": {
+      "GPIO": "PIO1, 20",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXSPI0": "FLEXSPI_DATA0",
+      "SCT0": "IN, 6",
+      "CTIMER4": "MATCH, 1"
+    }
+  },
+  {
+    "pin_num": "C5",
+    "pin_signal": "PIO1_21/FLEXSPI0_DATA1/SCT0_OUT1/CTIMER4_MAT2",
+    "peripherals": {
+      "GPIO": "PIO1, 21",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXSPI0": "FLEXSPI_DATA1",
+      "SCT0": "OUT, 1",
+      "CTIMER4": "MATCH, 2"
+    }
+  },
+  {
+    "pin_num": "D5",
+    "pin_signal": "PIO1_22/FLEXSPI0_DATA2/SCT0_GPI2/CTIMER4_MAT3",
+    "peripherals": {
+      "GPIO": "PIO1, 22",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXSPI0": "FLEXSPI_DATA2",
+      "SCT0": "IN, 6",
+      "CTIMER4": "MATCH, 3"
+    }
+  },
+  {
+    "pin_num": "C6",
+    "pin_signal": "PIO1_23/FLEXSPI0_DATA3/SCT0_OUT2/CTIMER_INP8",
+    "peripherals": {
+      "GPIO": "PIO1, 23",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXSPI0": "FLEXSPI_DATA3",
+      "SCT0": "OUT, 2",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3"
+    }
+  },
+  {
+    "pin_num": "A6",
+    "pin_signal": "PIO1_28/FLEXSPI0_DQS/SCT0_GPI5",
+    "peripherals": {
+      "GPIO": "PIO1, 28",
+      "PINT": "PINT, 7",
+      "DMA0": "TRIG, 36",
+      "DMA1": "TRIG, 36",
+      "FLEXSPI0": "FLEXSPI_DQS",
+      "SCT0": "IN, 6"
+    }
+  },
+  {
+    "pin_num": "K2",
+    "pin_signal": "PIO2_14/SCT0_OUT8/CTIMER_INP1/32KHZ_CLKOUT/SMARTDMA_PIO14/CMP0_A",
+    "peripherals": {
+      "GPIO": "PIO2, 14",
+      "SCT0": "OUT, 8",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "FLEXIO0": "TRIG, 1",
+      "CLKCTL": "32KHZ_CLKOUT",
+      "SMARTDMA": "SMARTDMA_PIO, 14",
+      "ACMP0": "ACMP_IN, 1"
+    }
+  },
+  {
+    "pin_num": "L1",
+    "pin_signal": "PIO2_15/SCT0_OUT9/CLKIN/SMARTDMA_PIO15/CMP0_D",
+    "peripherals": {
+      "GPIO": "PIO2, 15",
+      "SCT0": "OUT, 9",
+      "CLKCTL": "CLKIN",
+      "SMARTDMA": "SMARTDMA_PIO, 15",
+      "ACMP0": "ACMP_IN, 4"
+    }
+  },
+  {
+    "pin_num": "E8",
+    "pin_signal": "PIO2_24/SWO/GPIO_INT_BMAT/SMARTDMA_PIO24",
+    "peripherals": {
+      "GPIO": "PIO2, 24",
+      "SWD": "SWO",
+      "PINT": "GPIOINTBMAT",
+      "SMARTDMA": "SMARTDMA_PIO, 24"
+    }
+  },
+  {
+    "pin_num": "F10",
+    "pin_signal": "PIO2_25/SWCLK/SMARTDMA_PIO25",
+    "peripherals": {
+      "GPIO": "PIO2, 25",
+      "SWD": "SWCLK",
+      "SMARTDMA": "SMARTDMA_PIO, 25"
+    }
+  },
+  {
+    "pin_num": "E11",
+    "pin_signal": "PIO2_26/SWDIO/SMARTDMA_PIO26",
+    "peripherals": {
+      "GPIO": "PIO2, 26",
+      "SWD": "SWDIO",
+      "SMARTDMA": "SMARTDMA_PIO, 26"
+    }
+  },
+  {
+    "pin_num": "E10",
+    "pin_signal": "PIO2_27/USB1_OVERCURRENTN/SMARTDMA_PIO27",
+    "peripherals": {
+      "GPIO": "PIO2, 27",
+      "USB1": "USB_OVERCURRENTN",
+      "SMARTDMA": "SMARTDMA_PIO, 27"
+    }
+  },
+  {
+    "pin_num": "M7",
+    "pin_signal": "PIO2_29/I3C0_SCL/SCT0_OUT0/CLKOUT/SMARTDMA_PIO29",
+    "peripherals": {
+      "GPIO": "PIO2, 29",
+      "I3C0": "SCL",
+      "SCT0": "OUT, 0",
+      "CLKCTL": "CLKOUT",
+      "SMARTDMA": "SMARTDMA_PIO, 29"
+    }
+  },
+  {
+    "pin_num": "K7",
+    "pin_signal": "PIO2_30/I3C0_SDA/SCT0_OUT3/CLKIN/CMP0_OUT/SMARTDMA_PIO30",
+    "peripherals": {
+      "GPIO": "PIO2, 30",
+      "I3C0": "SDA",
+      "SCT0": "OUT, 3",
+      "CLKCTL": "CLKIN",
+      "ACMP0": "ACMP_OUT",
+      "SMARTDMA": "SMARTDMA_PIO, 30"
+    }
+  },
+  {
+    "pin_num": "K5",
+    "pin_signal": "PIO2_31/I3C0_PUR/SCT0_OUT7/UTICK_CAP3/CTIMER_INP15/SWO/SMARTDMA_PIO31/CMP0_B",
+    "peripherals": {
+      "GPIO": "PIO2, 31",
+      "I3C0": "PUR",
+      "SCT0": "OUT, 7",
+      "UTICK0": "CAPTURE, 3",
+      "CTIMER0": "CAPTURE, 3",
+      "CTIMER1": "CAPTURE, 3",
+      "CTIMER2": "CAPTURE, 3",
+      "CTIMER3": "CAPTURE, 3",
+      "CTIMER4": "CAPTURE, 3",
+      "SWD": "SWO",
+      "SMARTDMA": "SMARTDMA_PIO, 31",
+      "ACMP0": "ACMP_IN, 2"
+    }
+  },
+  {
+    "pin_num": "D10",
+    "pin_signal": "USB1_VDD3V3",
+    "peripherals": {
+      "USB1": "USB_VDD3V3"
+    }
+  },
+  {
+    "pin_num": "B11",
+    "pin_signal": "USB1_DM",
+    "peripherals": {
+      "USB1": "USB_DM"
+    }
+  },
+  {
+    "pin_num": "B12",
+    "pin_signal": "USB1_DP",
+    "peripherals": {
+      "USB1": "USB_DP"
+    }
+  },
+  {
+    "pin_num": "J9",
+    "pin_signal": "PMIC_MODE1",
+    "peripherals": {
+      "PMC": "PMIC_MODE, 1"
+    }
+  },
+  {
+    "pin_num": "K10",
+    "pin_signal": "PMIC_MODE0",
+    "peripherals": {
+      "PMC": "PMIC_MODE, 0"
+    }
+  },
+  {
+    "pin_num": "K9",
+    "pin_signal": "PMIC_IRQ_N",
+    "peripherals": {
+      "PMC": "PMIC_IRQ"
+    }
+  },
+  {
+    "pin_num": "L9",
+    "pin_signal": "XTALIN",
+    "peripherals": {
+      "CLKCTL": "XTALIN"
+    }
+  },
+  {
+    "pin_num": "K8",
+    "pin_signal": "XTALOUT",
+    "peripherals": {
+      "CLKCTL": "XTALOUT"
+    }
+  },
+  {
+    "pin_num": "J10",
+    "pin_signal": "RTCXIN",
+    "peripherals": {
+      "RTC": "RTCXIN"
+    }
+  },
+  {
+    "pin_num": "K11",
+    "pin_signal": "RTCXOUT",
+    "peripherals": {
+      "RTC": "RTCXOUT"
+    }
+  },
+  {
+    "pin_num": "L11",
+    "pin_signal": "RESETN",
+    "peripherals": {
+      "RSTCTL": "RESET"
+    }
+  },
+  {
+    "pin_num": "J3",
+    "pin_signal": "VREFP",
+    "peripherals": {
+      "ADC0": "VREFP"
+    }
+  },
+  {
+    "pin_num": "K3",
+    "pin_signal": "VREFN",
+    "peripherals": {
+      "ADC0": "VREFN"
+    }
+  },
+  {
+    "pin_num": "A4",
+    "pin_signal": "PIO3_28/FC6_CTS_SDA_SSEL0",
+    "peripherals": {
+      "GPIO": "PIO3, 28",
+      "FLEXCOMM6": "CTS_SDA_SSEL0"
+    }
+  },
+  {
+    "pin_num": "B4",
+    "pin_signal": "PIO3_29/FC6_RTS_SCL_SSEL1",
+    "peripherals": {
+      "GPIO": "PIO3, 29",
+      "FLEXCOMM6": "RTS_SCL_SSEL1"
+    }
+  },
+  {
+    "pin_num": "H11",
+    "pin_signal": "MIPI_DSI_CLKP",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "J12",
+    "pin_signal": "MIPI_DSI_CLKN",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "H8",
+    "pin_signal": "MIPI_DSI_D0P",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "H9",
+    "pin_signal": "MIPI_DSI_D0N",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "G10",
+    "pin_signal": "MIPI_DSI_VDD18",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "K12",
+    "pin_signal": "MIPI_DSI_VDDA_CAP",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "B8",
+    "pin_signal": "PIO4_20/SD1_D6/FC11_SCK/FLEXIO_D0",
+    "peripherals": {
+      "GPIO": "PIO4, 20",
+      "USDHC1": "USDHC_DATA, 6",
+      "FLEXCOMM11": "SCK",
+      "FLEXIO0": "IO, 0"
+    }
+  },
+  {
+    "pin_num": "B7",
+    "pin_signal": "PIO4_21/SD1_D7/FC11_TXD_SCL_MISO/FLEXIO_D1",
+    "peripherals": {
+      "GPIO": "PIO4, 21",
+      "USDHC1": "USDHC_DATA, 7",
+      "FLEXCOMM11": "TXD_SCL_MISO",
+      "FLEXIO0": "IO, 1"
+    }
+  },
+  {
+    "pin_num": "A8",
+    "pin_signal": "PIO4_22/SD1_CARD_DET_N/FC11_RXD_SDA_MOSI/FLEXIO_D2",
+    "peripherals": {
+      "GPIO": "PIO4, 22",
+      "USDHC1": "USDHC_CARD_DET",
+      "FLEXCOMM11": "RXD_SDA_MOSI",
+      "FLEXIO0": "IO, 2"
+    }
+  },
+  {
+    "pin_num": "E7",
+    "pin_signal": "PIO4_23/SD1_RESET_N/FC11_CTS_SDA_SSELN0/TRACECLK/FLEXIO_D3",
+    "peripherals": {
+      "GPIO": "PIO4, 23",
+      "USDHC1": "USDHC_RESET",
+      "FLEXCOMM11": "CTS_SDA_SSELN0",
+      "SWD": "TRACECLK",
+      "FLEXIO0": "IO, 3"
+    }
+  },
+  {
+    "pin_num": "C7",
+    "pin_signal": "PIO4_24/SD1_VOLT/FC11_RTS_SCL_SSELN1/TRACEDATA_0/FLEXIO_D4",
+    "peripherals": {
+      "GPIO": "PIO4, 24",
+      "USDHC1": "USDHC_VOLT",
+      "FLEXCOMM11": "RTS_SCL_SSELN1",
+      "SWD": "TRACEDATA, 0",
+      "FLEXIO0": "IO, 4"
+    }
+  },
+  {
+    "pin_num": "D7",
+    "pin_signal": "PIO4_25/FC11_SSELN2/TRACEDATA_1/FLEXIO_D5",
+    "peripherals": {
+      "GPIO": "PIO4, 25",
+      "FLEXCOMM11": "SSELN2",
+      "SWD": "TRACEDATA, 1",
+      "FLEXIO0": "IO, 5"
+    }
+  },
+  {
+    "pin_num": "D6",
+    "pin_signal": "PIO4_26/FC11_SSELN3/TRACEDATA_2/FLEXIO_D6",
+    "peripherals": {
+      "GPIO": "PIO4, 26",
+      "FLEXCOMM11": "SSELN3",
+      "SWD": "TRACEDATA, 2",
+      "FLEXIO0": "IO, 6"
+    }
+  },
+  {
+    "pin_num": "C8",
+    "pin_signal": "PIO4_27/TRACEDATA_3/FLEXIO_D7",
+    "peripherals": {
+      "GPIO": "PIO4, 27",
+      "SWD": "TRACEDATA, 3",
+      "FLEXIO0": "IO, 7"
+    }
+  },
+  {
+    "pin_num": "B10",
+    "pin_signal": "PIO4_28/FLEXIO_D8",
+    "peripherals": {
+      "GPIO": "PIO4, 28",
+      "FLEXIO0": "IO, 8"
+    }
+  },
+  {
+    "pin_num": "D8",
+    "pin_signal": "PIO4_29/FLEXIO_D9",
+    "peripherals": {
+      "GPIO": "PIO4, 29",
+      "FLEXCOMM12": "SCK",
+      "FLEXIO0": "IO, 9"
+    }
+  },
+  {
+    "pin_num": "C9",
+    "pin_signal": "PIO4_30/FC12_TXD_SCL_MISO/FLEXIO_D10",
+    "peripherals": {
+      "GPIO": "PIO4, 30",
+      "FLEXCOMM12": "TXD_SCL_MISO",
+      "FLEXIO0": "IO, 10"
+    }
+  },
+  {
+    "pin_num": "B9",
+    "pin_signal": "PIO4_31/FC12_RXD_SDA_MOSI/FLEXIO_D11",
+    "peripherals": {
+      "GPIO": "PIO4, 31",
+      "FLEXCOMM12": "RXD_SDA_MOSI",
+      "FLEXIO0": "IO, 11"
+    }
+  },
+  {
+    "pin_num": "D9",
+    "pin_signal": "PIO5_4/PDM_CLK01",
+    "peripherals": {
+      "GPIO": "PIO5, 4",
+      "DMIC0": "CLK, 01"
+    }
+  },
+  {
+    "pin_num": "C11",
+    "pin_signal": "PIO5_8/PDM_DATA01",
+    "peripherals": {
+      "GPIO": "PIO5, 8",
+      "DMIC0": "DATA, 01"
+    }
+  },
+  {
+    "pin_num": "C4",
+    "pin_signal": "PIO6_27/MCLK",
+    "peripherals": {
+      "GPIO": "PIO6, 27",
+      "CLKCTL": "MCLK",
+      "SCT0": "IN, 6"
+    }
+  },
+  {
+    "pin_num": "A3",
+    "pin_signal": "VDDIO_00",
+    "peripherals": {
+      "SUPPLY": "VDDIO_0"
+    }
+  },
+  {
+    "pin_num": "B1",
+    "pin_signal": "VDDIO_01",
+    "peripherals": {
+      "SUPPLY": "VDDIO_0"
+    }
+  },
+  {
+    "pin_num": "B6",
+    "pin_signal": "VDDIO_02",
+    "peripherals": {
+      "SUPPLY": "VDDIO_0"
+    }
+  },
+  {
+    "pin_num": "E1",
+    "pin_signal": "VDDIO_03",
+    "peripherals": {
+      "SUPPLY": "VDDIO_0"
+    }
+  },
+  {
+    "pin_num": "F2",
+    "pin_signal": "VDDIO_04",
+    "peripherals": {
+      "SUPPLY": "VDDIO_0"
+    }
+  },
+  {
+    "pin_num": "G4",
+    "pin_signal": "VDDIO_05",
+    "peripherals": {
+      "SUPPLY": "VDDIO_0"
+    }
+  },
+  {
+    "pin_num": "D11",
+    "pin_signal": "VDDIO_10",
+    "peripherals": {
+      "SUPPLY": "VDDIO_1"
+    }
+  },
+  {
+    "pin_num": "G6",
+    "pin_signal": "VDDIO_11",
+    "peripherals": {
+      "SUPPLY": "VDDIO_1"
+    }
+  },
+  {
+    "pin_num": "H5",
+    "pin_signal": "VDDIO_12",
+    "peripherals": {
+      "SUPPLY": "VDDIO_1"
+    }
+  },
+  {
+    "pin_num": "L6",
+    "pin_signal": "VDDIO_13",
+    "peripherals": {
+      "SUPPLY": "VDDIO_1"
+    }
+  },
+  {
+    "pin_num": "M5",
+    "pin_signal": "VDDIO_14",
+    "peripherals": {
+      "SUPPLY": "VDDIO_1"
+    }
+  },
+  {
+    "pin_num": "E5",
+    "pin_signal": "VDDIO_30",
+    "peripherals": {
+      "SUPPLY": "VDDIO_3"
+    }
+  },
+  {
+    "pin_num": "A10",
+    "pin_signal": "VDDCORE0",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "B2",
+    "pin_signal": "VDDCORE1",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "C1",
+    "pin_signal": "VDDCORE2",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "C3",
+    "pin_signal": "VDDCORE3",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "C10",
+    "pin_signal": "VDDCORE4",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "C12",
+    "pin_signal": "VDDCORE5",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "E6",
+    "pin_signal": "VDDCORE6",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "F6",
+    "pin_signal": "VDDCORE7",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "G7",
+    "pin_signal": "VDDCORE8",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "G12",
+    "pin_signal": "VDDCORE9",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "M8",
+    "pin_signal": "VDDCORE10",
+    "peripherals": {
+      "SUPPLY": "VDDCORE"
+    }
+  },
+  {
+    "pin_num": "A11",
+    "pin_signal": "VDD1V80",
+    "peripherals": {
+      "SUPPLY": "VDD1V8"
+    }
+  },
+  {
+    "pin_num": "L12",
+    "pin_signal": "VDD1V81",
+    "peripherals": {
+      "SUPPLY": "VDD1V8"
+    }
+  },
+  {
+    "pin_num": "M11",
+    "pin_signal": "VDD1V82",
+    "peripherals": {
+      "SUPPLY": "VDD1V8"
+    }
+  },
+  {
+    "pin_num": "F5",
+    "pin_signal": "VDD1V83",
+    "peripherals": {
+      "SUPPLY": "VDD1V8"
+    }
+  },
+  {
+    "pin_num": "L10",
+    "pin_signal": "VDD_AO1V80",
+    "peripherals": {
+      "SUPPLY": "VDD_AO1V8"
+    }
+  },
+  {
+    "pin_num": "J8",
+    "pin_signal": "VSSA0",
+    "peripherals": {
+      "ADC0": "VSSA"
+    }
+  },
+  {
+    "pin_num": "L8",
+    "pin_signal": "VDD_PLL18",
+    "peripherals": {
+      "SUPPLY": "VDD_PLL18"
+    }
+  },
+  {
+    "pin_num": "M10",
+    "pin_signal": "VDD1V8_1",
+    "peripherals": {
+      "SUPPLY": "VDD1V8_1"
+    }
+  },
+  {
+    "pin_num": "H12",
+    "pin_signal": "MIPI_DSI_VDD11",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "J11",
+    "pin_signal": "MIPI_DSI_VSS",
+    "peripherals": {}
+  },
+  {
+    "pin_num": "A1",
+    "pin_signal": "VSS0",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "A2",
+    "pin_signal": "VSS1",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "A12",
+    "pin_signal": "VSS2",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "B3",
+    "pin_signal": "VSS3",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "F7",
+    "pin_signal": "VSS4",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "F8",
+    "pin_signal": "VSS5",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "G8",
+    "pin_signal": "VSS6",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "G11",
+    "pin_signal": "VSS7",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "H1",
+    "pin_signal": "VSS8",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "H7",
+    "pin_signal": "VSS9",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "G9",
+    "pin_signal": "VSS10",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "H10",
+    "pin_signal": "VSS11",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "M1",
+    "pin_signal": "VSS12",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "M9",
+    "pin_signal": "VSS13",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  },
+  {
+    "pin_num": "M12",
+    "pin_signal": "VSS14",
+    "peripherals": {
+      "SUPPLY": "VSS"
+    }
+  }
+]

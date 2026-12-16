@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0",
+  "packs": [
+    {
+      "name": "st",
+      "description": "STM32Cube projects (CubeMX, CubeIDE, HAL). Used when the project holds a CubeMX file, an ST HAL file or an ST startup file.",
+      "detect": [
+        "*.ioc",
+        "stm32*_hal*.c",
+        "stm32*_hal*.h",
+        "startup_stm32*.s",
+        "system_stm32*.c",
+        "stm32*xx.h"
+      ],
+      "rules": [
+        {
+          "id": "st-hal-driver-dir",
+          "match": "**/stm32*_hal_driver/**",
+          "layer": "HAL/DRIVER",
+          "action": "replace",
+          "why": "ST HAL or LL driver; replaced by the matching NXP fsl_* driver"
+        },
+        {
+          "id": "st-bsp-dir",
+          "match": "**/drivers/bsp/**",
+          "layer": "BSP/BOARD",
+          "action": "replace",
+          "why": "ST board support package for a Nucleo or Discovery board; the new board has its own"
+        },
+        {
+          "id": "st-cmsis-dir",
+          "match": "**/drivers/cmsis/**",
+          "layer": "THIRD-PARTY",
+          "action": "replace",
+          "why": "ARM CMSIS and ST device headers; the SDK ships its own CMSIS and device header"
+        },
+        {
+          "id": "st-middleware-dir",
+          "match": "**/middlewares/st/**",
+          "layer": "THIRD-PARTY",
+          "action": "replace",
+          "why": "ST middleware (USB stack and similar); the SDK has an NXP middleware instead"
+        },
+        {
+          "id": "st-msp",
+          "match": "*_hal_msp.c",
+          "layer": "BSP/BOARD",
+          "action": "replace",
+          "why": "HAL MSP init: per peripheral pin and clock setup; replaced by pin_mux and clock_config"
+        },
+        {
+          "id": "st-interrupts",
+          "match": ["stm32*_it.c", "stm32*_it.h"],
+          "layer": "BSP/BOARD",
+          "action": "replace",
+          "why": "interrupt handlers named after ST vectors; the SDK startup file and IRQ names replace them"
+        },
+        {
+          "id": "st-hal-conf",
+          "match": "stm32*_hal_conf.h",
+          "layer": "HAL/DRIVER",
+          "action": "replace",
+          "why": "ST HAL module selection; not used with the NXP drivers"
+        },
+        {
+          "id": "st-usb-cdc-if",
+          "match": "usbd_cdc_if.c",
+          "layer": "PORT-GLUE",
+          "action": "author",
+          "ambiguous": true,
+          "why": "CubeMX CDC glue; the receive callback often holds application logic, read it before deciding"
+        },
+        {
+          "id": "st-usb-device-dir",
+          "match": "**/usb_device/**",
+          "layer": "PORT-GLUE",
+          "action": "replace",
+          "why": "CubeMX USB device glue; replaced by the NXP USB device stack setup"
+        },
+        {
+          "id": "st-main-c",
+          "match": "main.c",
+          "layer": "APPLICATION",
+          "action": "author",
+          "ambiguous": true,
+          "why": "CubeMX main.c mixes the application loop with HAL, clock and GPIO init; keep the loop, re-author the init"
+        },
+        {
+          "id": "st-main-h",
+          "match": "main.h",
+          "layer": "BSP/BOARD",
+          "action": "replace",
+          "why": "CubeMX main.h: pin labels and the HAL include"
+        }
+      ]
+    },
+    {
+      "name": "generic",
+      "description": "File name and folder rules that hold for any embedded project. Always used, after the other packs.",
+      "dir_rules": [
+        {
+          "id": "dir-ide",
+          "match": [".idea", ".vscode", ".vs", ".settings"],
+          "layer": "BUILD/CONFIG",
+          "action": "drop",
+          "why": "IDE metadata folder; not part of the port"
+        },
+        {
+          "id": "dir-venv",
+          "match": [".venv", "venv", "env"],
+          "top_contains": "pyvenv.cfg",
+          "layer": "THIRD-PARTY",
+          "action": "drop",
+          "why": "Python virtual environment; not source"
+        },
+        {
+          "id": "dir-node-modules",
+          "match": "node_modules",
+          "layer": "THIRD-PARTY",
+          "action": "drop",
+          "why": "installed JavaScript packages; not source"
+        },
+        {
+          "id": "dir-cmake-build",
+          "match": "*",
+          "top_contains": ["cmakecache.txt", "build.ninja"],
+          "layer": "BUILD/CONFIG",
+          "action": "drop",
+          "why": "CMake build tree; build output"
+        },
+        {
+          "id": "dir-build-output",
+          "match": ["build", "debug", "release", "out", "output", "cmake-build-*"],
+          "contains": ["*.o", "*.obj", "*.elf", "*.axf", "*.map", "*.d", "*.lst", "*.su", "objects.list"],
+          "not_contains": ["*.c", "*.cc", "*.cpp", "*.cxx", "*.h", "*.hpp", "*.s"],
+          "layer": "BUILD/CONFIG",
+          "action": "drop",
+          "why": "build output folder (object files and images, no source); not part of the port"
+        }
+      ],
+      "rules": [
+        {
+          "id": "generic-license",
+          "match": [
+            "license", "license.*", "licence", "licence.*", "copying", "copying.*",
+            "notice", "notice.*", "copyright", "copyright.*"
+          ],
+          "layer": "BUILD/CONFIG",
+          "action": "preserve",
+          "why": "license text stays with the code it covers"
+        },
+        {
+          "id": "generic-vcs-editor",
+          "match": [".gitignore", ".gitattributes", ".gitmodules", ".editorconfig", ".clang-format"],
+          "layer": "BUILD/CONFIG",
+          "action": "drop",
+          "why": "version control or editor setting; the new project has its own"
+        },
+        {
+          "id": "generic-build-file",
+          "match": [
+            "cmakelists.txt", "makefile", "*.mk", "*.cmake", "kconfig", "kconfig.*", "sdkconfig", "sdkconfig.*",
+            "*.ld", "*.lds", "*.icf", "*.sct", "*.scf",
+            "*.ioc", "*.mex", ".cproject", ".project", ".mxproject",
+            "*.uvprojx", "*.uvoptx", "*.uvmpw", "*.ewp", "*.ewd", "*.eww",
+            "platformio.ini", "*.dts", "*.dtsi", "*.overlay"
+          ],
+          "layer": "BUILD/CONFIG",
+          "action": "replace",
+          "why": "build, link or project description; the new SDK project has its own"
+        },
+        {
+          "id": "generic-startup",
+          "match": "startup_*",
+          "ext": [".s", ".asm"],
+          "layer": "BUILD/CONFIG",
+          "action": "replace",
+          "why": "startup code and vector table; the SDK provides its own"
+        },
+        {
+          "id": "generic-startup-c",
+          "match": "startup_*",
+          "ext": [".c", ".cc", ".cpp"],
+          "layer": "BUILD/CONFIG",
+          "action": "replace",
+          "ambiguous": true,
+          "why": "startup code in C; the SDK provides its own, but a file with this name may also be application code"
+        },
+        {
+          "id": "generic-third-party-port",
+          "match": ["lv_port_*", "lv_conf.h", "ffconf.h", "freertosconfig.h", "**/portable/**", "mbedtls_config.h"],
+          "layer": "PORT-GLUE",
+          "action": "adapt",
+          "why": "port or configuration file of a vendored library; adapt it, do not fork the library"
+        },
+        {
+          "id": "generic-port-glue",
+          "match": ["retarget.*", "syscalls.*", "sysmem.*", "diskio.*", "bsp_*", "*_glue.*", "*_wrapper.*", "*_port.*", "port_*"],
+          "ext": [".c", ".h", ".cc", ".cpp", ".hpp"],
+          "layer": "PORT-GLUE",
+          "action": "author",
+          "why": "adapter between the application and the hardware layers; written new for the SDK"
+        },
+        {
+          "id": "generic-system-file",
+          "match": ["system_*.c", "system_*.h"],
+          "layer": "BSP/BOARD",
+          "action": "replace",
+          "why": "clock setup at reset and SystemInit; the SDK board files replace it"
+        },
+        {
+          "id": "generic-board-file",
+          "match": ["pin_mux.*", "clock_config.*", "peripherals.*", "board.c", "board.h", "board_*.c", "board_*.h"],
+          "layer": "BSP/BOARD",
+          "action": "replace",
+          "why": "board bring-up file (pins, clocks, board init)"
+        },
+        {
+          "id": "generic-board-dir",
+          "match": ["**/bsp/**", "**/board/**", "**/boards/**"],
+          "layer": "BSP/BOARD",
+          "action": "replace",
+          "why": "board support folder"
+        },
+        {
+          "id": "generic-hal-file",
+          "match": ["fsl_*", "*_hal.*", "*_hal_*", "*_ll.*", "*_ll_*", "hal_*"],
+          "ext": [".c", ".h", ".cc", ".cpp", ".hpp"],
+          "layer": "HAL/DRIVER",
+          "action": "replace",
+          "why": "vendor hardware abstraction or peripheral driver"
+        },
+        {
+          "id": "generic-driver-name",
+          "match": "*_driver.*",
+          "ext": [".c", ".h", ".cc", ".cpp", ".hpp"],
+          "layer": "HAL/DRIVER",
+          "action": "replace",
+          "ambiguous": true,
+          "why": "file name says driver; a driver for an external part may be board independent, read it"
+        },
+        {
+          "id": "generic-driver-dir",
+          "match": ["**/drivers/**", "**/driver/**", "**/hal/**", "**/periph/**"],
+          "layer": "HAL/DRIVER",
+          "action": "replace",
+          "ambiguous": true,
+          "why": "folder name says driver; code for an external part may be board independent, read it"
+        },
+        {
+          "id": "generic-cmsis-dir",
+          "match": "**/cmsis/**",
+          "layer": "THIRD-PARTY",
+          "action": "replace",
+          "why": "ARM CMSIS; the SDK ships its own"
+        },
+        {
+          "id": "generic-third-party-dir",
+          "match": [
+            "**/third_party/**", "**/thirdparty/**", "**/3rdparty/**", "**/external/**", "**/vendor/**",
+            "**/lvgl/**", "**/fatfs/**", "**/freertos/**", "**/littlefs/**", "**/mbedtls/**", "**/umm_malloc/**"
+          ],
+          "layer": "THIRD-PARTY",
+          "action": "preserve",
+          "why": "vendored library; carry it as is when it is MCU independent, look for its port files"
+        },
+        {
+          "id": "generic-main",
+          "match": ["main.c", "main.cc", "main.cpp"],
+          "layer": "APPLICATION",
+          "action": "preserve",
+          "ambiguous": true,
+          "why": "entry point; often mixes application logic with board init, read it"
+        },
+        {
+          "id": "generic-app-name",
+          "match": ["app.*", "*_app.*", "*_task.*", "*_logic.*", "*_state.*", "*_fsm.*", "ui_*", "menu.*", "game.*"],
+          "ext": [".c", ".h", ".cc", ".cpp", ".hpp"],
+          "layer": "APPLICATION",
+          "action": "preserve",
+          "why": "file name suggests application logic; confirm it reaches the hardware only through glue"
+        },
+        {
+          "id": "generic-doc-media",
+          "match": [
+            "readme", "readme.*", "changelog", "changelog.*", "*.md", "*.rst", "*.pdf", "*.doc", "*.docx",
+            "*.xls", "*.xlsx", "*.ppt", "*.pptx",
+            "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp", "*.svg", "*.ico", "*.drawio"
+          ],
+          "layer": "BUILD/CONFIG",
+          "action": "drop",
+          "why": "documentation or media asset; not ported"
+        },
+        {
+          "id": "generic-prebuilt-library",
+          "match": ["*.a", "*.lib"],
+          "layer": "THIRD-PARTY",
+          "action": "preserve",
+          "ambiguous": true,
+          "why": "prebuilt library; usable only when it was built for the new core"
+        },
+        {
+          "id": "generic-build-artifact",
+          "match": ["*.o", "*.obj", "*.elf", "*.axf", "*.map", "*.lst", "*.su"],
+          "layer": "BUILD/CONFIG",
+          "action": "drop",
+          "why": "compiler or linker output; not source"
+        }
+      ]
+    }
+  ]
+}

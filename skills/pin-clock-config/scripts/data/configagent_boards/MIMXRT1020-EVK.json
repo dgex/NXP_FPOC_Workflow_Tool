@@ -1,0 +1,14 @@
+{
+  "board": "MIMXRT1020-EVK",
+  "default_soc": "MIMXRT1021DAG5A",
+  "compatible_soc": [
+    "MIMXRT1021CAF4A",
+    "MIMXRT1021CAF4B",
+    "MIMXRT1021CAG4A",
+    "MIMXRT1021CAG4B",
+    "MIMXRT1021DAF5A",
+    "MIMXRT1021DAF5B",
+    "MIMXRT1021DAG5A",
+    "MIMXRT1021DAG5B"
+  ]
+}

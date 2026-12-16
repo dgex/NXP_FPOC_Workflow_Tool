@@ -1,0 +1,8 @@
+{
+  "board": "FRDM-MCXC041",
+  "default_soc": "MCXC041VFK",
+  "compatible_soc": [
+    "MCXC041VFG",
+    "MCXC041VFK"
+  ]
+}

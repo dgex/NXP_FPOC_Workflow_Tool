@@ -1,0 +1,12 @@
+{
+  "board": "MIMXRT1160-EVK",
+  "default_soc": "MIMXRT1166DVM6A",
+  "compatible_soc": [
+    "MIMXRT1165CVM5A",
+    "MIMXRT1165DVM6A",
+    "MIMXRT1165XVM5A",
+    "MIMXRT1166CVM5A",
+    "MIMXRT1166DVM6A",
+    "MIMXRT1166XVM5A"
+  ]
+}

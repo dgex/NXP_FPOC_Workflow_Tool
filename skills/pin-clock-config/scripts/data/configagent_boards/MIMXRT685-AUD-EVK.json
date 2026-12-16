@@ -1,0 +1,13 @@
+{
+  "board": "MIMXRT685-AUD-EVK",
+  "default_soc": "MIMXRT685SFVKB",
+  "compatible_soc": [
+    "MIMXRT633SFAWBR",
+    "MIMXRT633SFFOB",
+    "MIMXRT633SFVKB",
+    "MIMXRT685SFAWBR",
+    "MIMXRT685SFFOB",
+    "MIMXRT685SFVKB",
+    "MIMXRT685SVFVKB"
+  ]
+}

@@ -1,0 +1,1 @@
+NXP does not own or store any application code or data. All end user application code and data is treated in accordance with end user policies. All generated code should be reviewed, tested, and validated by the user, and must adhere to all applicable license terms, including those of the original files.

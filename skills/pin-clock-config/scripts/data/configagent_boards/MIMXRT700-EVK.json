@@ -1,0 +1,12 @@
+{
+  "board": "MIMXRT700-EVK",
+  "default_soc": "MIMXRT798SGFOB",
+  "compatible_soc": [
+    "MIMXRT735SGAWBR",
+    "MIMXRT735SGFOB",
+    "MIMXRT758SGAWBR",
+    "MIMXRT758SGFOB",
+    "MIMXRT798SGAWBR",
+    "MIMXRT798SGFOB"
+  ]
+}

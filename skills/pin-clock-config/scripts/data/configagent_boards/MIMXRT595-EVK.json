@@ -1,0 +1,12 @@
+{
+  "board": "MIMXRT595-EVK",
+  "default_soc": "MIMXRT595SFFOC",
+  "compatible_soc": [
+    "MIMXRT533SFAWC",
+    "MIMXRT533SFFOC",
+    "MIMXRT555SFAWC",
+    "MIMXRT555SFFOC",
+    "MIMXRT595SFAWC",
+    "MIMXRT595SFFOC"
+  ]
+}

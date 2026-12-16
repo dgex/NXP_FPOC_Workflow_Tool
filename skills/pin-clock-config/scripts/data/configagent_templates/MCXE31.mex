@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding= "UTF-8" ?>
+<configuration name="MCXE31B" xsi:schemaLocation="http://mcuxpresso.nxp.com/XSD/mex_configuration_19 http://mcuxpresso.nxp.com/XSD/mex_configuration_19.xsd" uuid="387932e4-a3c5-44dc-b328-a93296e75093" version="19" xmlns="http://mcuxpresso.nxp.com/XSD/mex_configuration_19" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <common>
+      <processor>MCXE31B</processor>
+      <package>MCXE31BMPB</package>
+      <mcu_data>ksdk2_0</mcu_data>
+      <cores selected="core0">
+         <core name="Cortex-M7F" id="core0" description="M7 core"/>
+      </cores>
+      <description>Template configuration for MCXE31B</description>
+   </common>
+   <preferences>
+      <validate_boot_init_only>true</validate_boot_init_only>
+      <generate_code_modified_registers_only>false</generate_code_modified_registers_only>
+      <custom_copyright>
+         <text>/*
+ * Copyright 2025 NXP
+ * All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+</text>
+         <enabled>true</enabled>
+      </custom_copyright>
+      <update_include_paths>true</update_include_paths>
+      <enable_parallel_routing>true</enable_parallel_routing>
+      <generate_registers_defines>false</generate_registers_defines>
+   </preferences>
+   <tools>
+      <pins name="Pins" version="17.0" enabled="true" update_project_code="true">
+         <generated_project_files>
+            <file path="board/pin_mux.c" update_enabled="true"/>
+            <file path="board/pin_mux.h" update_enabled="true"/>
+         </generated_project_files>
+         <pins_profile>
+            <processor_version>25.09.20</processor_version>
+         </pins_profile>
+         <functions_list>
+            <function name="BOARD_InitPins">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <coreID>core0</coreID>
+                  <enableClock>false</enableClock>
+               </options>
+               <dependencies>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Pins initialization requires the COMMON Driver in the project." problem_level="2" source="Pins:BOARD_InitPins">
+                     <feature name="enabled" evaluation="equal" configuration="core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <pins>
+               </pins>
+            </function>
+         </functions_list>
+      </pins>
+      <clocks name="Clocks" version="18.0" enabled="true" update_project_code="true">
+         <generated_project_files>
+            <file path="board/clock_config.c" update_enabled="true"/>
+            <file path="board/clock_config.h" update_enabled="true"/>
+         </generated_project_files>
+         <clocks_profile>
+            <processor_version>25.09.20</processor_version>
+         </clocks_profile>
+         <clock_configurations>
+            <clock_configuration name="BOARD_BootClockRUN" id_prefix="" prefix_user_defined="false">
+               <description></description>
+               <options/>
+               <dependencies>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="FXOSC.extal" description="&apos;External pin&apos; (Pins tool id: FXOSC.extal, Clocks tool id: FXOSC.EXTAL) needs to be routed" problem_level="1" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="routed" evaluation="">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PeripheralUnifiedSignal" resourceId="FXOSC.xtal" description="&apos;External pin&apos; (Pins tool id: FXOSC.xtal, Clocks tool id: FXOSC.XTAL) needs to be routed" problem_level="1" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="routed" evaluation="">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.common" description="Clocks initialization requires the COMMON Driver in the project." problem_level="2" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="enabled" evaluation="equal" configuration="core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="SWComponent" resourceId="platform.drivers.clock" description="Clocks initialization requires the CLOCK Driver in the project." problem_level="2" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="enabled" evaluation="equal" configuration="core0">
+                        <data>true</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <clock_sources>
+                  <clock_source id="FXOSC.FXOSC.outFreq" value="16 MHz" locked="false" enabled="true"/>
+               </clock_sources>
+               <clock_outputs>
+                  <clock_output id="AIPS_PLAT_CLK.outFreq" value="80 MHz" locked="false" accuracy=""/>
+                  <clock_output id="AIPS_SLOW_CLK.outFreq" value="40 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CLKOUT_STANDBY.outFreq" value="24 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CORE_CLK.outFreq" value="160 MHz" locked="false" accuracy=""/>
+                  <clock_output id="DCM_CLK.outFreq" value="40 MHz" locked="false" accuracy=""/>
+                  <clock_output id="EMAC_RX_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="EMAC_TS_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="EMAC_TX_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FIRC_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN0_PE_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN1_PE_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN2_PE_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN3_PE_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN4_PE_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN5_PE_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FXOSC_CLK.outFreq" value="16 MHz" locked="false" accuracy=""/>
+                  <clock_output id="HSE_CLK.outFreq" value="80 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LBIST_CLK.outFreq" value="40 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PLL_PHI0_CLK.outFreq" value="160 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PLL_PHI1_CLK.outFreq" value="160 MHz" locked="false" accuracy=""/>
+                  <clock_output id="QSPI_2xSFCK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="QSPI_MEM_CLK.outFreq" value="160 MHz" locked="false" accuracy=""/>
+                  <clock_output id="QSPI_SFCK.outFreq" value="24 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SIRC_CLK.outFreq" value="32 kHz" locked="false" accuracy=""/>
+                  <clock_output id="STM0_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="STM1_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="TRACE_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+               </clock_outputs>
+               <clock_settings>
+                  <setting id="ClockPostInitConfig" value="BOARD_ClockPostConfig" locked="false"/>
+                  <setting id="ClockPreInitConfig" value="BOARD_ClockPreConfig" locked="false"/>
+                  <setting id="JTAG_TCK_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX10_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX11_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX1_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX2_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX3_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX4_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX5_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX6_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX7_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX8_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="MUX9_CSC_DC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="SXOSC_INIT_Config" value="custom" locked="false"/>
+                  <setting id="CORE_PLLODIV_0_DE" value="Enabled" locked="false"/>
+                  <setting id="CORE_PLLODIV_1_DE" value="Enabled" locked="false"/>
+                  <setting id="CORE_PLL_PD" value="Power_up" locked="false"/>
+                  <setting id="FXOSC_PM" value="Crystal_mode" locked="false"/>
+                  <setting id="MC_CGM.MUX_0_CSC.sel" value="PLL.PLL_PHI0_CLK" locked="false"/>
+                  <setting id="MC_CGM.MUX_0_DC_1.scale" value="2" locked="true"/>
+                  <setting id="MC_CGM.MUX_0_DC_2.scale" value="4" locked="true"/>
+                  <setting id="MC_CGM.MUX_0_DC_3.scale" value="2" locked="true"/>
+                  <setting id="MC_CGM.MUX_0_DC_4.scale" value="4" locked="true"/>
+                  <setting id="MC_CGM.MUX_6_DC_0.scale" value="4" locked="true"/>
+                  <setting id="MUX_0_DC_0_Trigger" value="Common" locked="false"/>
+                  <setting id="MUX_0_DC_1_Trigger" value="Common" locked="false"/>
+                  <setting id="MUX_0_DC_2_Trigger" value="Common" locked="false"/>
+                  <setting id="MUX_0_DC_3_Trigger" value="Common" locked="false"/>
+                  <setting id="MUX_0_DC_4_Trigger" value="Common" locked="false"/>
+                  <setting id="MUX_0_DC_5_Trigger" value="Common" locked="false"/>
+                  <setting id="MUX_0_DC_6_Trigger" value="Common" locked="false"/>
+                  <setting id="PLL.CORE_MFD.scale" value="120" locked="true"/>
+                  <setting id="PLL.ODIV2.scale" value="2" locked="true"/>
+                  <setting id="PLL.PLLODIV_0.scale" value="3" locked="true"/>
+                  <setting id="PLL.PLLODIV_1.scale" value="3" locked="true"/>
+                  <setting id="PLL.PLL_PREDIV.scale" value="2" locked="true"/>
+               </clock_settings>
+               <called_from_default_init>true</called_from_default_init>
+            </clock_configuration>
+         </clock_configurations>
+      </clocks>
+      <dcdx name="DCDx" version="4.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <dcdx_profile>
+            <processor_version>N/A</processor_version>
+         </dcdx_profile>
+         <dcdx_configurations/>
+      </dcdx>
+      <periphs name="Peripherals" version="15.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <peripherals_profile>
+            <processor_version>N/A</processor_version>
+         </peripherals_profile>
+         <functional_groups/>
+         <components/>
+      </periphs>
+      <tee name="TEE" version="10.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <tee_profile>
+            <processor_version>N/A</processor_version>
+         </tee_profile>
+      </tee>
+   </tools>
+</configuration>

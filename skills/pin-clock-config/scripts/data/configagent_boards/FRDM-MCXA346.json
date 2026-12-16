@@ -1,0 +1,14 @@
+{
+  "board": "FRDM-MCXA346",
+  "default_soc": "MCXA346VLQ",
+  "compatible_soc": [
+    "MCXA345VLH",
+    "MCXA345VLL",
+    "MCXA345VLQ",
+    "MCXA345VPN",
+    "MCXA346VLH",
+    "MCXA346VLL",
+    "MCXA346VLQ",
+    "MCXA346VPN"
+  ]
+}

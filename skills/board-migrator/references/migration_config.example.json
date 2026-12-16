@@ -1,0 +1,54 @@
+{
+  "project": {
+    "demo_name": "lpuart_gps",
+    "target_is_evk": true
+  },
+  "inputs": {
+    "source_project": "C:/work/stm32_gps_logger",
+    "source_docs": "C:/work/stm32_gps_logger/docs",
+    "evk_sdk": "C:/nxp/mcuxsdk"
+  },
+  "tools": {
+    "arm_gcc_bin": "C:/tools/arm-gnu-toolchain/bin",
+    "cmake": "C:/tools/cmake/bin/cmake.exe",
+    "ninja": "C:/tools/ninja/ninja.exe",
+    "python": "C:/Python311/python.exe",
+    "config_tools_path": "C:/nxp/MCUX_CFG_v16",
+    "jlink": "C:/Program Files/SEGGER/JLink"
+  },
+  "memory": {
+    "enabled": true,
+    "repo_url": "ssh://git@git.example.com/<org>/aefms-knowledge-base.git",
+    "repo_path": "C:/work/aefms-knowledge-base",
+    "cache_dir": "C:/Users/me/.boardmig/memory/aefms-knowledge-base",
+    "publish": "branch",
+    "pr_link_template": "https://git.example.com/<org>/aefms-knowledge-base/compare/{branch}",
+    "scrub_terms": ["AcmeTracker", "Acme Robotics"]
+  },
+  "debug": {
+    "max_minutes": 15,
+    "max_iterations": 5
+  },
+  "env": {
+    "MCUX_CONFIG_TOOLS_PATH": "C:/nxp/MCUX_CFG_v16",
+    "ARMGCC_DIR": "C:/tools/arm-gnu-toolchain"
+  },
+  "additional_hardware": [
+    {
+      "name": "Adafruit Ultimate GPS FeatherWing",
+      "type": "breakout",
+      "interface": "UART",
+      "connection": "Arduino header, LPUART1 (D0/D1)",
+      "part_number": "MTK3339",
+      "docs": "C:/work/shields/ultimate_gps",
+      "notes": "3.3V; PPS on D8"
+    },
+    {
+      "name": "MIKROE Weather Click",
+      "type": "click",
+      "interface": "I2C",
+      "connection": "mikroBUS socket 1, I2C0",
+      "part_number": "BME280"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "board": "MCX-N5XX-EVK",
+  "default_soc": "MCXN547VDFT",
+  "compatible_soc": [
+    "MCXN546VAB",
+    "MCXN546VDFT",
+    "MCXN546VKLT",
+    "MCXN546VPBT",
+    "MCXN547VAB",
+    "MCXN547VDFT",
+    "MCXN547VKLT",
+    "MCXN547VPBT",
+    "MCXN526VDFT",
+    "MCXN526VKLT",
+    "MCXN527VDFT",
+    "MCXN527VKLT",
+    "MCXN536VDFT",
+    "MCXN536VKLT",
+    "MCXN536VPBT",
+    "MCXN537VDFT",
+    "MCXN537VPBT"
+  ]
+}

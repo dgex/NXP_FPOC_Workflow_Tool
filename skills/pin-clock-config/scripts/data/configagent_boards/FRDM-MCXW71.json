@@ -1,0 +1,10 @@
+{
+  "board": "FRDM-MCXW71",
+  "default_soc": "MCXW716CMFTA",
+  "compatible_soc": [
+    "MCXW716AMFPA",
+    "MCXW716AMFTA",
+    "MCXW716CMFPA",
+    "MCXW716CMFTA"
+  ]
+}
