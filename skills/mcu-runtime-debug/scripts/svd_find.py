@@ -17,7 +17,7 @@ Where it looks, in this order (first hit wins):
      folder is tried (output/<demo>/debug/runners.yaml -> output/<demo>).
   2. The SDK: <sdk>/svd/<PART>/<PART>_<core>.xml (also <sdk>/mcuxsdk/svd).
      The SDK root comes from --sdk, else from the run.init event of the
-     board-migrator journal in --out, else from config.board_dir of the
+     fpoc journal in --out, else from config.board_dir of the
      runners.yaml (the part before "/mcuxsdk/").
 
 The part comes from, in this order: --device, the jlink --device= of the
@@ -139,9 +139,9 @@ def read_manifest(path):
 
 
 def sdk_from_journal(out):
-    """paths.evk_sdk of the run.init event of the board-migrator journal, or None."""
+    """paths.evk_sdk of the run.init event of the fpoc journal, or None."""
     here = os.path.dirname(os.path.abspath(__file__))
-    scripts = os.path.normpath(os.path.join(here, "..", "..", "board-migrator", "scripts"))
+    scripts = os.path.normpath(os.path.join(here, "..", "..", "fpoc", "scripts"))
     if not os.path.isfile(os.path.join(scripts, "journal.py")):
         return None
     if scripts not in sys.path:
@@ -358,10 +358,10 @@ def main(argv=None):
     ap.add_argument("--runners", default=None, help="runners.yaml of the build")
     ap.add_argument("--device", default=None, help="device name, e.g. MCXN947_M33_0")
     ap.add_argument("--core", default=None, help="core, e.g. cm33_core0")
-    ap.add_argument("--manifest", default=None, help="migration_manifest.json (soc_part_number)")
+    ap.add_argument("--manifest", default=None, help="fpoc_manifest.json (soc_part_number)")
     ap.add_argument("--project", default=None, help="project folder to look in first")
     ap.add_argument("--sdk", default=None, help="SDK root (the folder with svd/ or mcuxsdk/svd)")
-    ap.add_argument("--out", default=os.environ.get("BOARDMIG_OUT"),
+    ap.add_argument("--out", default=os.environ.get("FPOC_OUT"),
                     help="the ./output folder of the run (journal: SDK path)")
     args = ap.parse_args(argv)
     if not (args.runners or args.device or args.manifest or args.project):

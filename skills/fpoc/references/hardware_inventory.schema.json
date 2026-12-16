@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nxp.local/fpoc/hardware_inventory.schema.json",
+  "title": "Hardware Inventory (Phase 1)",
+  "description": "EVK or FRDM connectivity, population and attached hardware.",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "Optional. Format version of this file."
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "board",
+          "kind",
+          "name",
+          "present",
+          "evidence",
+          "reliability"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "board": {
+            "const": "target"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sensor",
+              "memory",
+              "display",
+              "radio",
+              "connector",
+              "bus",
+              "power",
+              "debug",
+              "other"
+            ],
+            "description": "Class of hardware."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Part or function, for example 'W25Q128 QSPI flash' or '3V3 rail'."
+          },
+          "present": {
+            "type": "boolean",
+            "description": "True only when the board routes AND populates it."
+          },
+          "declared": {
+            "type": "boolean",
+            "description": "True when it comes from additional_hardware in the FPOC config and not from the board documents."
+          },
+          "reliability": {
+            "type": "string",
+            "enum": [
+              "netlist",
+              "bom",
+              "structured",
+              "chip_docs",
+              "document",
+              "declared",
+              "pdf_unreliable",
+              "unindexed"
+            ],
+            "description": "How trustworthy the evidence is. netlist and bom come from parsed tables (fpoc.py inputs tables); pdf_unreliable means the fact rests only on text read from a schematic PDF and is listed for user confirmation at the plan gate."
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Document and place that shows it (schematic sheet, BOM line, netlist net, config entry).",
+            "pattern": "\\S"
+          },
+          "citations": {
+            "type": "array",
+            "description": "Optional citations into the input index (fpoc.py inputs). A page citation is {doc, page}; a netlist citation is {netlist, net}; a BOM citation is {bom, refdes}. The Phase 1 gate checks that each cited document, page, net or reference designator exists.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "doc": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Document id or file name as shown by fpoc.py inputs status."
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Page number (for text and HTML documents: the block of 100 lines)."
+                },
+                "netlist": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Netlist file name as shown by fpoc.py inputs tables status."
+                },
+                "net": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Net name inside the cited netlist."
+                },
+                "bom": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "BOM file name as shown by fpoc.py inputs tables status."
+                },
+                "refdes": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Reference designator inside the cited BOM."
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "doc",
+                    "page"
+                  ]
+                },
+                {
+                  "required": [
+                    "netlist",
+                    "net"
+                  ]
+                },
+                {
+                  "required": [
+                    "bom",
+                    "refdes"
+                  ]
+                }
+              ]
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

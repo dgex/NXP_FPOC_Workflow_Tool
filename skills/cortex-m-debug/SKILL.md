@@ -32,12 +32,12 @@ This skill is the fault-diagnosis authority for NXP Cortex-M crashes. It runs in
 - **Standalone** - a user pastes a crash dump (CFSR/HFSR/BFAR, stacked registers, a backtrace) or
   describes a hang/reset, and you diagnose it from that evidence.
 - **Delegated during runtime bring-up** - the `mcu-runtime-debug` skill (and, above it, the
-  `board-migrator` orchestrator's Phase 7 flash/verify loop) hands you a fault it captured on real
+  `fpoc` orchestrator's Phase 7 flash/verify loop) hands you a fault it captured on real
   hardware and asks for the classification + root cause. When such a LIVE `jlink` MCP session is
   available, you are not limited to pasted text: capture the state directly with `diagnose_crash`
   and `snapshot`, and read individual registers/memory with `read_register` / `read_registers` /
   `read_memory` (e.g. `xPSR`, `CFSR`, `HFSR`, `BFAR`, `MMFAR`, the stacked frame). Feed the raw
-  register values through `scripts/decode_fault.py` and return the decoded diagnosis. In a migration
+  register values through `scripts/decode_fault.py` and return the decoded diagnosis. In a FPOC
   context the caller then maps that decoded cause to a lower-layer file (pin mux / clock / instance
   base / DMA-IRQ / linker sizing) - that layer-mapping step belongs to the caller, not here.
 

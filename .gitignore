@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+output/
+SDK/
+fpoc_config.json
+target_board_docs/
+requirements/

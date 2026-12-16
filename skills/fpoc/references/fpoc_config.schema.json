@@ -1,0 +1,296 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "project",
+    "target",
+    "inputs",
+    "features"
+  ],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": [
+        "demo_name"
+      ],
+      "properties": {
+        "demo_name": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "board",
+        "core"
+      ],
+      "properties": {
+        "board": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+        },
+        "core": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+        },
+        "board_revision": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "rtos": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object",
+      "required": [
+        "evk_sdk"
+      ],
+      "properties": {
+        "evk_sdk": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "target_docs": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "target_board_config": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "target_netlist": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "target_bom": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "requirements": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "evk_design": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "description",
+          "acceptance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+          },
+          "description": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "acceptance": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL explicit paths to build/debug tools so the agent does not have to search PATH. Any field may be a directory (a bin/ folder to prepend to PATH) or a direct executable path. When a field is absent the agent falls back to normal PATH discovery.",
+      "properties": {
+        "arm_gcc_bin": {
+          "type": "string",
+          "description": "Path to the ARM GCC toolchain bin directory (containing arm-none-eabi-gcc), or the compiler executable itself."
+        },
+        "cmake": {
+          "type": "string",
+          "description": "Path to the cmake executable or its bin directory."
+        },
+        "ninja": {
+          "type": "string",
+          "description": "Path to the ninja executable or its bin directory."
+        },
+        "make": {
+          "type": "string",
+          "description": "Path to the make executable or its bin directory (alternative to ninja)."
+        },
+        "python": {
+          "type": "string",
+          "description": "Path to the python3 executable used to run the skill scripts."
+        },
+        "config_tools_path": {
+          "type": "string",
+          "description": "Path to the locally installed NXP Config Tools (MCUX_CFG_*), used by the pin-clock-config generator at Phase 6. Equivalent to setting MCUX_CONFIG_TOOLS_PATH."
+        },
+        "jlink": {
+          "type": "string",
+          "description": "Path to the SEGGER J-Link installation (used by the mcu-runtime-debug flash/verify step)."
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL shared lesson memory. OFF by default: it is used only when enabled is true (then it needs repo_url or repo_path; with neither, memory stays off). The agent clones it (scripts/memory.py sync), searches PROMOTED lessons at fixed points, proposes scrubbed lessons AS IT WORKS (each is committed on a run branch), and at Phase 9 pushes that branch (never the default branch) and prints the pull-request link. A human reviews the pull request and promotes lessons. Leave it off, or set enabled=false, to turn all of this off.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Set true to use the shared lesson memory. Default false: a missing block, a missing key or any other value means off."
+        },
+        "repo_url": {
+          "type": "string",
+          "description": "Git URL of the knowledge repository. Needed when enabled is true, unless repo_path is set. There is no default."
+        },
+        "repo_path": {
+          "type": "string",
+          "description": "OPTIONAL local clone to use as-is instead of cloning repo_url (reviewers, tests, offline work). Falls back to $FPOC_MEMORY_REPO. When set, sync does not touch git."
+        },
+        "cache_dir": {
+          "type": "string",
+          "description": "OPTIONAL folder for the tool-owned clone. Default ~/.fpoc/memory/<hash of repo_url>. Do not edit it by hand: sync resets it."
+        },
+        "publish": {
+          "type": "string",
+          "enum": [
+            "branch",
+            "off"
+          ],
+          "description": "branch (default): push this run's lesson branch at Phase 9 and print the pull-request link. off: keep them local."
+        },
+        "pr_link_template": {
+          "type": "string",
+          "description": "OPTIONAL pull-request URL for the run branch, used when the server prints no link in its reply to the push. Placeholders: {host} {owner} {repo} {branch} {branch_urlencoded}, filled from repo_url. Example: https://{host}/{owner}/{repo}/compare/{branch}. Not needed for github.com and gitlab.com."
+        },
+        "scrub_terms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "OPTIONAL extra words the lesson scrubber must remove (customer, product and board names). The source folder name and demo name are always scrubbed."
+        }
+      }
+    },
+    "index": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL page index of the documents (scripts/inputs_index.py, Phase 1). The index of a run always lives in output/inputs_index/. Setting cache_dir adds a shared cache keyed by the file hash, so a large manual is indexed once across FPOCs. Without cache_dir no shared cache is used.",
+      "properties": {
+        "cache_dir": {
+          "type": "string",
+          "description": "OPTIONAL folder for the shared index cache. Derived text is stored there, on this machine only; it is never sent anywhere and never goes into shared lesson memory."
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "description": "OPTIONAL environment variables applied to the local session only if they are not already set (e.g. MCUX_CONFIG_TOOLS_PATH, ARMGCC_DIR). Keys are variable names; values are strings.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "guidelines": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL extra coding guideline files. The shipped default (references/guidelines/embedded_c_guidelines.md) is always used. scripts/guidelines.py resolve joins it with these files, in the listed order, into output/effective_guidelines.md. Where a listed file conflicts with the default, the listed file wins. Every listed path must exist; a missing file is an error, never skipped silently.",
+      "properties": {
+        "files": {
+          "type": "array",
+          "description": "Paths of guideline files (Markdown or plain text), in priority order: a later file wins over an earlier one.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "debug": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL limits of the debug budget (mcu-runtime-debug/scripts/debug_budget.py, Phase 7). Each milestone has its own budget, and the clock starts at the first flash of the milestone, so the time spent on the build is not counted. Without this block the defaults apply: 15 minutes and 5 iterations.",
+      "properties": {
+        "max_minutes": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "OPTIONAL wall-clock limit of one milestone, in minutes, counted from its first flash. Default 15."
+        },
+        "max_iterations": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "OPTIONAL limit of failed flash/reset/triage/rebuild iterations in one milestone. Default 5."
+        }
+      }
+    },
+    "additional_hardware": {
+      "type": "array",
+      "description": "Attached hardware including shields, transceivers, displays and sensors.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "REQUIRED. Human-readable name of the part or board (e.g. 'MIKROE Weather Click', 'Arduino motor shield', 'Adafruit 2.8in TFT')."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "shield",
+              "click",
+              "breakout",
+              "sensor",
+              "display",
+              "memory",
+              "radio",
+              "connector",
+              "other"
+            ],
+            "description": "OPTIONAL category of the part."
+          },
+          "interface": {
+            "type": "string",
+            "description": "OPTIONAL bus/interface the part uses, free text (e.g. 'I2C', 'SPI', 'UART', 'GPIO', 'ADC', 'I2C + 2 GPIO')."
+          },
+          "connection": {
+            "type": "string",
+            "description": "OPTIONAL how/where the part attaches - the header, connector, socket, or nets (e.g. 'Arduino header J23, I2C0', 'mikroBUS socket 1', 'GPIO PTB0/PTB1')."
+          },
+          "part_number": {
+            "type": "string",
+            "description": "OPTIONAL primary part/chip number on the module (e.g. 'BME280', 'ILI9341'), useful for a chipdocs / datasheet lookup."
+          },
+          "docs": {
+            "type": "string",
+            "description": "OPTIONAL path to a file or folder of documentation for this part (datasheet, schematic, app note). Existence-checked like the other paths; read in Phase 1."
+          },
+          "notes": {
+            "type": "string",
+            "description": "OPTIONAL free-text notes (voltage domain, populated pull-ups, jumper settings, quirks)."
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -8,7 +8,7 @@ launched (you do not switch it at runtime):
 
 - `PROBE_TYPE=jlink` (DEFAULT) - SEGGER J-Link / J-Link OB / J-Link EDU. Set `JLINK_DEVICE`.
 - `PROBE_TYPE=openocd` - ST-Link, CMSIS-DAP, FTDI, or J-Link via OpenOCD. Set `OPENOCD_INTERFACE`
-  (e.g. `interface/stlink.cfg`) and `OPENOCD_TARGET` (e.g. `target/stm32f4x.cfg`).
+  (e.g. `interface/stlink.cfg`) and `OPENOCD_TARGET` for the exact NXP target.
 - `PROBE_TYPE=blackmagic` - Black Magic Probe. Set `BMP_SERIAL_PORT`.
 
 All 31 control/flash/fault tools (`set_device`, `flash`, `halt`, `reset`, `read_memory`,

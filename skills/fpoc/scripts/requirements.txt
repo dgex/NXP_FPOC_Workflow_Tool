@@ -1,0 +1,24 @@
+# Python packages used by the fpoc scripts.
+#
+# Install them with (from the repository root; in the release package the
+# path starts with fpoc/ instead of skills/fpoc/):
+#     pip install -r skills/fpoc/scripts/requirements.txt
+#
+# Python 3.10 or newer is needed. Only minimum versions are given, so pip
+# picks the newest release that works with your Python.
+#
+# The other skills have their own file when they need a package:
+# mcu-runtime-debug/scripts/requirements.txt (pyserial).
+
+# Schema check of the application plan, manifest, config and the Phase 1
+# inventories (validate_artifact.py). Without it the phase gates stop with an
+# install hint.
+jsonschema>=4.12
+
+# Reads PDF files for the page index of your documents (`fpoc.py inputs build`).
+# Not needed when your documents are text, Markdown or HTML only.
+pypdf>=3.0
+
+# Reads XLSX bills of materials (`fpoc.py inputs tables build`).
+# Optional: not needed when your BOM is a CSV file or you give a netlist.
+openpyxl>=3.0

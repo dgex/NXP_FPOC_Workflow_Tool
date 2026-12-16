@@ -10,7 +10,7 @@
 Lookup order (the first rule that applies decides; there is NO silent fallback
 from a rule that was asked for explicitly to a different install):
 
-  1. explicit path   (gen_config.py --tools-path, or the migration config value
+  1. explicit path   (gen_config.py --tools-path, or the FPOC config value
                       tools.config_tools_path)
   2. env MCUX_CONFIG_TOOLS_PATH
   3. a scan of the standard install folders for MCUX_CFG_<version> folders:

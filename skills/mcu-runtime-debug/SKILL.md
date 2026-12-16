@@ -1,6 +1,6 @@
 ---
 name: mcu-runtime-debug
-description: Flash an NXP board and debug its runtime behavior with any probe, through the jlink MCP server (SEGGER J-Link by default, or the OpenOCD / Black Magic backends for ST-Link, CMSIS-DAP, FTDI and others). Reads the build's runners.yaml for the device, .elf, and runners (nothing hardcoded), brings up a GDB server, and captures the debug-console log over the auto-discovered UART/VCOM serial port (where most SDK examples route PRINTF). Flashes the image, breakpoints main/HardFault_Handler/DefaultISR, and triages faults with diagnose_crash, snapshot, and gdb_backtrace - mapping each fault back to a lower-layer file (wrong pin mux, missing clock enable, wrong instance base, DMA/IRQ misconfig, linker/heap/stack sizing). Enforces a strict session bring-up + halt discipline so GDB commands are never issued while the core is running. Invoked standalone to flash and troubleshoot a built firmware, or by the board-migrator orchestrator as its delegated flash/runtime-verify step.
+description: Flash an NXP board and debug its runtime behavior with any probe, through the jlink MCP server (SEGGER J-Link by default, or the OpenOCD / Black Magic backends for ST-Link, CMSIS-DAP, FTDI and others). Reads the build's runners.yaml for the device, .elf, and runners (nothing hardcoded), brings up a GDB server, and captures the debug-console log over the auto-discovered UART/VCOM serial port (where most SDK examples route PRINTF). Flashes the image, breakpoints main/HardFault_Handler/DefaultISR, and triages faults with diagnose_crash, snapshot, and gdb_backtrace - mapping each fault back to a lower-layer file (wrong pin mux, missing clock enable, wrong instance base, DMA/IRQ misconfig, linker/heap/stack sizing). Enforces a strict session bring-up + halt discipline so GDB commands are never issued while the core is running. Invoked standalone to flash and troubleshoot a built firmware, or by the fpoc orchestrator as its delegated flash/runtime-verify step.
 license: LA_OPT_Online Code Hosting NXP_Software_License
 compatibility: Requires the jlink MCP server (https://github.com/klievan/jlink-mcp) and a supported probe. Default backend is SEGGER J-Link (PROBE_TYPE=jlink); the same server also drives OpenOCD (ST-Link, CMSIS-DAP, FTDI) and Black Magic Probe backends, so any probe can be used exclusively through the jlink MCP tools. RTT is J-Link-only and is DEFERRED - the debug console is captured over UART/VCOM serial regardless of backend.
 metadata:
@@ -11,7 +11,7 @@ allowed-tools: Bash(command:*) Read Write Glob Grep AskUserQuestion mcp__jlink__
 # MCU Runtime Debug (flash + fault triage, any probe)
 
 Flash the built image and debug runtime behavior via the `jlink` MCP server. This is the
-board-migrator flash/runtime-verify step, usable on its own for any built firmware. Do NOT hand-drive
+fpoc flash/runtime-verify step, usable on its own for any built firmware. Do NOT hand-drive
 `arm-none-eabi-gdb` - everything goes through the jlink MCP tools. The serial helper is
 `scripts/serial_console.py`.
 
@@ -73,10 +73,8 @@ is up and the core is halted when you reach for a GDB-routed tool.
 
 ## Edit boundary
 
-Runtime fixes obey the SAME layer boundary as build fixes: only touch HAL/DRIVER, BSP/BOARD,
-PORT-GLUE, or BUILD/CONFIG. A crash inside preserved APPLICATION code almost always traces to a
-wrong pin/clock/param or a glue defect in the lower layers - fix it there. If a fault can only be
-resolved by editing preserved APPLICATION code, STOP and confirm (leaky abstraction -> shim).
+Fix the root cause in the generated project, including application code when appropriate.
+Keep the shared SDK read-only. Rebuild and rerun affected tests after each change.
 
 ## Debug budget (HARD STOP)
 
@@ -91,10 +89,10 @@ another iteration.
   the sources are not counted); checked at the top of each iteration, so it stops even if
   iterations remain. Call `flash` right before each flash: the first call starts the clock, later
   calls change nothing. If you forget it, the first `iteration` starts the clock.
-- ONE BUDGET PER MILESTONE when a board-migrator run is in Phase 7: pass `--milestone <name>` to
+- ONE BUDGET PER MILESTONE when a fpoc run is in Phase 7: pass `--milestone <name>` to
   every command. A new milestone starts with a fresh budget (its own `budget.<name>.json`); the stop
   of an earlier milestone does not carry over, and a milestone that has not flashed yet has no
-  clock running. The limits come from the `debug` block of the migration config
+  clock running. The limits come from the `debug` block of the FPOC config
   (`DEBUG_MAX_MINUTES`, `DEBUG_MAX_ITERATIONS` of `load_config.py`); pass them to `start` as
   `--max-minutes` and `--max-iterations`. Without that block the defaults above apply.
 - NO-PROGRESS DETECTOR: two consecutive iterations with the SAME signature (same faulting PC/symbol
@@ -114,7 +112,7 @@ python scripts/debug_budget.py iteration --pc 0x00009864 \
 python scripts/debug_budget.py summary                    # at a STOP, writes debug_summary.md
 ```
 
-In a board-migrator run add `--milestone <name>` to each of these commands, for example
+In a fpoc run add `--milestone <name>` to each of these commands, for example
 `python scripts/debug_budget.py start --milestone uart_echo --max-minutes 15 --max-iterations 5`.
 The output then also shows `MILESTONE=` and `CLOCK=not_started|running`.
 
@@ -124,7 +122,7 @@ The output then also shows `MILESTONE=` and `CLOCK=not_started|running`.
   `budget.<name>.json.<time>.bak`).
 - Read `BUDGET=` and `REASON=` (`max_iterations`, `wall_clock`, `no_progress`) from the output; on
   `BUDGET=stop` do not flash again.
-- With a board-migrator journal in `--out` each iteration and each stop is also journaled
+- With a fpoc journal in `--out` each iteration and each stop is also journaled
   (`debug.budget`), and `journal.py brief` shows the `DEBUG_BUDGET=` line of the milestone that is
   open now (`DEBUG_BUDGET=not_started` before its first flash). Without a journal the script works
   the same.
@@ -195,7 +193,7 @@ Full text, the Windows command form and the log-source notes:
 
   This replaces the old truncate-the-log clear entirely; there is no sentinel to create or poll.
 - RIGHT BEFORE THE FLASH run `python scripts/debug_budget.py flash` (add `--milestone <name>` in a
-  board-migrator run). The first call starts the wall clock of the budget; the later calls do
+  fpoc run). The first call starts the wall clock of the budget; the later calls do
   nothing. Time spent before this point (build, reading, planning) is not counted.
 - Flash with the jlink MCP `flash` tool, passing the `.elf` from `runners.yaml` (`flash` accepts
   `.elf`/`.hex`/`.bin`; for a `.bin` also pass the base address). This is the SAME tool regardless of
@@ -255,9 +253,9 @@ Full text, the Windows command form and the log-source notes:
      step. Garbled bytes = console baud/clock mismatch (wrong LPUART clock root or divider); total
      silence = wrong console pin mux/clock gate, or a fault before `BOARD_InitDebugConsole` - all
      lower-layer fixes.
-   - MAP THE DECODED CAUSE BACK TO A LOWER-LAYER FILE (this layer-mapping is THIS skill's job, not
+   - MAP THE DECODED CAUSE BACK TO THE FAULTING PROJECT FILE (this layer-mapping is THIS skill's job, not
      `cortex-m-debug`'s): take the decoded fault + faulting address/symbol and fix the root cause in
-     the lower layers (wrong pin mux, missing clock enable, wrong instance base, DMA/IRQ misconfig,
+     the project (application logic, wrong pin mux, missing clock enable, wrong instance base, DMA/IRQ misconfig,
      linker/heap/stack sizing), honoring the Edit boundary above.
 
 6. Record the failed iteration: `python scripts/debug_budget.py iteration --pc <faulting

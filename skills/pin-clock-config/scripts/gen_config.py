@@ -31,7 +31,7 @@ Arguments:
     --no-new-configuration
                      Do not ask the tool to create the starting configuration;
                      use the bundled template (offline use / reproducing an old run).
-    --manifest       migration_manifest.json. When given, the structured clock
+    --manifest       fpoc_manifest.json. When given, the structured clock
                      targets (board_map.clock_map[*].target / .config) are compared
                      with the generated clock_config.c (see clock_check.py); a
                      mismatch fails the run with stage "clock_check".
@@ -87,7 +87,7 @@ def main() -> None:
                         help="Use the bundled template instead of a configuration "
                              "created by the installed tool.")
     parser.add_argument("--manifest", default=None,
-                        help="migration_manifest.json; compare its structured clock "
+                        help="fpoc_manifest.json; compare its structured clock "
                              "targets with the generated clock_config.c.")
     args = parser.parse_args()
 

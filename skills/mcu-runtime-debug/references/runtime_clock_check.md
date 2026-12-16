@@ -12,7 +12,7 @@ is `skip`). The probe work stays here, the arithmetic is in `pin-clock-config`:
    `SystemCoreClock`.
 2. Halt (discipline above) AFTER the boot code ran - for example at the `main` breakpoint - and
    read 4 bytes there with `read_memory`.
-3. `python <pin-clock-config>/scripts/clock_runtime.py compare --manifest <migration_manifest.json>
+3. `python <pin-clock-config>/scripts/clock_runtime.py compare --manifest <fpoc_manifest.json>
    --hex "<the 4 bytes>" --elf <elf> --out ./output` prints `RESULT=pass|fail|skip`.
 
 A `fail` is a finding for the clock layer (`clock_config.c`, clock gates, PLL settings), not for the

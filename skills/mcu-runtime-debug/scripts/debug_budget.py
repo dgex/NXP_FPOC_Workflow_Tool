@@ -10,12 +10,12 @@
 The budget bounds a flash / reset / triage / rebuild loop so that it cannot
 spin forever. It used to live in the agent's head; this script keeps it in a
 state file (`<dir>/budget.json`, default ./output/debug) so that a new session
-reads the same answer, and journals each iteration when a board-migrator
+reads the same answer, and journals each iteration when a fpoc
 journal exists.
 
 The limits (the same as in SKILL.md; the defaults can be changed with the
-options of `start`, and a board-migrator run takes them from the `debug` block
-of its migration config):
+options of `start`, and a fpoc run takes them from the `debug` block
+of its FPOC config):
   max_iterations   5   one flash/reset/triage/rebuild cycle is one iteration;
                        the 5th failed iteration stops the loop.
   max_minutes      15  checked at the top of each iteration. The clock starts
@@ -52,7 +52,7 @@ MINUTES_MAX=, LAST_SIGNATURE=.
 Exit codes: 0 continue (or ok), 1 stop, 2 usage or no state file.
 
 The journal is best effort: it is found as the sibling skill folder
-(../../board-migrator/scripts of this file); without it nothing is journaled.
+(../../fpoc/scripts of this file); without it nothing is journaled.
 Standard library only. Python 3.8+.
 """
 
@@ -172,9 +172,9 @@ def evaluate(state, now):
 
 # ----------------------------------------------------------------- journal
 def find_journal_module():
-    """journal.py of the sibling board-migrator skill, or None."""
+    """journal.py of the sibling fpoc skill, or None."""
     here = os.path.dirname(os.path.abspath(__file__))
-    scripts = os.path.normpath(os.path.join(here, "..", "..", "board-migrator", "scripts"))
+    scripts = os.path.normpath(os.path.join(here, "..", "..", "fpoc", "scripts"))
     if not os.path.isfile(os.path.join(scripts, "journal.py")):
         return None
     if scripts not in sys.path:
@@ -401,7 +401,7 @@ def cmd_summary(args, now):
 # -------------------------------------------------------------------- main
 def build_parser():
     ap = argparse.ArgumentParser(description="Debug budget of mcu-runtime-debug")
-    ap.add_argument("--out", default=os.environ.get("BOARDMIG_OUT", "./output"),
+    ap.add_argument("--out", default=os.environ.get("FPOC_OUT", "./output"),
                     help="the ./output folder of the run (for the journal; default ./output)")
     ap.add_argument("--dir", default=None,
                     help="folder of the state file (default <out>/debug)")

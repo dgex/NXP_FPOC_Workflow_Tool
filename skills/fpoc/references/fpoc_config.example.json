@@ -1,0 +1,19 @@
+{
+  "project": {
+    "demo_name": "console"
+  },
+  "target": {
+    "board": "frdmmcxn947",
+    "core": "cm33_core0"
+  },
+  "inputs": {
+    "evk_sdk": "/path/to/mcuxsdk"
+  },
+  "features": [
+    {
+      "id": "greeting",
+      "description": "Print a startup greeting over the board debug UART",
+      "acceptance": "Capture Hello World on the debug console after reset"
+    }
+  ]
+}

@@ -29,12 +29,12 @@ Two steps, so that the probe work stays with the agent (jlink MCP):
   clock_runtime.py compare --manifest FILE (--hex "80 D1 F0 08" | --word 0x08F0D180
                            | --hz N) [--elf FILE] [--out DIR]
       Compare the value with the manifest target that has core:true
-      (board_map.clock_map[].target, see migration_manifest.schema.json).
+      (board_map.clock_map[].target, see fpoc_manifest.schema.json).
       --hex is the 4 bytes as read from memory (little endian), --word the
       32 bit value, --hz the value in Hz.
       Output: RUNTIME_CORE_HZ=, WANTED_HZ=, TOL_PCT=, then ERROR[...] and
       WARN[...] lines, then RESULT=pass|fail|skip.
-      When a board-migrator journal exists in --out (default ./output) a
+      When a fpoc journal exists in --out (default ./output) a
       script-only `clock.runtime` event is recorded; never an error if not.
 
 Exit codes: 0 pass or skip, 1 fail or error, 2 usage.
@@ -198,7 +198,7 @@ def compare_core(manifest: Any, found_hz: int) -> Dict[str, Any]:
 
 # ----------------------------------------------------------------- journal
 def find_journal_module():
-    scripts = os.path.normpath(os.path.join(HERE, "..", "..", "board-migrator", "scripts"))
+    scripts = os.path.normpath(os.path.join(HERE, "..", "..", "fpoc", "scripts"))
     if not os.path.isfile(os.path.join(scripts, "journal.py")):
         return None
     if scripts not in sys.path:
@@ -313,7 +313,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--word", default=None, help="32 bit value, e.g. 0x08F0D180")
     p.add_argument("--hz", type=int, default=None, help="value in Hz")
     p.add_argument("--elf", default=None, help="the image that ran (its hash goes into the journal)")
-    p.add_argument("--out", default=os.environ.get("BOARDMIG_OUT", "./output"),
+    p.add_argument("--out", default=os.environ.get("FPOC_OUT", "./output"),
                    help="the ./output folder of the run (for the journal)")
     p.set_defaults(fn=cmd_compare)
     return ap

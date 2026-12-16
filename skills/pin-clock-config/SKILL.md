@@ -1,6 +1,6 @@
 ---
 name: pin-clock-config
-description: Generate NXP pin-mux + clock configuration (pin_mux.c/.h + clock_config.c/.h) for a target board/SoC by running the skill's bundled local generator (scripts/gen_config.py) against a locally installed NXP Config Tools. Derives a validated pin_info array from a migration manifest and structured artifacts (source config, target board config, or the target documentation set), models pins across three layers - SoC legality, EVK proven template, and the custom board authority - and drives the local generate loop (validate, generate, drop the 4 files) with an ok:false retry + downgrade-to-reference-example fallback. No MCP server to launch. Invoked standalone to produce pin/clock config for a board, or by the board-migrator orchestrator as its Phase 6 step.
+description: Generate NXP pin-mux + clock configuration (pin_mux.c/.h + clock_config.c/.h) for a target board/SoC by running the skill's bundled local generator (scripts/gen_config.py) against a locally installed NXP Config Tools. Derives a validated pin_info array from a FPOC manifest and structured artifacts (target board config, or the target documentation set), models pins across three layers - SoC legality, EVK proven template, and the custom board authority - and drives the local generate loop (validate, generate, drop the 4 files) with an ok:false retry + downgrade-to-reference-example fallback. No MCP server to launch. Invoked standalone to produce pin/clock config for a board, or by the fpoc orchestrator as its Phase 6 step.
 license: LA_OPT_Online Code Hosting NXP_Software_License
 compatibility: Any OS with Python 3.8+ and NXP Config Tools installed locally. The bundled engine auto-detects the newest Config Tools under C:\NXP\MCUX_CFG_* (Windows) or /opt/nxp/MCUX_CFG_* (Linux); override with --tools-path, MCUX_CONFIG_TOOLS_PATH or --tools-version. No MCP server required. The tool creates the starting configuration and supplies the pin data (it may download data on first use); the pin DB, board list and .mex templates under scripts/data/ are the offline fallback.
 metadata:
@@ -11,7 +11,7 @@ allowed-tools: Bash(command:*) Read Write Glob Grep AskUserQuestion
 # Pin/Clock Config Generator (local generator)
 
 Generate the 4 pin/clock files (pin_mux.c/.h + clock_config.c/.h) for a target board/SoC. This is
-the board-migrator Phase 6 step, usable on its own. Pin selection is artifact-driven; the bundled
+the fpoc Phase 6 step, usable on its own. Pin selection is artifact-driven; the bundled
 local generator (`scripts/gen_config.py`) performs the deterministic generation by running your
 locally installed NXP Config Tools. There is NO MCP server to launch.
 
@@ -30,7 +30,7 @@ lives there. If you do not know where the skill is, ask the host.
 - NXP Config Tools installed locally. Lookup order (first rule that applies decides; an explicit
   request never falls back to a different install):
   1. `--tools-path DIR` - DIR is the folder that contains `bin/`. The orchestrator passes the
-     migration config value `tools.config_tools_path` (exported by `load_config.py` as
+     FPOC config value `tools.config_tools_path` (exported by `load_config.py` as
      `TOOL_CONFIG_TOOLS_PATH`) this way: `--tools-path "$TOOL_CONFIG_TOOLS_PATH"` when it is set.
   2. env `MCUX_CONFIG_TOOLS_PATH` (same meaning).
   3. A scan of `C:\NXP`, `C:\Program Files\NXP`, `C:\Program Files (x86)\NXP` (Windows) or
@@ -52,7 +52,7 @@ lives there. If you do not know where the skill is, ask the host.
 
 - `soc_part_number` and `board_name` for the target.
 - `TARGET_IS_EVK` - decides whether the EVK layer is the new-board authority or a suggestion.
-- Pin sources: the migration manifest (`migration_manifest.json`) + target-layer authority (EVK
+- Pin sources: the FPOC manifest (`fpoc_manifest.json`) + target-layer authority (EVK
   SDK board files / closest example `pin_mux.c` when `TARGET_IS_EVK`, else the custom board's
   `TARGET_BOARD_CONFIG` or its `TARGET_DOCS` netlist/pinout), validated against the SoC pin DB.
 - The new project's board directory (where the 4 files are dropped).
@@ -98,7 +98,7 @@ lives there. If you do not know where the skill is, ask the host.
      --board "$BOARD_NAME" \
      --pin-info pin_info.json \
      --out-dir "$BOARD_DIR" \
-     --manifest migration_manifest.json
+     --manifest fpoc_manifest.json
    ```
 
    `--manifest` is optional. When the manifest's `board_map.clock_map` entries carry structured
@@ -113,7 +113,7 @@ lives there. If you do not know where the skill is, ask the host.
    ```bash
    python scripts/pin_check.py \
      --pin-info pin_info.json --pin-mux "$BOARD_DIR/pin_mux.c" \
-     --manifest migration_manifest.json
+     --manifest fpoc_manifest.json
    ```
 
    It prints `RESULT=pass|fail` (exit 0 / 1 / 2 for usage errors). `ERROR[...]` lines (requested
@@ -125,7 +125,7 @@ lives there. If you do not know where the skill is, ask the host.
 
    ```bash
    python scripts/clock_check.py \
-     --config-dir "$BOARD_DIR" --manifest migration_manifest.json
+     --config-dir "$BOARD_DIR" --manifest fpoc_manifest.json
    ```
 
    It finds the configuration `BOARD_InitBootClocks()` calls, reads that configuration's YAML
@@ -142,7 +142,7 @@ lives there. If you do not know where the skill is, ask the host.
    ```bash
    python scripts/clock_runtime.py addr --elf <built .elf>
    # read 4 bytes at SYMBOL_ADDR with the jlink MCP read_memory, core halted after the boot code
-   python scripts/clock_runtime.py compare --manifest migration_manifest.json \
+   python scripts/clock_runtime.py compare --manifest fpoc_manifest.json \
      --hex "80 D1 F0 08" --elf <built .elf> --out ./output
    ```
 
@@ -152,7 +152,7 @@ lives there. If you do not know where the skill is, ask the host.
    A `fail` (`CLOCK_RUNTIME_MISMATCH`) is a finding to fix in the clock layer, never in the
    application. A pass proves the firmware ended up with the planned core clock; it does not measure
    the crystal, so a wrong crystal value is still not seen. The result is journaled as
-   `clock.runtime` when a board-migrator journal exists.
+   `clock.runtime` when a fpoc journal exists.
 
 ## Failure handling
 
@@ -178,7 +178,7 @@ lives there. If you do not know where the skill is, ask the host.
     hand-edited file; never treated as a pass). Fix the target in the manifest (and re-approve the
     plan if it changed), or pick another board / clock configuration; do not edit `clock_config.c`
     to satisfy the check.
-- Read every entry of `warnings` in a successful result and put it in the migration log. They
+- Read every entry of `warnings` in a successful result and put it in the implementation log. They
   mean the files may not be what the installed tool would create:
   - `TEMPLATE_FALLBACK` / `TEMPLATE_VERSION_MISMATCH`: the tool could not create a configuration
     (the reasons are in the message) so the 25.09 bundled template was used; the clock

@@ -19,7 +19,7 @@ example:
 BOARD_InitBootClocks() calls exactly one of these configurations; that is the
 one that runs at boot. This script finds it, reads its outputs and compares
 them with the structured targets of the manifest (board_map.clock_map entries
-that carry `target` and/or `config`, see migration_manifest.schema.json).
+that carry `target` and/or `config`, see fpoc_manifest.schema.json).
 
 What this proves, and what it does not: the values are the ones the Config
 Tools computed, so a pass means "the generated file claims the requested
@@ -32,7 +32,7 @@ it never passes silently. A manifest without structured targets passes with
 the warning CLOCK_NO_TARGETS (nothing to compare).
 
 Usage:
-    clock_check.py --config-dir DIR --manifest migration_manifest.json
+    clock_check.py --config-dir DIR --manifest fpoc_manifest.json
 
 DIR holds clock_config.c and, optionally, clock_config.h.
 
@@ -465,7 +465,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         description="Compare the manifest clock targets with the generated clock_config.c.")
     parser.add_argument("--config-dir", required=True,
                         help="Folder that holds clock_config.c (and clock_config.h).")
-    parser.add_argument("--manifest", required=True, help="migration_manifest.json")
+    parser.add_argument("--manifest", required=True, help="fpoc_manifest.json")
     args = parser.parse_args(argv)
 
     try:

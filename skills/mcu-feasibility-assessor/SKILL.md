@@ -1,6 +1,6 @@
 ---
 name: mcu-feasibility-assessor
-description: Assess whether an embedded workload fits on a target NXP MCU/board before any porting work. Builds a REQUIRED-vs-AVAILABLE resource envelope (flash, RAM/SRAM + external memory, pins/GPIO, peripheral instance counts, special features, voltage) from REAL artifacts (source .map/linker sizes, EVK SDK linker scripts and board files, SoC datasheet/part number, and the target documentation set) and emits a FEASIBLE / FEASIBLE-WITH-MITIGATIONS / INFEASIBLE verdict with a per-dimension table. On a hard blocker it STOPS and warns the user (continue-degraded / mitigate / abort). Invoked standalone for a quick fit check, or by the board-migrator orchestrator as its Phase 2 gate.
+description: Assess whether an embedded workload fits on a target NXP MCU/board before any implementation. Builds a REQUIRED-vs-AVAILABLE resource envelope (flash, RAM/SRAM + external memory, pins/GPIO, peripheral instance counts, special features, voltage) from REAL artifacts (example map and linker sizes, EVK SDK linker scripts and board files, SoC datasheet/part number, and the target documentation set) and emits a FEASIBLE / FEASIBLE-WITH-MITIGATIONS / INFEASIBLE verdict with a per-dimension table. On a hard blocker it STOPS and warns the user (continue-degraded / mitigate / abort). Invoked standalone for a fit check, or by the fpoc orchestrator as its Phase 2 gate.
 license: LA_OPT_Online Code Hosting NXP_Software_License
 compatibility: Any OS with file access. No toolchain required beyond reading artifacts; ARM GCC / CMake only needed if you also build.
 metadata:
@@ -11,17 +11,15 @@ allowed-tools: Bash(command:*) Read Write Glob AskUserQuestion mcp__chipdocs__* 
 # MCU Feasibility Assessor (early gate)
 
 Decide whether a workload is even feasible on the target NXP board/EVK before investing effort in
-labeling, config generation, or code. This is the board-migrator Phase 2 gate, usable on its own.
+planning, config generation, or code. This is the fpoc Phase 2 gate, usable on its own.
 
 ## Inputs
 
-Both the SOURCE (REQUIRED side) and the target EVK SDK (AVAILABLE side) are MANDATORY - a
+Both the requirements (REQUIRED side) and the target EVK SDK (AVAILABLE side) are MANDATORY - a
 feasibility verdict cannot be produced from only one side. If either is missing, `AskUserQuestion`
 for it rather than guessing a limit or a footprint.
 
-- `SOURCE` - the source project (or NL idea) whose requirements you are sizing. When called by
-  the orchestrator, use `./output/analysis/` (source_summary.md, net_pin_map.json).
-
+- Read fpoc_config.json, output/analysis/feature_inventory.json, hardware_inventory.json and net_pin_map.json.
 - `EVK_SDK` - REQUIRED: the target MCU's EVK SDK (linker scripts + board files = AVAILABLE side).
 - Target documentation set (`TARGET_DOCS` / `EVK_DESIGN`) and SoC datasheet/part number. The
   board name / SoC part number is the lookup key for the `chipdocs` MCP server (see "Verify the
@@ -39,7 +37,7 @@ for it rather than guessing a limit or a footprint.
 - Read through the supplied documentation set before judging feasibility.
 - Every NXP hardware fact on the AVAILABLE side (part number, package, memory sizes, instance
   counts, pins, special features, voltage) must be verified against the read-only `chipdocs` MCP
-  server (board-migrator CRITICAL RULE 15), not stated from memory or inference.
+  server (fpoc target check), not stated from memory or inference.
 - End every step in exactly ONE tool call; PERSIST the verdict to disk (`feasibility.md`) rather
   than narrating it. Never emit an analysis-only turn with no tool call - a tool-less turn stalls
   the run with the runtime's "failure in the model's thought process" error; reason briefly, then
@@ -79,10 +77,10 @@ section. Never present an unconfirmed fact as verified.
 
 ## Procedure
 
-Build a REQUIRED-vs-AVAILABLE envelope, comparing what the source needs against what the new
+Build a REQUIRED-vs-AVAILABLE envelope, comparing what the application needs against what the new
 board + EVK actually provide. Assess each dimension:
 
-- **Flash / code memory** - REQUIRED: source image size (from its `.map`/linker output, or a
+- **Flash / code memory** - REQUIRED: baseline image size (from its `.map`/linker output, or a
   reasoned estimate for an NL idea). AVAILABLE: the EVK SDK linker script memory regions + SoC
   flash size. Flag if the image will not fit (account for the flash config block / boot header).
 - **RAM / SRAM (+ external SDRAM/PSRAM)** - REQUIRED: static footprint + heap/stack +
@@ -90,7 +88,7 @@ board + EVK actually provide. Assess each dimension:
   ONLY if the documentation set / `EVK_DESIGN` shows it populated and the SDK config enables it.
 - **Pins / GPIO** - REQUIRED: pin count from the net/pin map. AVAILABLE: exposed/muxable pins on
   the new board + EVK (from the documentation set / `EVK_DESIGN` and SDK board files).
-- **Peripherals & instance counts** - REQUIRED: each IP the source uses and how many instances
+- **Peripherals & instance counts** - REQUIRED: each IP the application needs and how many instances
   (e.g. 3x UART, 2x SPI). AVAILABLE: the SoC's instances and the `fsl_*` drivers present.
 - **Special features** - display controller (eLCDIF / LCDIC / dc-fb), USB, SDIO/SD card, DMA
   channels, ADC channels/resolution, crypto, Ethernet, etc.
