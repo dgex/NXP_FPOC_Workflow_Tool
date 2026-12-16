@@ -34,3 +34,19 @@ and pin and clock sources. Resolve every discrepancy before flashing.
 
 For a later change, reopen the earliest affected phase. Use a separate workspace when
 switching boards to avoid mixing CMake caches, firmware and runtime evidence.
+
+## Repeatable SDK regression tests
+
+From the repository root, activate the SDK Python environment with Arm GCC, CMake and Ninja
+on PATH and ARMGCC_DIR set. The default suite skips the two physical-target builds unless
+FPOC_TEST_SDK points to the extracted SDK.
+
+```sh
+FPOC_TEST_SDK=/path/to/mcuxsdk python -m unittest discover -s tests -v
+```
+
+The SDK 26.09.00 fixtures build hello_world for frdmmcxn947 cm33_core0 and evkbmimxrt1170 cm7.
+They exercise every phase, compare the compiled pins and clocks to fixed expectations, and check
+that source edits invalidate completion. Temporary test workspaces use simulated review decisions.
+No probe is opened and runtime validation remains pending. Investigate differences in other SDK
+releases before changing the expected pin or clock values.
