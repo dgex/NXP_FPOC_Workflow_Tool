@@ -1,4 +1,4 @@
-# mcu-runtime-debug - serial console (step 1.5)
+# fpoc-runtime-debug - serial console (step 1.5)
 
 Moved out of SKILL.md to keep the skill text short. SKILL.md keeps the heading and a summary.
 Script paths are relative to this skill's directory (see SKILL.md).

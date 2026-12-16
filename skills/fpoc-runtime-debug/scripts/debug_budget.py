@@ -5,7 +5,7 @@
 # NXP Proprietary. This software is owned or controlled by NXP and may only
 # be used strictly in accordance with the applicable license terms.
 #
-"""debug_budget.py - the debug budget of mcu-runtime-debug, kept on disk.
+"""debug_budget.py - the debug budget of fpoc-runtime-debug, kept on disk.
 
 The budget bounds a flash / reset / triage / rebuild loop so that it cannot
 spin forever. It used to live in the agent's head; this script keeps it in a
@@ -400,7 +400,7 @@ def cmd_summary(args, now):
 
 # -------------------------------------------------------------------- main
 def build_parser():
-    ap = argparse.ArgumentParser(description="Debug budget of mcu-runtime-debug")
+    ap = argparse.ArgumentParser(description="Debug budget of fpoc-runtime-debug")
     ap.add_argument("--out", default=os.environ.get("FPOC_OUT", "./output"),
                     help="the ./output folder of the run (for the journal; default ./output)")
     ap.add_argument("--dir", default=None,

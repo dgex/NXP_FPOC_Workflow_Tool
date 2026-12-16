@@ -13,7 +13,7 @@ Pin selection touches three distinct layers. Keep them separate:
 
 - **SoC layer (legality) - the CONSTRAINT.** What signals/IPs the SoC has and which pins each
   can mux to. Source: the SoC header (e.g. `MIMXRT1062.h`), the reference-manual IOMUXC tables,
-  and the pin-clock-config skill's bundled SoC pin DB. Board-independent. EVERY pin you emit must
+  and the fpoc-pin-clock-config skill's bundled SoC pin DB. Board-independent. EVERY pin you emit must
   be legal here.
 - **EVK layer (proven template) - a DEFAULT.** What NXP's reference board wires up and a
   known-good `pin_mux.c`. Source: the EVK SDK `pin_mux.c`/`board.h`/`clock_config.c` and the

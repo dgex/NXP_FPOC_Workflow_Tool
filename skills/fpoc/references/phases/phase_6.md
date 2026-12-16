@@ -1,6 +1,6 @@
 # Phase 6 — Pins and clocks
 
-Follow pin-clock-config with TARGET_IS_EVK=1 for both EVK and FRDM. Use validated SDK configuration
+Follow fpoc-pin-clock-config with TARGET_IS_EVK=1 for both EVK and FRDM. Use validated SDK configuration
 when it exactly implements the approved wiring. Otherwise generate project-local files using Config
 Tools and update CMake. Write output/pin_info.json as an array of ip and pins entries following the
 sibling skill. Include debug pins. Inspect warnings. The check rebuilds, finds the actual compiled

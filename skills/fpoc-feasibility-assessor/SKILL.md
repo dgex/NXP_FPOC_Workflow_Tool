@@ -1,5 +1,5 @@
 ---
-name: mcu-feasibility-assessor
+name: fpoc-feasibility-assessor
 description: Assess whether an embedded workload fits on a target NXP MCU/board before any implementation. Builds a REQUIRED-vs-AVAILABLE resource envelope (flash, RAM/SRAM + external memory, pins/GPIO, peripheral instance counts, special features, voltage) from REAL artifacts (example map and linker sizes, EVK SDK linker scripts and board files, SoC datasheet/part number, and the target documentation set) and emits a FEASIBLE / FEASIBLE-WITH-MITIGATIONS / INFEASIBLE verdict with a per-dimension table. On a hard blocker it STOPS and warns the user (continue-degraded / mitigate / abort). Invoked standalone for a fit check, or by the fpoc orchestrator as its Phase 2 gate.
 license: LA_OPT_Online Code Hosting NXP_Software_License
 compatibility: Any OS with file access. No toolchain required beyond reading artifacts; ARM GCC / CMake only needed if you also build.

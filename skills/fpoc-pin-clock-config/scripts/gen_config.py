@@ -7,7 +7,7 @@
 #
 """gen_config.py - local CLI wrapper around config_core.generate_config.
 
-The pin-clock-config skill runs this script as a plain local subprocess. It
+The fpoc-pin-clock-config skill runs this script as a plain local subprocess. It
 validates pin_info against the device data, injects the pins into the SoC
 `.mex` template, runs the locally installed NXP Config Tools headless, copies
 the 4 generated files into --out-dir and then checks that every requested pin

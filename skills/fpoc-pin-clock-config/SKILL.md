@@ -1,5 +1,5 @@
 ---
-name: pin-clock-config
+name: fpoc-pin-clock-config
 description: Generate NXP pin-mux + clock configuration (pin_mux.c/.h + clock_config.c/.h) for a target board/SoC by running the skill's bundled local generator (scripts/gen_config.py) against a locally installed NXP Config Tools. Derives a validated pin_info array from a FPOC manifest and structured artifacts (target board config, or the target documentation set), models pins across three layers - SoC legality, EVK proven template, and the custom board authority - and drives the local generate loop (validate, generate, drop the 4 files) with an ok:false retry + downgrade-to-reference-example fallback. No MCP server to launch. Invoked standalone to produce pin/clock config for a board, or by the fpoc orchestrator as its Phase 6 step.
 license: LA_OPT_Online Code Hosting NXP_Software_License
 compatibility: Any OS with Python 3.8+ and NXP Config Tools installed locally. The bundled engine auto-detects the newest Config Tools under C:\NXP\MCUX_CFG_* (Windows) or /opt/nxp/MCUX_CFG_* (Linux); override with --tools-path, MCUX_CONFIG_TOOLS_PATH or --tools-version. No MCP server required. The tool creates the starting configuration and supplies the pin data (it may download data on first use); the pin DB, board list and .mex templates under scripts/data/ are the offline fallback.
@@ -137,7 +137,7 @@ lives there. If you do not know where the skill is, ask the host.
 4. **Runtime clock check (optional, when a debug probe is attached).** After the firmware has run
    `BOARD_InitBootClocks()` the variable `SystemCoreClock` holds the core frequency the clock code
    set. `clock_runtime.py` closes the loop on the board; the probe work is done by
-   `mcu-runtime-debug` (section 3b there), the comparison by this script:
+   `fpoc-runtime-debug` (section 3b there), the comparison by this script:
 
    ```bash
    python scripts/clock_runtime.py addr --elf <built .elf>

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from install import SKILLS, SOURCE, inventory
 
-VERSION = '1.0.0-rc.1'
+VERSION = '1.0.0-rc.2'
 NAME = 'NXP_FPOC_Workflow_Tool'
 SBOM = 'SBOM-fpoc.spdx.json'
 UPSTREAM = 'SBOM-board-migrator.spdx.json'
@@ -18,7 +18,7 @@ UPSTREAM = 'SBOM-board-migrator.spdx.json'
 
 def files():
     paths = [ROOT / name for name in ('README.md', 'LICENSE.txt', 'LICENSE_ADDENDUM.txt',
-                                       'install.py', UPSTREAM)]
+                                       'install.py', 'INSTALL.md', UPSTREAM)]
     paths.extend((ROOT / 'docs').glob('*.md'))
     for name in SKILLS:
         paths.extend(inventory(SOURCE / name).values())
@@ -44,7 +44,7 @@ def sbom(payload):
                                  relatedSpdxElement=package_id),
                             dict(spdxElementId=package_id, relationshipType='GENERATED_FROM',
                                  relatedSpdxElement=upstream['SPDXID'])]
-    for dependency in ['jsonschema', 'pypdf', 'openpyxl', 'pyserial', 'pyocd', 'pyelftools']:
+    for dependency in ['jsonschema', 'pypdf', 'openpyxl', 'pyserial', 'pyocd', 'pyelftools', 'cmake', 'ninja']:
         ref = 'SPDXRef-' + dependency
         doc['packages'].append(dict(SPDXID=ref, name=dependency, downloadLocation='NOASSERTION',
                                     filesAnalyzed=False, licenseConcluded='NOASSERTION',

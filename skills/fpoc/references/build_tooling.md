@@ -17,5 +17,5 @@ lifecycle, flash, and analysis; the raw `cmake` flow handles the BUILD. Split of
   env it needs (`ARMGCC_DIR`, `SdkRootDirPath`, the MCUX venv on `PATH`) from the project's
   `mcux_include.json` and re-apply it each bash block (env vars do not persist).
 - **Flash (Phase 7):** the `jlink` MCP server is the flash + runtime-verify path (see
-  `mcu-runtime-debug`, which drives any probe via `PROBE_TYPE=jlink|openocd|blackmagic`).
+  `fpoc-runtime-debug`, which drives any probe via `PROBE_TYPE=jlink|openocd|blackmagic`).
   `mcuxpresso_programFlash` / `mcuxpresso_eraseFlash` are an additional non-J-Link flash option.

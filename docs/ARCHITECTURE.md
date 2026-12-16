@@ -8,11 +8,11 @@ line tools perform repeatable checks. They do not generate arbitrary application
 |---|---|
 | fpoc | Configuration, indexing, phase checks, build and acceptance |
 | fpoc-installer | Dependency discovery and consent-based setup |
-| mcu-feasibility-assessor | Resource, package, routing and electrical constraints |
-| application-planner | SDK example selection and per-feature implementation |
-| pin-clock-config | Config Tools generation and pin and clock checks |
-| mcu-runtime-debug | Probe, serial capture and bounded debugging |
-| cortex-m-debug | Cortex-M fault decoding |
+| fpoc-feasibility-assessor | Resource, package, routing and electrical constraints |
+| fpoc-application-planner | SDK example selection and per-feature implementation |
+| fpoc-pin-clock-config | Config Tools generation and pin and clock checks |
+| fpoc-runtime-debug | Probe, serial capture and bounded debugging |
+| fpoc-cortex-m-debug | Cortex-M fault decoding |
 
 The [phase sequence](../skills/fpoc/references/phases.md) preserves the original numbering.
 The configuration is the authority for the feature IDs and observable criteria. The application

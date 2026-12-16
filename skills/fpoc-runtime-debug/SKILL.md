@@ -1,5 +1,5 @@
 ---
-name: mcu-runtime-debug
+name: fpoc-runtime-debug
 description: Flash an NXP board and debug its runtime behavior with any probe, through the jlink MCP server (SEGGER J-Link by default, or the OpenOCD / Black Magic backends for ST-Link, CMSIS-DAP, FTDI and others). Reads the build's runners.yaml for the device, .elf, and runners (nothing hardcoded), brings up a GDB server, and captures the debug-console log over the auto-discovered UART/VCOM serial port (where most SDK examples route PRINTF). Flashes the image, breakpoints main/HardFault_Handler/DefaultISR, and triages faults with diagnose_crash, snapshot, and gdb_backtrace - mapping each fault back to a lower-layer file (wrong pin mux, missing clock enable, wrong instance base, DMA/IRQ misconfig, linker/heap/stack sizing). Enforces a strict session bring-up + halt discipline so GDB commands are never issued while the core is running. Invoked standalone to flash and troubleshoot a built firmware, or by the fpoc orchestrator as its delegated flash/runtime-verify step.
 license: LA_OPT_Online Code Hosting NXP_Software_License
 compatibility: Requires the jlink MCP server (https://github.com/klievan/jlink-mcp) and a supported probe. Default backend is SEGGER J-Link (PROBE_TYPE=jlink); the same server also drives OpenOCD (ST-Link, CMSIS-DAP, FTDI) and Black Magic Probe backends, so any probe can be used exclusively through the jlink MCP tools. RTT is J-Link-only and is DEFERRED - the debug console is captured over UART/VCOM serial regardless of backend.
@@ -23,7 +23,7 @@ lives there. If you do not know where the skill is, ask the host.
 > FAULT DIAGNOSIS IS DELEGATED. This skill owns the FLASH + SESSION + CAPTURE loop and the
 > "map the fault to a lower-layer file" step. The actual DECODE and CLASSIFICATION of a Cortex-M
 > fault (CFSR/HFSR/BFAR/MMFAR/SFSR bits, stacked-frame recovery, bug-class -> root cause) is owned
-> by the `cortex-m-debug` skill - hand it the register values captured by `diagnose_crash` /
+> by the `fpoc-cortex-m-debug` skill - hand it the register values captured by `diagnose_crash` /
 > `snapshot` (step 5) rather than re-decoding bits here.
 
 
@@ -239,22 +239,22 @@ Full text, the Windows command form and the log-source notes:
      fault pinpoint how far init/app got and which VCOM carries the console. (`read --peek` re-reads
      without advancing the cursor; the full buffer is always on disk at `serial_console.log`.)
 5. Triage:
-   - CLASSIFY THE FAULT VIA `cortex-m-debug` (the fault-diagnosis authority). Once
+   - CLASSIFY THE FAULT VIA `fpoc-cortex-m-debug` (the fault-diagnosis authority). Once
      `diagnose_crash` / `snapshot` have captured the fault state, hand the raw register values
      (`CFSR`, `HFSR`, `BFAR`, `MMFAR`, `xPSR`/`IPSR`, and the stacked `PC`/`LR`/`SP`) to the
-     `cortex-m-debug` skill for the decode + bug-class + root-cause. It owns the bit-by-bit decode
+     `fpoc-cortex-m-debug` skill for the decode + bug-class + root-cause. It owns the bit-by-bit decode
      tables and `scripts/decode_fault.py`, so you do NOT re-decode CFSR/HFSR bits by hand here.
      It distinguishes hardfault escalation, bus fault (bad peripheral base / uninitialized clock
      gate), mem-manage fault, usage fault (unaligned / divide-by-zero), stack overflow, and a stuck
      `DefaultISR` (unhandled IRQ -> peripheral IRQ enabled without a handler or wrong vector). Use
-     `read_memory` / `read_register` to fetch any additional register/memory `cortex-m-debug` asks
+     `read_memory` / `read_register` to fetch any additional register/memory `fpoc-cortex-m-debug` asks
      for (e.g. a suspect peripheral base or vector).
    - Correlate the log with the fault: the last `PRINTF` before the crash localizes the failing init
      step. Garbled bytes = console baud/clock mismatch (wrong LPUART clock root or divider); total
      silence = wrong console pin mux/clock gate, or a fault before `BOARD_InitDebugConsole` - all
      lower-layer fixes.
    - MAP THE DECODED CAUSE BACK TO THE FAULTING PROJECT FILE (this layer-mapping is THIS skill's job, not
-     `cortex-m-debug`'s): take the decoded fault + faulting address/symbol and fix the root cause in
+     `fpoc-cortex-m-debug`'s): take the decoded fault + faulting address/symbol and fix the root cause in
      the project (application logic, wrong pin mux, missing clock enable, wrong instance base, DMA/IRQ misconfig,
      linker/heap/stack sizing), honoring the Edit boundary above.
 

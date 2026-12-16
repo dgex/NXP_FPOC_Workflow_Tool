@@ -1,5 +1,5 @@
 ---
-name: cortex-m-debug
+name: fpoc-cortex-m-debug
 description: >
   Diagnose and debug NXP Arm Cortex-M MCU firmware issues - hard faults, bus/usage/memmanage/secure
   faults, stack overflows, interrupts that don't fire, startup hangs, MPU/memory-boundary violations,
@@ -31,7 +31,7 @@ This skill is the fault-diagnosis authority for NXP Cortex-M crashes. It runs in
 
 - **Standalone** - a user pastes a crash dump (CFSR/HFSR/BFAR, stacked registers, a backtrace) or
   describes a hang/reset, and you diagnose it from that evidence.
-- **Delegated during runtime bring-up** - the `mcu-runtime-debug` skill (and, above it, the
+- **Delegated during runtime bring-up** - the `fpoc-runtime-debug` skill (and, above it, the
   `fpoc` orchestrator's Phase 7 flash/verify loop) hands you a fault it captured on real
   hardware and asks for the classification + root cause. When such a LIVE `jlink` MCP session is
   available, you are not limited to pasted text: capture the state directly with `diagnose_crash`

@@ -35,7 +35,7 @@ What is recorded (all paths relative to the SDK root, with forward slashes):
             the CONFIG_MCUX_COMPONENT_* entries of prj.conf
   names of the components, middleware and rtos folders
 
-SVD files: the device folder is scanned, and svd_find.py of the mcu-runtime-debug skill is
+SVD files: the device folder is scanned, and svd_find.py of the fpoc-runtime-debug skill is
 asked when it is installed (it also knows the <sdk>/svd/<PART> layout).
 
 Output is KEY=VALUE lines. Exit codes: 0 done, 1 nothing found or the index is stale,
@@ -480,11 +480,11 @@ def part_device(part_device_name, devices):
 
 
 def svd_lookup(idx, device, core=None):
-    """Ask svd_find.py of the mcu-runtime-debug skill; it also knows the <sdk>/svd layout."""
+    """Ask svd_find.py of the fpoc-runtime-debug skill; it also knows the <sdk>/svd layout."""
     here = os.path.dirname(os.path.abspath(__file__))
-    scripts = os.path.join(os.path.dirname(os.path.dirname(here)), "mcu-runtime-debug", "scripts")
+    scripts = os.path.join(os.path.dirname(os.path.dirname(here)), "fpoc-runtime-debug", "scripts")
     if not os.path.isfile(os.path.join(scripts, "svd_find.py")):
-        return {"status": "unavailable", "note": "the mcu-runtime-debug skill was not found"}
+        return {"status": "unavailable", "note": "the fpoc-runtime-debug skill was not found"}
     if scripts not in sys.path:
         sys.path.insert(0, scripts)
     try:

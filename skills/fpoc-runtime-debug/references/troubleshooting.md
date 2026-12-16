@@ -1,4 +1,4 @@
-# mcu-runtime-debug - troubleshooting (cannot start GDB / cannot halt)
+# fpoc-runtime-debug - troubleshooting (cannot start GDB / cannot halt)
 
 Moved out of SKILL.md to keep the skill text short. SKILL.md keeps the heading and a summary.
 Script paths are relative to this skill's directory (see SKILL.md).

@@ -1,4 +1,4 @@
-# mcu-runtime-debug - probe backends (J-Link, OpenOCD, Black Magic)
+# fpoc-runtime-debug - probe backends (J-Link, OpenOCD, Black Magic)
 
 Moved out of SKILL.md to keep the skill text short.
 

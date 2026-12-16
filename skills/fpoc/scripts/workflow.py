@@ -12,7 +12,7 @@ import journal
 from validate_artifact import REF, coverage, read, require, validate
 
 HERE = Path(__file__).resolve().parent
-PIN = HERE.parents[1] / 'pin-clock-config' / 'scripts'
+PIN = HERE.parents[1] / 'fpoc-pin-clock-config' / 'scripts'
 CONFIG = Path('fpoc_config.json')
 OUT = Path('output')
 PHASES = journal.PHASES

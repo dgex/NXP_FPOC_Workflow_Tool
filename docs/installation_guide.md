@@ -1,39 +1,68 @@
-# Local installation
+# Setup and maintenance
 
-Read the [license](../LICENSE.txt) and [AI addendum](../LICENSE_ADDENDUM.txt). Keep the seven folders
-under skills together. For a local trial, point the agent to the absolute path of fpoc/SKILL.md.
-For discovery, copy the seven sibling folders into the host's user skill directory and restart the host.
-Use `~/.agents/skills` for Codex, `~/.claude/skills` for Claude Code or `~/.copilot/skills` for Copilot.
-Check for existing folders before copying. Keep local customizations and review any name collisions.
+For the agent-assisted path, use the [quick install](../README.md#quick-install).
+For manual installation extract the ZIP, read the [license](../LICENSE.txt) and
+[AI addendum](../LICENSE_ADDENDUM.txt), then open a terminal in the extracted folder.
 
-From the extracted package or repository, run the command for your host.
-
-```sh
-python install.py codex
-python install.py claude
-python install.py copilot
-```
-
-Use `python install.py codex --check` to verify a copy. Replace codex with the selected host.
-The installer leaves differing folders untouched. Use `--destination PATH` for a custom skills
-directory. Restart the host after installation. The installer copies skills only.
-
-From the repository root, use a Python virtual environment with your MCUXpresso SDK dependencies.
-Install the additional packages and run the tool checks.
+Use Python 3.10+ with venv and pip or an available uv installation. Substitute python3
+or py -3 if needed. Replace codex with claude or copilot for that host.
 
 ```sh
-python -m pip install -r skills/fpoc/scripts/requirements.txt -r skills/mcu-runtime-debug/scripts/requirements.txt
-python skills/fpoc/scripts/fpoc.py probe
-python skills/fpoc/scripts/fpoc.py env
+python install.py codex --plan
+python install.py codex --setup
+python install.py codex --check
 ```
 
-Use Python 3.10 or newer, CMake with preset support, Ninja and Arm GNU tools on PATH.
-Set ARMGCC_DIR to the toolchain root. Use an extracted MCUXpresso SDK with examples/_boards
-and devices, or its parent west workspace. Check the installed board ID and core.
-The [installer skill](../skills/fpoc-installer/SKILL.md) contains Windows setup and
-[tool-specific instructions](../skills/fpoc-installer/references/install_guide.md).
+The plan reports changes without installing anything. Setup uses uv when available,
+otherwise venv and pip. It installs jsonschema, pypdf, openpyxl and pyserial privately.
+Add `--build-tools` to setup to install missing CMake and Ninja privately as well.
+Packages require an accessible package index or populated cache. No global PATH edits
+are made. The host argument may be omitted when one active host is detected.
 
-MCUXpresso for VS Code supports project import. ChipDocs supports part checks.
-Config Tools and the device dataset are needed for new pin or clock generation.
-Runtime verification needs a compatible probe and authorized board access.
-The standalone console scaffold uses CMake preset version 4 and the SDK's example layout.
+| Host | Default skills directory |
+| --- | --- |
+| Codex | ~/.agents/skills |
+| Claude Code | ~/.claude/skills |
+| Copilot | ~/.copilot/skills |
+
+Use `--destination PATH` consistently for a custom location. The seven skills sit beside
+a hidden .fpoc directory containing the private environment and file hashes. Setup adopts
+identical copies, rejects differing unmanaged files and leaves Board Migrator untouched.
+If upgrading from a skills-only release, move any conflicting FPOC folders to a backup
+outside the host directory after reviewing them. Keep shared Board Migrator folders.
+
+## Verify the build environment
+
+From the installed skills directory run these commands.
+
+```sh
+python fpoc/scripts/runtime.py --discover
+python fpoc/scripts/runtime.py fpoc/scripts/fpoc.py env
+```
+
+The launcher sets paths only for the child process. Use it for each Python command in
+the [walkthrough](getting_started.md), passing the skill-relative script path first.
+For firmware builds use Arm GNU, CMake with preset version 4 support and Ninja.
+Set ARMGCC_DIR to the toolchain root if discovery is ambiguous. Set FPOC_SDK to an
+extracted MCUXpresso SDK or its west workspace to suggest a location. Select the SDK,
+board and core per demonstration. Install SDK-specific Python dependencies into .fpoc/env
+when required by that SDK. A successful tool check does not verify a firmware build.
+
+See the [platform guide](../skills/fpoc-installer/references/install_guide.md) for Windows
+tool installation and other platform download links. Config Tools supports new pin and clock
+generation. Hardware verification requires a suitable probe and authorized access.
+
+## Maintain an installation
+
+Run commands from an extracted release using the same host and destination.
+
+- **Update or repair** using --plan and --setup again. Missing files are restored.
+  Changed or additional user files stop replacement. Review them before retrying.
+- **Check** using --check with the matching release. This compares skill files and
+  verifies imports for managed installations.
+- **Uninstall** using `python install.py codex --uninstall`. This moves managed skills and
+  the private environment outside the skills directory. The printed recovery folder
+  remains on disk for review. Projects, SDKs and shared tools stay in place.
+- **Skills only** using `python install.py codex` for an existing Python environment.
+  Install both requirements files from skills/fpoc/scripts and skills/fpoc-runtime-debug/scripts
+  in that environment. This mode does not create a managed uninstall record.

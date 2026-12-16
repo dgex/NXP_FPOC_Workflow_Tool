@@ -10,11 +10,11 @@ then run the packaging command.
 ```sh
 python tools/package.py
 cd dist
-sha256sum -c NXP_FPOC_Workflow_Tool-1.0.0-rc.1.zip.sha256
+sha256sum -c NXP_FPOC_Workflow_Tool-1.0.0-rc.2.zip.sha256
 ```
 
 After extracting the archive, change to its root and run `sha256sum -c SHA256SUMS`.
-Use the installation guide to copy the skills into the selected host. The release is a candidate.
+Follow INSTALL.md to set up the selected host. The release is a candidate.
 The build tests use the extracted SDK 26.09.00 with Arm GCC, CMake and Ninja on Linux.
 Host installation tests use isolated directories. They do not exercise live IDE integrations.
 The board-specific hardware procedure is in hardware_pilot.md.

@@ -1,5 +1,5 @@
 ---
-name: application-planner
+name: fpoc-application-planner
 description: Select a board-supported MCUXpresso example and design an implementation and acceptance test for each industrial MCU demonstration requirement.
 ---
 

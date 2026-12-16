@@ -2,7 +2,7 @@
 name: fpoc-installer
 description: Installs the software the fpoc skill needs (MCUXpresso for VS Code, the Arm GNU toolchain, CMake, Ninja, Git, NXP Config Tools, SEGGER J-Link and LinkServer, the Python packages, Node.js and the jlink MCP server). It checks what is missing, shows one list, installs only after the user's yes and checks every result. It needs no workspace folder and no FPOC config. Use it when the user wants to install or set up the dependencies of fpoc, or when fpoc reports that something is missing.
 license: LA_OPT_Online Code Hosting NXP_Software_License
-compatibility: Windows with the VS Code command line (`code`) for the installs. On Linux and macOS it only reports what is missing and gives the download links. Python 3.8 or newer for the check script.
+compatibility: Windows with the VS Code command line (`code`) for the installs. On Linux and macOS it only reports what is missing and gives the download links. Python 3.10 or newer for the check script.
 metadata:
   version: "1.0.0"
 allowed-tools: Bash(command:*) Read AskUserQuestion mcp__chipdocs__* mcp__mcuxpresso-tools__mcuxpresso_listToolchains mcp__mcuxpresso-tools__mcuxpresso_listDebugProbes mcp__mcuxpresso-tools__mcuxpresso_installDependencies mcp__mcuxpresso-tools__mcuxpresso_installToolchain mcp__jlink__check_setup
@@ -14,6 +14,14 @@ You install the software that the `fpoc` skill needs, so that a FPOC can start. 
 work on the user's machine only: you never read or change a firmware project, a document or a
 FPOC config, and you need no workspace folder. The user can run you from any folder.
 
+## Managed installations
+
+When the skills folder contains .fpoc/env, invoke the probes through
+`python /absolute/path/to/skills/fpoc/scripts/runtime.py fpoc-installer/scripts/installer.py`
+with the indicated subcommand. Use the release installer for private environment repairs.
+The platform restrictions below apply to external software. Check only the capabilities the
+user needs. Defer optional integrations. Reuse approval already given for specific changes.
+
 ## How you work
 
 1. Say in one sentence what you are about to do: check what the FPOC needs, show a list,
@@ -23,7 +31,7 @@ FPOC config, and you need no workspace folder. The user can run you from any fol
 3. Run the read-only checks of `scripts/installer.py` (they install nothing):
    - `python scripts/installer.py probe` lists what is missing (`MISSING|item|why|section`,
      `AGENT_CHECK|tool|how`, `PROBE_RESULT=ok|missing`; exit 31 when something is missing).
-   - `python scripts/installer.py tools` checks Python, the Arm GNU compiler, CMake, Ninja or Make
+   - `python scripts/installer.py tools` checks Python, the Arm GNU compiler, CMake, Ninja
      and Git (exit 30 when one is missing).
    - `python scripts/installer.py jlink-settings` prints the J-Link folder, the VS Code settings
      file and the `jlinkMcp.jlink.installDir` line to add (it only reads; you edit the file, as

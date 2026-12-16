@@ -139,11 +139,11 @@
         },
         "config_tools_path": {
           "type": "string",
-          "description": "Path to the locally installed NXP Config Tools (MCUX_CFG_*), used by the pin-clock-config generator at Phase 6. Equivalent to setting MCUX_CONFIG_TOOLS_PATH."
+          "description": "Path to the locally installed NXP Config Tools (MCUX_CFG_*), used by the fpoc-pin-clock-config generator at Phase 6. Equivalent to setting MCUX_CONFIG_TOOLS_PATH."
         },
         "jlink": {
           "type": "string",
-          "description": "Path to the SEGGER J-Link installation (used by the mcu-runtime-debug flash/verify step)."
+          "description": "Path to the SEGGER J-Link installation (used by the fpoc-runtime-debug flash/verify step)."
         }
       }
     },
@@ -225,7 +225,7 @@
     "debug": {
       "type": "object",
       "additionalProperties": false,
-      "description": "OPTIONAL limits of the debug budget (mcu-runtime-debug/scripts/debug_budget.py, Phase 7). Each milestone has its own budget, and the clock starts at the first flash of the milestone, so the time spent on the build is not counted. Without this block the defaults apply: 15 minutes and 5 iterations.",
+      "description": "OPTIONAL limits of the debug budget (fpoc-runtime-debug/scripts/debug_budget.py, Phase 7). Each milestone has its own budget, and the clock starts at the first flash of the milestone, so the time spent on the build is not counted. Without this block the defaults apply: 15 minutes and 5 iterations.",
       "properties": {
         "max_minutes": {
           "type": "number",

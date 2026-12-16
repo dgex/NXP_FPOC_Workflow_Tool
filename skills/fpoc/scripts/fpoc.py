@@ -255,15 +255,7 @@ def cmd_env(argv):
     if not check_tool("cmake", "CMake"):
         essential_fail = True
 
-    ninja = shutil.which("ninja")
-    make = shutil.which("make")
-    if ninja:
-        ok("Ninja: %s" % (tool_version(ninja) or ninja))
-    elif make:
-        ok("Make: %s" % (tool_version(make) or make))
-    else:
-        fail("Neither ninja nor make found")
-        missing.append("ninja")
+    if not check_tool("ninja", "Ninja"):
         essential_fail = True
 
     log("")

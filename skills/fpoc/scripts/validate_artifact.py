@@ -24,7 +24,7 @@ def coverage(rows, expected=None):
 
 
 def validate(data, name):
-    folder = REF.parents[1] / 'application-planner/references' if name == 'application_plan' else REF
+    folder = REF.parents[1] / 'fpoc-application-planner/references' if name == 'application_plan' else REF
     schema = read(folder / (name + '.schema.json'))
     for error in Draft7Validator(schema).iter_errors(data):
         raise ValueError(f'{name} {error.json_path}: {error.message}')

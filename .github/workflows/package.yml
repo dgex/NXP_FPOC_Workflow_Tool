@@ -4,14 +4,29 @@ on:
 permissions:
   contents: read
 jobs:
+  install:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python install.py codex --destination "test skills" --plan
+      - run: python install.py codex --destination "test skills" --setup --build-tools
+      - run: python install.py codex --destination "test skills" --check
+      - run: python install.py codex --destination "test skills" --uninstall
   package:
+    needs: install
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r skills/fpoc/scripts/requirements.txt
+      - run: python -m pip install -r skills/fpoc/scripts/requirements.txt -r skills/fpoc-runtime-debug/scripts/requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python tools/package.py
       - uses: actions/upload-artifact@v4

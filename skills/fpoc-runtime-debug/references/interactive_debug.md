@@ -1,4 +1,4 @@
-# mcu-runtime-debug - interactive VSCode MCUXpresso debug (step 4)
+# fpoc-runtime-debug - interactive VSCode MCUXpresso debug (step 4)
 
 Moved out of SKILL.md to keep the skill text short.
 

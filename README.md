@@ -9,11 +9,23 @@ See [LICENSE.txt](LICENSE.txt) and [the AI addendum](LICENSE_ADDENDUM.txt).
 The supplied SPDX file describes the upstream package. The [release build](docs/release.md)
 adds an SPDX inventory of the adaptation and SHA-256 checksums.
 
+## Quick install
+
+1. Download the **NXP_FPOC_Workflow_Tool ZIP**. Leave it zipped.
+2. Open a local agent in Codex, Claude Code or GitHub Copilot and paste this request.
+
+   > Install NXP FPOC from the ZIP in my Downloads folder. Extract it, follow INSTALL.md
+   > and prepare this computer for firmware builds.
+
+3. Review the proposed changes. Restart the host if prompted, then open a new demo folder.
+
+The agent needs local file and command access and Python 3.10 or newer. It can reuse existing
+NXP tools. You can install FPOC alongside Board Migrator. See the
+[manual setup and maintenance guide](docs/installation_guide.md) for details.
+
 ## Start a demonstration
 
-[Install the skills](docs/installation_guide.md) and open a dedicated workspace. Invoke
-`$fpoc` in Codex or `/fpoc` in a host supporting slash commands. You can also point your agent
-directly to [skills/fpoc/SKILL.md](skills/fpoc/SKILL.md).
+Invoke `$fpoc` in Codex or `/fpoc` in Claude Code or Copilot.
 
 > Use my FRDM-MCXN947 with cm33_core0 and the SDK in /path/to/mcuxsdk.
 > Show a startup greeting on the debug UART. Verify the greeting after each reset.

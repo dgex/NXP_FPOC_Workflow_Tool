@@ -3,7 +3,7 @@ import sys
 import unittest
 from unittest.mock import Mock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/mcu-runtime-debug/scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/fpoc-runtime-debug/scripts'))
 import console_pilot
 import rt1170_pilot
 

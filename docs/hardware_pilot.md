@@ -18,7 +18,7 @@ displays, I2C or application timing. Keep all logs and previous firmware outside
    For RT1170 use the SDK root with devices/ and its 64 MiB QuadSPI FLM.
 3. Use `python -m pyocd list` and `python -m serial.tools.list_ports -v`. Physically confirm
    the selected board and full probe serial. Check device permissions. Disconnect any serial terminal.
-   Set PILOT to the absolute path of skills/mcu-runtime-debug/scripts/console_pilot.py.
+   Set PILOT to the absolute path of skills/fpoc-runtime-debug/scripts/console_pilot.py.
 4. Run only the command for the confirmed target after authorization. Replace SERIAL and paths.
 
 ```sh

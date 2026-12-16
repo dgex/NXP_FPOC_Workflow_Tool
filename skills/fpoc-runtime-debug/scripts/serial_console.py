@@ -5,7 +5,7 @@
 # NXP Proprietary. This software is owned or controlled by NXP and may only
 # be used strictly in accordance with the applicable license terms.
 #
-# Serial (VCOM) debug-console PRODUCER/CONSUMER for the mcu-runtime-debug skill.
+# Serial (VCOM) debug-console PRODUCER/CONSUMER for the fpoc-runtime-debug skill.
 #
 # Most NXP SDK examples route PRINTF / the debug console over the onboard
 # debug-probe virtual COM port (J-Link OB / MCU-Link / LPC-Link2), not RTT. A
@@ -690,7 +690,7 @@ def _add_dir(sp):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Serial (VCOM) debug-console producer/consumer for mcu-runtime-debug.")
+        description="Serial (VCOM) debug-console producer/consumer for fpoc-runtime-debug.")
     sub = ap.add_subparsers(dest="command", required=True)
 
     # list

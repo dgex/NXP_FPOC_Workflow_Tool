@@ -21,6 +21,7 @@ class Release(unittest.TestCase):
                 self.assertIsNone(z.testzip())
                 z.extractall(dest)
             root = dest / archive.stem
+            self.assertTrue((root / 'INSTALL.md').is_file())
             for line in (root / 'SHA256SUMS').read_text().splitlines():
                 expected, name = line.split('  ', 1)
                 self.assertEqual(expected, sha256((root / name).read_bytes()).hexdigest())

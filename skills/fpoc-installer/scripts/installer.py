@@ -21,7 +21,7 @@ Commands
       AGENT_CHECK|tool|how (tools only the agent can test) and PROBE_RESULT=ok|missing.
       Exit 0 ok, 31 something is missing.
   tools
-      The build tools: Python 3.8+, Arm GNU compiler, CMake, Ninja or Make, Git.
+      The build tools: Python 3.10+, Arm GNU compiler, CMake, Ninja, Git.
       Prints TOOL_<name>=ok|missing and TOOLS_RESULT=ok|missing. Exit 0 ok, 30 missing.
   jlink-settings
       What the agent needs to set jlinkMcp.jlink.installDir in the VS Code user settings: the
@@ -277,13 +277,13 @@ def cmd_probe(argv):
 def cmd_tools(argv):
     ap = argparse.ArgumentParser(prog="installer.py tools")
     ap.parse_args(argv)
-    python_ok = sys.version_info >= (3, 8)
+    python_ok = sys.version_info >= (3, 10)
     compiler = shutil.which("arm-none-eabi-gcc") is not None
     cmake = shutil.which("cmake") is not None
-    generator = shutil.which("ninja") is not None or shutil.which("make") is not None
+    generator = shutil.which("ninja") is not None
     git = shutil.which("git") is not None
     rows = (("PYTHON", python_ok), ("ARM_GCC", compiler), ("CMAKE", cmake),
-            ("NINJA_OR_MAKE", generator), ("GIT", git))
+            ("NINJA", generator), ("GIT", git))
     for name, ok in rows:
         say("TOOL_%s=%s" % (name, "ok" if ok else "missing"))
     bad = [name for name, ok in rows if not ok]

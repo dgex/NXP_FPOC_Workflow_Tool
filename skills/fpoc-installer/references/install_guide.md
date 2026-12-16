@@ -40,11 +40,11 @@ own call. Note which fail.
 
 | What | Probe | Missing when |
 | --- | --- | --- |
-| Python 3.8 or newer | `python --version` | fails or older than 3.8 |
+| Python 3.10 or newer | `python --version` | fails or older than 3.10 |
 | Python packages | `python -c "import jsonschema, pypdf, openpyxl, serial"` | any ImportError (name the package) |
 | MCUXpresso for VS Code extension | `code --list-extensions` and look for `nxpsemiconductors.mcuxpresso` | not listed, or `code` not found |
 | `mcuxpresso-tools` MCP server | call `mcuxpresso_listToolchains` | the tool is not available |
-| Arm GNU toolchain, CMake, Ninja or Make, Git | `python scripts/installer.py tools` | `TOOLS_RESULT=missing` |
+| Arm GNU toolchain, CMake, Ninja, Git | `python scripts/installer.py tools` | `TOOLS_RESULT=missing` |
 | NXP Config Tools | look for a `MCUX_CFG_*` folder under `C:\NXP` (the probe does it) | no folder |
 | SEGGER J-Link | a folder `C:\Program Files\SEGGER\JLink_V<version>` with `JLink.exe` (the newest counts), and the VS Code user setting `jlinkMcp.jlink.installDir` naming it. The `jlink` MCP server finds a folder without a version in its name by itself, nothing else, and it needs no PATH once the setting is set; `python scripts/installer.py jlink-settings` prints the folder, the settings file and the line to add | no such folder (2.2), or the setting is empty or names a folder without `JLink.exe` (2.8) |
 | Node.js | `node --version`, or the file `C:\Program Files\nodejs\node.exe` (the probe does both) | `node` fails and the file is not there |
@@ -161,17 +161,10 @@ Never download or run an installer from any other place.
 
 ### 2.4 Python packages
 
-After the user's yes, from the folder of this skill (the same place `scripts/installer.py` is run
-from; the paths are the same in the repository and in the release package):
-
-- `pip install -r ../fpoc/scripts/requirements.txt` (`jsonschema`, `pypdf`, `openpyxl`).
-- `pip install -r ../mcu-runtime-debug/scripts/requirements.txt` (`pyserial`, for the serial
-  console capture of `mcu-runtime-debug`). Skip it when that skill folder is not next to this one
-  and report it.
-
-Install only the file whose package the probe found missing. Check: the import probe of section 1
-passes. Python itself is never installed by you: report it with the link
-https://www.python.org/downloads/ (the user ticks "Add python.exe to PATH").
+For managed installations rerun the release installer with HOST --setup. For a manual
+installation use the user's project virtual environment and run `python -m pip install
+-r ../fpoc/scripts/requirements.txt -r ../fpoc-runtime-debug/scripts/requirements.txt`
+from this skill directory. Verify imports in the same environment. Never use global pip.
 
 ### 2.5 Node.js
 
@@ -323,5 +316,5 @@ The MCUXpresso Installer puts the toolchain under `%USERPROFILE%\.mcuxpressotool
 Run `python scripts/installer.py probe` and `python scripts/installer.py tools` once more and show
 the user the list: installed, still missing, and what they have to do themselves (a reload of the
 VS Code window, a sign-in, an optional PATH line). Then tell them to open the folder of their
-FPOC project and run `/fpoc`. Python and the compiler, CMake and Ninja or Make are
+FPOC project and run `/fpoc`. Python and the compiler, CMake and Ninja are
 the items the FPOC cannot go without.
