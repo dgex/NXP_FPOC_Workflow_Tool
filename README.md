@@ -34,6 +34,45 @@ The agent drafts [fpoc_config.json](skills/fpoc/references/fpoc_config.example.j
 request. Supply the board revision, wiring, documents and external hardware when available.
 You review the target, test criteria and implementation plan before firmware work.
 
+## FPOC workflow
+
+```mermaid
+flowchart TD
+    A[FAE requirement] --> B[Check environment and SDK]
+    B --> C[Confirm board, MCU, core and test criteria with the FAE]
+    C -->|Configuration approved| E[Analyze hardware, schematics and wiring]
+    E --> D{Feasible?}
+    D -->|No| R[Resolve blockers with the FAE]
+    R --> A
+    D -->|Yes, with mitigations if needed| F[Select a compatible SDK example]
+    F --> G[Draft implementation plan]
+    G --> H{FAE approves plan?}
+    H -->|Modify| G
+    H -->|Approve| I[Create and build standalone baseline]
+    I --> J[Configure and validate pins and clocks]
+    J --> K[Implement firmware]
+    K --> L[Build and run firmware checks]
+    L -->|Build errors| K
+    L -->|Passed| T{Hardware ready and access authorized?}
+    T -->|Yes| M[Flash and debug on the board]
+    M -->|Runtime errors| K
+    M --> N[Validate each requirement against test evidence]
+    T -->|No| U[Record pending tests and reasons]
+    N -->|Failed tests| K
+    N -->|Tests outstanding| U
+    N -->|All verified| V[FAE signs off on results]
+    U --> W[FAE acknowledges pending tests]
+    V --> O[Hand off FPOC, README and demo instructions]
+    W --> O
+    O --> P[Save reusable lessons if memory is enabled]
+
+    style A fill:#c5e3fa,stroke:#2874a6,color:#111
+    style H fill:#ffedb3,stroke:#c99a00,color:#111
+    style O fill:#c8efcf,stroke:#278643,color:#111
+```
+
+## Project files
+
 ```text
 demo/
   fpoc_config.json
