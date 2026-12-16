@@ -36,6 +36,9 @@ def main():
         env['ARMGCC_DIR'] = gcc
     cache = dict(**env, board=target['board'], board_root='examples/_boards',
                  CMAKE_BUILD_TYPE='debug', CMAKE_EXPORT_COMPILE_COMMANDS='ON', toolchain='armgcc')
+    # The default debug layout for the RT1170 runs in RAM. Use the board's XIP target.
+    if (target['board'], target['core']) == ('evkbmimxrt1170', 'cm7'):
+        cache['CMAKE_BUILD_TYPE'] = 'flexspi_nor_debug'
     if target['core'] != 'single':
         cache['core_id'] = target['core']
     save(project / 'mcux_include.json', dict(version=4, configurePresets=[

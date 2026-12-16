@@ -9,3 +9,7 @@ After confirming the physical target, connections and authorization, use mcu-run
 cortex-m-debug for flash, UART capture and fault isolation. Respect the debug budget. Test the full
 application after all milestones. Store real evidence under output/debug/. Record missing hardware
 or authorization as pending. Repeat affected tests after any firmware change.
+
+For an approved FRDM-MCXN947 or RT1170 EVKB greeting pilot, see docs/hardware_pilot.md
+in the distribution. The optional console_pilot.py script in mcu-runtime-debug/scripts
+selects the debug UART by exact MCU-Link serial. Use --capture-only for a reset observation.

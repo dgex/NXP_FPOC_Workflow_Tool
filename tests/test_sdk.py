@@ -66,6 +66,9 @@ class SDKBuild(unittest.TestCase):
         phase(4, '--approval', 'approved')
         invoke(script='scaffold_console.py')
         phase(5)
+        if board == 'evkbmimxrt1170':
+            cache = (out / 'console/debug/CMakeCache.txt').read_text()
+            self.assertRegex(cache, r'CMAKE_BUILD_TYPE:[^=]+=flexspi_nor_debug')
         (out / 'pin_info.json').write_text(json.dumps([dict(ip=k, pins=v) for k,v in mux.items()]))
         phase(6)
         (out / 'implementation_log.md').write_text('Build only')
