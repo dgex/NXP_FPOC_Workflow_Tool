@@ -6,8 +6,8 @@ build the project and track each feature through functional acceptance.
 
 **This local adaptation of Board Migrator 1.0.0 includes NXP proprietary software.**
 See [LICENSE.txt](LICENSE.txt) and [the AI addendum](LICENSE_ADDENDUM.txt).
-The supplied SPDX file describes the upstream package. The [release build](docs/release.md)
-adds an SPDX inventory of the adaptation and SHA-256 checksums.
+The release ZIP includes SPDX inventories for the upstream package and this adaptation,
+plus SHA-256 checksums for the packaged files.
 
 ## Quick install
 

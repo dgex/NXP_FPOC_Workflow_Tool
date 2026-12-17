@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from install import SKILLS, SOURCE, inventory
 
-VERSION = '1.0.0-rc.2'
+VERSION = '1.0.0'
 NAME = 'NXP_FPOC_Workflow_Tool'
 SBOM = 'SBOM-fpoc.spdx.json'
 UPSTREAM = 'SBOM-board-migrator.spdx.json'
@@ -19,7 +19,10 @@ UPSTREAM = 'SBOM-board-migrator.spdx.json'
 def files():
     paths = [ROOT / name for name in ('README.md', 'LICENSE.txt', 'LICENSE_ADDENDUM.txt',
                                        'install.py', 'INSTALL.md', UPSTREAM)]
-    paths.extend((ROOT / 'docs').glob('*.md'))
+    paths.extend(ROOT / 'docs' / name for name in (
+        'ARCHITECTURE.md', 'JOURNAL_AND_MEMORY.md', 'getting_started.md',
+        'hardware_pilot.md', 'installation_guide.md',
+    ))
     for name in SKILLS:
         paths.extend(inventory(SOURCE / name).values())
     for path in sorted(paths):
