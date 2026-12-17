@@ -21,7 +21,7 @@ import uuid
 
 SCHEMA_VERSION = "1.0"
 GENESIS = "0" * 64
-PHASES = ["0", "1", "2", "3", "4", "5", "6", "7", "7.5", "8", "9"]
+PHASES = ["0", "1", "2", "3", "4", "5", "6", "6.5", "7", "7.5", "8", "9"]
 LINK_DIR_NAMES = ("__repo__",)  # the link to the read-only EVK SDK of a freestanding project
 ACTOR_RE = re.compile(r"^(main|worker:[a-z][a-z0-9_-]{1,30})$")
 CURRENT_ACTOR = None  # set by main() for the length of one command
@@ -356,7 +356,10 @@ def run_paths(events):
 
 def derive_state(events, out):
     done = completed(events)
-    return dict(next_phase=next((p for p in PHASES if p not in done), 'complete'),
+    # Preserve already accepted legacy firmware until phase 7 is reopened.
+    remaining = [p for p in PHASES if p not in done and not (p == '6.5' and '7' in done)]
+    return dict(next_phase=next(iter(remaining), 'complete'),
+                bringup=done.get('6.5', {}).get('bringup', 'unrecorded'),
                 completed=list(done), paths=run_paths(events),
                 validation=done.get('7.5', {}).get('validation', 'pending'))
 

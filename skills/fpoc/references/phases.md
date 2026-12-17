@@ -7,6 +7,7 @@
 - [4 Implementation review](phases/phase_4.md)
 - [5 Standalone baseline](phases/phase_5.md)
 - [6 Pins and clocks](phases/phase_6.md)
+- [6.5 Hardware bring-up and register verification](phases/phase_6_5.md)
 - [7 Firmware and runtime](phases/phase_7.md)
 - [7.5 Functional acceptance](phases/phase_7_5.md)
 - [8 Demonstration handoff](phases/phase_8.md)

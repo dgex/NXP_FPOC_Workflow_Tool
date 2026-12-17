@@ -102,6 +102,47 @@ def matrix(rows, features, project, evidence):
     return status
 
 
+def register_plan(manifest):
+    mapping = manifest['board_map']
+    required = {('pin', p['to_pin']) for p in mapping['pin_map']}
+    required.update(('clock', c['target']['id']) for c in mapping['clock_map'])
+    checks = manifest.get('register_checks', [])
+    require({(c['kind'], c['id']) for c in checks} == required,
+            'Cover each approved pin and clock with register checks')
+    for check in checks:
+        require(not check['expected'] & ~check['mask'], 'Expected bits outside register mask')
+    return checks
+
+
+def check_bringup(data, manifest, project, answer):
+    require(isinstance(data, dict), 'Expected bring-up object')
+    if data.get('status') == 'pending':
+        require(set(data) == {'status', 'reason'} and isinstance(data['reason'], str)
+                and data['reason'].strip(), 'Pending requires a reason and no readings')
+        require(answer == 'pending-acknowledged', 'FAE must acknowledge pending bring-up')
+        return 'pending'
+    require(data.get('status') == 'captured' and answer == 'approved',
+            'Require authorized capture and FAE review')
+    checks = register_plan(manifest)
+    require(data.get('target') == manifest['target'], 'Wrong bring-up target')
+    for field in ('probe', 'breakpoint'):
+        require(isinstance(data.get(field), str) and data[field].strip(), 'Missing ' + field)
+    from fpoc import find_artifact
+    image = find_artifact(str(project / 'debug'))
+    require(image and data.get('sha256') == digest(Path(image)), 'Wrong bring-up image')
+    values = data.get('readings')
+    require(isinstance(values, dict) and set(values) == {c['register'] for c in checks},
+            'Capture each planned register')
+    for check in checks:
+        name = check['register']
+        value = values[name]
+        require(type(value) is int and 0 <= value <= 0xffffffff, 'Invalid reading for ' + name)
+        actual = value & check['mask']
+        require(actual == check['expected'],
+                f"{name} for {check['id']}: got {actual:#x}, expected {check['expected']:#x}")
+    return 'verified'
+
+
 def phase_check(phase, cfg, project, root, answer):
     paths = []
     result = {}
@@ -171,6 +212,8 @@ def phase_check(phase, cfg, project, root, answer):
         known = {(row['pin'], row['net']) for row in connections}
         require(all((row['to_pin'], row['net']) in known for row in mapping),
                 'Pin plan lacks matching board evidence')
+        if 'register_checks' in manifest:
+            register_plan(manifest)
         report('fpoc_plan.md')
         require(answer == 'approved', 'Record plan approval including mitigations and unverified facts')
     elif phase == '5':
@@ -191,6 +234,10 @@ def phase_check(phase, cfg, project, root, answer):
             from fpoc import find_artifact
             paths.extend([commands, commands.parent / 'build.log', Path(find_artifact(str(commands.parent)))])
             result['tree'] = journal.tree_hash(project, True)
+    elif phase == '6.5':
+        capture = OUT / 'debug/bringup.json'
+        paths.append(capture)
+        result['bringup'] = check_bringup(read(capture), artifact('fpoc_manifest'), project, answer)
     elif phase == '7.5':
         rows = artifact('validation')['results']
         result['validation'] = matrix(rows, cfg['features'], project, paths)

@@ -71,6 +71,9 @@ class SDKBuild(unittest.TestCase):
             self.assertRegex(cache, r'CMAKE_BUILD_TYPE:[^=]+=flexspi_nor_debug')
         (out / 'pin_info.json').write_text(json.dumps([dict(ip=k, pins=v) for k,v in mux.items()]))
         phase(6)
+        (out / 'debug').mkdir(exist_ok=True)
+        save('debug/bringup', status='pending', reason='Software fixture')
+        phase(6.5, '--approval', 'pending-acknowledged')
         (out / 'implementation_log.md').write_text('Build only')
         log = phase(7)
         for check in ['BUILD_RESULT=pass', 'CLOCK_ERRORS=0', 'PIN_ERRORS=0', 'REG_NOT_BUILT=0']:
