@@ -12,7 +12,7 @@ plus SHA-256 checksums for the packaged files.
 ## Quick install
 
 1. Download the **NXP_FPOC_Workflow_Tool ZIP**. Leave it zipped.
-2. Open a local agent in Codex, Claude Code or GitHub Copilot and paste this request.
+2. Open a local agent in Vero Coder, GitHub Copilot, Codex or Claude Code and paste this request.
 
    > Install NXP FPOC from the ZIP in my Downloads folder. Extract it, follow INSTALL.md
    > and prepare this computer for firmware builds.
@@ -25,7 +25,8 @@ NXP tools. You can install FPOC alongside Board Migrator. See the
 
 ## Start a demonstration
 
-Invoke `$fpoc` in Codex or `/fpoc` in Claude Code or Copilot.
+Invoke the `fpoc` skill by name in Vero Coder, `/fpoc` in GitHub Copilot or Claude Code,
+or `$fpoc` in Codex.
 
 > Use my FRDM-MCXN947 with cm33_core0 and the SDK in /path/to/mcuxsdk.
 > Show a startup greeting on the debug UART. Verify the greeting after each reset.

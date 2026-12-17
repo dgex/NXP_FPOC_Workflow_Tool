@@ -9,7 +9,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory, mkdtemp
 
-HOSTS = {'codex': '.agents', 'claude': '.claude', 'copilot': '.copilot'}
+HOSTS = {'vero': '.vero', 'copilot': '.copilot', 'codex': '.agents', 'claude': '.claude'}
 SKILLS = ('fpoc-application-planner', 'fpoc-cortex-m-debug', 'fpoc', 'fpoc-installer',
           'fpoc-feasibility-assessor', 'fpoc-runtime-debug', 'fpoc-pin-clock-config')
 SOURCE = Path(__file__).resolve().parent / 'skills'
@@ -37,7 +37,7 @@ def detect_host():
              'copilot': ('COPILOT_AGENT_SESSION_ID', 'GITHUB_COPILOT_CLI')}
     hosts = [host for host, keys in flags.items() if any(os.getenv(k) for k in keys)]
     if len(hosts) != 1:
-        raise ValueError('Specify the active host: codex, claude or copilot')
+        raise ValueError('Specify the active host: ' + ', '.join(HOSTS))
     return hosts[0]
 
 

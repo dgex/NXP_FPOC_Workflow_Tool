@@ -7,8 +7,12 @@ No project, board, SDK selection or host restart is needed to run setup.
    version is unclear, ask which to use. Extract to a fresh temporary directory. Work from the
    directory containing this file and install.py. Read LICENSE.txt and LICENSE_ADDENDUM.txt.
    Verify the archive against its standalone SHA-256 if available. Stop on a mismatch.
-2. Use the active agent host for HOST below, one of codex, claude or copilot. Ask only if
-   ambiguous. Find Python 3.10+ using python, python3 or py -3. If unavailable, help the user
+2. Pass the requested host explicitly as HOST. Otherwise use the agent running this
+   conversation. In Vero Coder use `vero` and label the approval “Install for Vero Coder”.
+   In GitHub Copilot use `copilot`. Codex uses `codex` and Claude Code uses `claude`.
+   If unclear, offer Vero Coder and GitHub Copilot first, followed by Codex and Claude Code.
+   Do not infer the active agent from installed VS Code extensions or existing folders.
+   Find Python 3.10+ using python, python3 or py -3. If unavailable, help the user
    install Python from python.org and resume. Use the working interpreter throughout.
 3. Run `python install.py HOST --plan`. Run `python -B skills/fpoc-installer/scripts/installer.py probe`
    for integration hints (exit 31 means missing items). Check MCUXpresso listToolchains and
@@ -28,6 +32,7 @@ No project, board, SDK selection or host restart is needed to run setup.
    build prerequisites separately. A missing compiler can wait until the first firmware build.
    Report SDK candidates without selecting a board. An actual build verifies SDK compatibility.
 7. If skill discovery needs refreshing, restart the host once after setup. Open a dedicated
-   demo folder and invoke `$fpoc` in Codex or `/fpoc` in Claude Code or Copilot.
+   demo folder and invoke the `fpoc` skill by name in Vero Coder, `/fpoc` in GitHub Copilot or Claude Code,
+   or `$fpoc` in Codex.
    For an update or repair repeat the same steps. For a requested uninstall see
    [the maintenance instructions](docs/installation_guide.md).

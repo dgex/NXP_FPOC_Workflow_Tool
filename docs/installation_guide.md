@@ -5,25 +5,32 @@ For manual installation extract the ZIP, read the [license](../LICENSE.txt) and
 [AI addendum](../LICENSE_ADDENDUM.txt), then open a terminal in the extracted folder.
 
 Use Python 3.10+ with venv and pip or an available uv installation. Substitute python3
-or py -3 if needed. Replace codex with claude or copilot for that host.
+or py -3 if needed. The examples use Vero Coder. For GitHub Copilot, Codex or
+Claude Code replace `vero` with `copilot`, `codex` or `claude` respectively.
 
 ```sh
-python install.py codex --plan
-python install.py codex --setup
-python install.py codex --check
+python install.py vero --plan
+python install.py vero --setup
+python install.py vero --check
 ```
 
 The plan reports changes without installing anything. Setup uses uv when available,
 otherwise venv and pip. It installs jsonschema, pypdf, openpyxl and pyserial privately.
 Add `--build-tools` to setup to install missing CMake and Ninja privately as well.
 Packages require an accessible package index or populated cache. No global PATH edits
-are made. The host argument may be omitted when one active host is detected.
+are made. Pass `vero` explicitly for Vero Coder. Automatic session detection only covers
+Copilot, Codex and Claude Code.
 
 | Host | Default skills directory |
 | --- | --- |
+| Vero Coder | ~/.vero/skills |
+| GitHub Copilot | ~/.copilot/skills |
 | Codex | ~/.agents/skills |
 | Claude Code | ~/.claude/skills |
-| Copilot | ~/.copilot/skills |
+
+On Windows, Vero uses `%USERPROFILE%\.vero\skills`. After setup, reload VS Code
+and ask Vero Coder to list its available FPOC skills. The installer checks files and
+imports. Only the running agent can confirm discovery.
 
 Use `--destination PATH` consistently for a custom location. The seven skills sit beside
 a hidden .fpoc directory containing the private environment and file hashes. Setup adopts
@@ -60,9 +67,9 @@ Run commands from an extracted release using the same host and destination.
   Changed or additional user files stop replacement. Review them before retrying.
 - **Check** using --check with the matching release. This compares skill files and
   verifies imports for managed installations.
-- **Uninstall** using `python install.py codex --uninstall`. This moves managed skills and
+- **Uninstall** using `python install.py vero --uninstall`. This moves managed skills and
   the private environment outside the skills directory. The printed recovery folder
   remains on disk for review. Projects, SDKs and shared tools stay in place.
-- **Skills only** using `python install.py codex` for an existing Python environment.
+- **Skills only** using `python install.py vero` for an existing Python environment.
   Install both requirements files from skills/fpoc/scripts and skills/fpoc-runtime-debug/scripts
   in that environment. This mode does not create a managed uninstall record.

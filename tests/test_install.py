@@ -18,6 +18,17 @@ class Installation(unittest.TestCase):
                 subprocess.run([sys.executable, dest / 'fpoc/scripts/fpoc.py', 'workflow', '--help'],
                                check=True, capture_output=True)
 
+    def test_nxp_host_defaults(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            for host, directory in [('vero', '.vero'), ('copilot', '.copilot')]:
+                result = subprocess.run(
+                    [sys.executable, install.SOURCE.parent / 'install.py', host, '--plan'],
+                    env=dict(os.environ, HOME=tmp, USERPROFILE=tmp), check=True,
+                    capture_output=True, text=True)
+                self.assertIn(str(Path(tmp) / directory / 'skills'), result.stdout)
+                self.assertFalse((Path(tmp) / directory).exists())
+
     def test_conflict_before_copy(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
