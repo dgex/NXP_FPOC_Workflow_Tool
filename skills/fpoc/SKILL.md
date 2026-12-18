@@ -28,7 +28,9 @@ then load only the current phase from references/phases/. Follow the entire sequ
 references/phases.md, including the runtime and acceptance steps. The agent produces the
 artifacts and uses the Python checks to advance. Use the sibling skills inline as needed.
 
-Accept conversational requirements or a prepared fpoc_config.json. Resolve the exact SDK
+Accept conversational requirements or a prepared fpoc_config.json. During Phase 0 explicitly
+ask about planning documents as described in references/inputs.md, unless already answered.
+Carry their cited findings through feasibility, feature decisions and plan approval. Resolve the exact SDK
 board, revision, core, SDK folder, hardware and testable behaviors. Ask only about unresolved
 choices that affect feasibility, wiring, behavior or approval. Never request a source application.
 Use the host's normal question interface when AskUserQuestion is unavailable.

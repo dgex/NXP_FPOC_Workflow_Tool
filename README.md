@@ -35,18 +35,26 @@ The agent drafts [fpoc_config.json](skills/fpoc/references/fpoc_config.example.j
 request. Supply the board revision, wiring, documents and external hardware when available.
 You review the target, test criteria and implementation plan before firmware work.
 
+In Phase 0 the agent asks which documents should guide the design. Supply local files or
+folders such as customer specifications, MCU manuals, schematics, application notes or coding
+guidelines, or confirm you have no extra documents. The agent indexes the approved sources,
+checks the findings during feasibility analysis and shows how each finding affects a feature
+or test before you approve the plan. Review the cited pages and decisions for accuracy.
+See [document collection](skills/fpoc/references/inputs.md) for formats and configuration.
+
 ## FPOC workflow
 
 ```mermaid
 flowchart TD
     A[FAE requirement] --> B[Check environment and SDK]
-    B --> C[Confirm board, MCU, core and test criteria with the FAE]
-    C -->|Configuration approved| E[Analyze hardware, schematics and wiring]
+    B --> B0[Ask for planning documents or confirm none]
+    B0 --> C[Confirm board, MCU, core, documents and test criteria with the FAE]
+    C -->|Configuration approved| E[Review indexed sources, hardware and wiring]
     E --> D{Feasible?}
     D -->|No| R[Resolve blockers with the FAE]
     R --> A
     D -->|Yes, with mitigations if needed| F[Select a compatible SDK example]
-    F --> G[Draft implementation plan]
+    F --> G[Draft implementation plan with cited design decisions]
     G --> H{FAE approves plan?}
     H -->|Modify| G
     H -->|Approve| I[Create and build standalone baseline]
@@ -84,6 +92,7 @@ demo/
     analysis/                    hardware evidence and requirements
     feasibility.md
     application_plan.json
+    document_decisions.md        cited decisions when planning documents are supplied
     fpoc_plan.md
     fpoc_manifest.json
     console/                     standalone firmware, build and README

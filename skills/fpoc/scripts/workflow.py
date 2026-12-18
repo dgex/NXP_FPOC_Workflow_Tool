@@ -9,6 +9,7 @@ from pathlib import Path
 
 import inputs_sdk
 import journal
+import planning_docs
 from validate_artifact import REF, coverage, read, require, validate
 
 HERE = Path(__file__).resolve().parent
@@ -16,6 +17,9 @@ PIN = HERE.parents[1] / 'fpoc-pin-clock-config' / 'scripts'
 CONFIG = Path('fpoc_config.json')
 OUT = Path('output')
 PHASES = journal.PHASES
+DOCUMENTS = OUT / 'analysis/planning_documents.json'
+REVIEW = OUT / 'analysis/document_review.json'
+TRACE = OUT / 'document_decisions.md'
 
 
 def run(script, *args):
@@ -102,7 +106,7 @@ def matrix(rows, features, project, evidence):
     return status
 
 
-def phase_check(phase, cfg, project, root, answer):
+def phase_check(phase, cfg, project, root, answer, documents=None):
     paths = []
     result = {}
 
@@ -118,8 +122,12 @@ def phase_check(phase, cfg, project, root, answer):
         require(text, f'Empty report: {path}')
         return text
 
+    findings = read(REVIEW) if documents and phase in ('2', '3') else []
     if phase == '0':
         require(answer == 'approved', 'Record FAE approval of the configuration')
+        documents = planning_docs.inventory(cfg, OUT, run)
+        save(DOCUMENTS, documents)
+        paths.append(DOCUMENTS)
         run('fpoc.py', 'env', '--config', CONFIG)
         run('fpoc.py', 'inputs', 'sdk', 'build', '--sdk', root)
         idx = inputs_sdk.load_sdk_index(str(OUT))
@@ -131,6 +139,8 @@ def phase_check(phase, cfg, project, root, answer):
         save(OUT / 'analysis/feature_inventory.json', {'features': cfg['features']})
     elif phase == '1':
         analysis = OUT / 'analysis'
+        if documents:
+            planning_docs.check_review(documents, artifact('document_review', analysis))
         features = artifact('feature_inventory', analysis)
         require(features['features'] == cfg['features'], 'Requirements changed')
         items = artifact('hardware_inventory', analysis)['items']
@@ -149,11 +159,17 @@ def phase_check(phase, cfg, project, root, answer):
             paths.append(OUT / 'unverified_facts.md')
     elif phase == '2':
         text = report('feasibility.md')
+        for row in findings:
+            require(f"[{row['id']}]" in text, f"Address [{row['id']}] in feasibility.md")
         verdict = re.findall(r'^Verdict: (.+)$', text, re.M)
         require(verdict in (['FEASIBLE'], ['FEASIBLE WITH MITIGATIONS']), 'Resolve feasibility first')
     elif phase == '3':
         plan = artifact('application_plan')
         coverage(plan['features'], cfg['features'])
+        trace = planning_docs.trace(documents or [], findings, plan['features'])
+        if trace:
+            TRACE.write_text(trace + '\n', encoding='utf-8')
+            paths.append(TRACE)
         idx = inputs_sdk.load_sdk_index(str(OUT))
         require(any(ex['path'] == plan['baseline'] and inputs_sdk.supports(idx, ex, cfg['target']['board'])
                     for ex in idx['examples']), 'Select a board-supported example')
@@ -171,7 +187,10 @@ def phase_check(phase, cfg, project, root, answer):
         known = {(row['pin'], row['net']) for row in connections}
         require(all((row['to_pin'], row['net']) in known for row in mapping),
                 'Pin plan lacks matching board evidence')
-        report('fpoc_plan.md')
+        plan_text = report('fpoc_plan.md')
+        if documents:
+            require(TRACE.read_text(encoding='utf-8').strip() in plan_text,
+                    'Include output/document_decisions.md verbatim in fpoc_plan.md')
         require(answer == 'approved', 'Record plan approval including mitigations and unverified facts')
     elif phase == '5':
         for name in ('CMakeLists.txt', 'CMakePresets.json', 'mcux_include.json'):
@@ -239,9 +258,16 @@ def execute(args):
             require(args.phase in done, 'Choose a completed phase to reopen')
             events.append(j.append('reopen', args.phase))
             done = journal.completed(events)
+        documents = []
         for key, value in done.items():
             verify_files(value['files'])
             if key == '0':
+                # Runs approved before document collection retain their original scope.
+                if str(DOCUMENTS) in value['files']:
+                    documents = read(DOCUMENTS)
+                    require(planning_docs.sources(cfg) == [d['path'] for d in documents],
+                            'Planning document list changed. Reopen phase 0')
+                    verify_files({d['path']: d['sha256'] for d in documents})
                 require(value['sdk'] == journal.sdk_fingerprint(root), 'SDK changed. Reopen phase 0')
             if key == '7':
                 require(value['tree'] == journal.tree_hash(project, True), 'Project changed. Reopen phase 7')
@@ -249,7 +275,7 @@ def execute(args):
         phase = state['next_phase']
         if args.action == 'advance':
             require(args.phase == phase, 'Expected phase ' + phase)
-            result = phase_check(phase, cfg, project, root, args.approval)
+            result = phase_check(phase, cfg, project, root, args.approval, documents)
             j.append('phase.end', phase, result)
             state = read(j.state_path)
         print(json.dumps(state, indent=2))

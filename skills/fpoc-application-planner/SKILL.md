@@ -15,3 +15,8 @@ Write output/application_plan.json to references/application_plan.schema.json.
 Use the indexed path for baseline, for example examples/demo_apps/hello_world. List every feature
 ID once, its SDK component, project file and implementation approach, and a measurable test.
 Raise unavailable functionality before implementation. Never silently reduce an acceptance criterion.
+
+When the approved planning inventory contains documents, read output/analysis/document_review.json
+and the cited pages before choosing a baseline. Apply each finding to the affected features
+and tests. Record the rationale in each feature's document_decisions map keyed by finding ID,
+including reasons for any no-change decisions. Follow the Phase 3 instructions in fpoc.

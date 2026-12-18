@@ -7,11 +7,15 @@ documents, code and approvals according to [the skill](../skills/fpoc/SKILL.md).
 ```sh
 F=/path/to/skills/fpoc/scripts/fpoc.py
 python "$F" config draft --board frdmmcxn947 --core cm33_core0 --sdk /path/to/mcuxsdk \
-  --demo-name console --feature greeting "Print a greeting at startup" "Observe Hello World on UART after reset"
+  --demo-name console --feature greeting "Print a greeting at startup" "Observe Hello World on UART after reset" \
+  --document documents/customer.md --document documents/board
 python "$F" config write
 python "$F" config sdk-check --config fpoc_config.json
 ```
 
+Replace the example paths with your files or folders. If you have no documents, replace
+both --document options with --no-documents. The agent asks during Phase 0 and records
+your choice in inputs.planning_docs. See [document collection](../skills/fpoc/references/inputs.md).
 Repeat --feature for multiple behaviors. Review the draft before writing it. Both commands
 refuse overwrites. The configuration accepts tools, environment, board documents, attached
 hardware, guidelines, indexing, debug budgets and optional memory. See the

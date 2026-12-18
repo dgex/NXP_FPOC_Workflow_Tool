@@ -80,6 +80,15 @@
         "evk_design": {
           "type": "string",
           "pattern": "\\S"
+        },
+        "planning_docs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "description": "Extra planning files or directories. An empty list records that the user has no additional documents."
         }
       },
       "additionalProperties": false

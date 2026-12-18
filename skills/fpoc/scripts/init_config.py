@@ -200,6 +200,9 @@ def main():
     draft.add_argument('--feature', nargs=3, action='append', required=True,
                        metavar=('ID', 'DESCRIPTION', 'ACCEPTANCE'))
     draft.add_argument('--out', default='fpoc_config.draft.json')
+    docs = draft.add_mutually_exclusive_group()
+    docs.add_argument('--document', action='append', help='Planning file or folder, repeat as needed')
+    docs.add_argument('--no-documents', action='store_true', help='User confirmed no extra planning documents')
     write = commands.add_parser('write')
     write.add_argument('--draft', default='fpoc_config.draft.json')
     sdk = commands.add_parser('sdk-check')
@@ -218,9 +221,12 @@ def main():
                         target=dict(board=args.board, core=args.core),
                         inputs=dict(evk_sdk=str(Path(args.sdk).resolve())),
                         features=[dict(id=i, description=d, acceptance=a) for i, d, a in args.feature])
-            for name, folder in [('target_docs', 'target_board_docs'), ('requirements', 'requirements')]:
-                if Path(folder).is_dir():
-                    data['inputs'][name] = folder
+            if args.document or args.no_documents:
+                data['inputs']['planning_docs'] = args.document or []
+            if not args.no_documents:
+                for name, folder in [('target_docs', 'target_board_docs'), ('requirements', 'requirements')]:
+                    if Path(folder).is_dir():
+                        data['inputs'][name] = folder
             dest = args.out
         else:
             data, dest = read(args.draft), CONFIG_NAME

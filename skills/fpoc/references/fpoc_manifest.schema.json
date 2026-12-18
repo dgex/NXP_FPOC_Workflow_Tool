@@ -73,6 +73,15 @@
               "test": {
                 "type": "string",
                 "pattern": "\\S"
+              },
+              "document_decisions": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "description": "Map each applicable finding ID to its effect on this feature or its test."
               }
             },
             "additionalProperties": false

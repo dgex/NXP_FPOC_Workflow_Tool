@@ -40,11 +40,21 @@ class SDKBuild(unittest.TestCase):
         def phase(number, *options):
             return invoke('workflow', 'advance', str(number), *options)
 
+        with_docs = board == 'frdmmcxn947'
+        spec = cwd / 'customer requirements.md'
+        if with_docs:
+            spec.write_text('Print the greeting on the debug UART after reset.')
         invoke('config', 'draft', '--board', board, '--core', core, '--sdk', str(Path(SDK).resolve()),
-               '--demo-name', 'console', '--feature', 'uart', 'Print greeting', 'Observe hello world.')
+               '--demo-name', 'console', '--feature', 'uart', 'Print greeting', 'Observe hello world.',
+               *(['--document', spec.name] if with_docs else ['--no-documents']))
         invoke('config', 'write')
         invoke('workflow', 'start', '--accept-notice')
         phase(0, '--approval', 'approved')
+        if with_docs:
+            doc = json.loads((out / 'analysis/planning_documents.json').read_text())[0]
+            review = out / 'analysis/document_review.json'
+            review.write_text(json.dumps([dict(id='D1', doc=doc['id'], page=1,
+                                               finding='Use debug UART after reset')]))
         evidence = 'SDK demo_apps/hello_world/pin_mux.c'
         save('analysis/hardware_inventory', items=[dict(board='target', kind='debug', name='UART',
              present=True, reliability='structured', evidence=evidence)])
@@ -53,16 +63,26 @@ class SDKBuild(unittest.TestCase):
         save('analysis/net_pin_map', connections=[dict(pin=p['to_pin'], net=p['net'],
              reliability='structured', evidence=evidence) for p in pins])
         phase(1)
-        (out / 'feasibility.md').write_text('Software fixture only\nVerdict: FEASIBLE')
+        (out / 'feasibility.md').write_text(('[D1] Board exposes debug UART.\n' if with_docs else '')
+                                           + 'Software fixture only\nVerdict: FEASIBLE')
         phase(2)
         plan = dict(baseline='examples/demo_apps/hello_world', features=[dict(id='uart',
                     component='debug_console', implementation='hello_world.c', test='Read UART')])
+        if with_docs:
+            save('application_plan', **plan)
+            self.assertIn('Missing planning decisions', invoke('workflow', 'advance', '3', fail=True))
+            plan['features'][0]['document_decisions'] = {'D1': 'Use hello_world on the debug console at boot.'}
         save('application_plan', **plan)
         phase(3)
         save('fpoc_manifest', target=dict(board=board, core=core), application=plan,
              board_map=dict(pin_map=pins, clock_map=[dict(config=boot, target=dict(id=clock, hz=hz, core=True))]),
              capability_gaps=[], assumptions=['Software fixture'])
         (out / 'fpoc_plan.md').write_text('Build the SDK greeting')
+        if with_docs:
+            self.assertIn('document_decisions.md', invoke('workflow', 'advance', '4', '--approval', 'approved', fail=True))
+            trace = (out / 'document_decisions.md').read_text(encoding='utf-8')
+            self.assertIn(spec.name, trace)
+            (out / 'fpoc_plan.md').write_text('Build the SDK greeting\n' + trace, encoding='utf-8')
         phase(4, '--approval', 'approved')
         invoke(script='scaffold_console.py')
         phase(5)

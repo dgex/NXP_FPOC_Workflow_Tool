@@ -20,6 +20,8 @@ feasibility verdict cannot be produced from only one side. If either is missing,
 for it rather than guessing a limit or a footprint.
 
 - Read fpoc_config.json, output/analysis/feature_inventory.json, hardware_inventory.json and net_pin_map.json.
+- For an FPOC run with approved planning documents, read output/analysis/document_review.json.
+  Check the cited pages and address each finding by ID (for example [D1]) in feasibility.md.
 - `EVK_SDK` - REQUIRED: the target MCU's EVK SDK (linker scripts + board files = AVAILABLE side).
 - Target documentation set (`TARGET_DOCS` / `EVK_DESIGN`) and SoC datasheet/part number. The
   board name / SoC part number is the lookup key for the `chipdocs` MCP server (see "Verify the
