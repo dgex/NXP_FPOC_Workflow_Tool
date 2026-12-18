@@ -1,4 +1,4 @@
-# FPOC 1.0.2 release
+# FPOC 1.0.3 release
 
 The package contains the seven sibling skills, host installer, guides, NXP license and AI addendum,
 original SPDX document, adapted SPDX inventory and SHA256SUMS. Board SDKs, device family packs,
@@ -9,7 +9,7 @@ From a clean repository checkout, run the regression suite below and build the r
 ```sh
 python tools/package.py
 cd dist
-sha256sum -c NXP_FPOC_Workflow_Tool-1.0.2.zip.sha256
+sha256sum -c NXP_FPOC_Workflow_Tool-1.0.3.zip.sha256
 ```
 
 After extracting the archive, change to its root and run `sha256sum -c SHA256SUMS`.
