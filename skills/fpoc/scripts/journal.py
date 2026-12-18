@@ -14,6 +14,7 @@ import os
 import platform
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -108,7 +109,7 @@ def is_link(path):
         attrs = getattr(os.lstat(path), "st_file_attributes", 0)
     except OSError:
         return False
-    return bool(attrs & REPARSE_POINT)
+    return bool(attrs & stat.FILE_ATTRIBUTE_REPARSE_POINT)
 
 
 def tree_hash(project_dir, skip_links=False):
