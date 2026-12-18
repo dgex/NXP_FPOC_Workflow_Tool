@@ -21,7 +21,7 @@ import uuid
 
 SCHEMA_VERSION = "1.0"
 GENESIS = "0" * 64
-PHASES = ["0", "1", "2", "3", "4", "5", "6", "6.5", "7", "7.5", "8", "9"]
+PHASES = ["0", "1", "2", "3", "4", "5", "6", "7", "7.5", "8", "9"]
 LINK_DIR_NAMES = ("__repo__",)  # the link to the read-only EVK SDK of a freestanding project
 ACTOR_RE = re.compile(r"^(main|worker:[a-z][a-z0-9_-]{1,30})$")
 CURRENT_ACTOR = None  # set by main() for the length of one command
@@ -331,10 +331,12 @@ class Journal(object):
 def completed(events):
     phases = {}
     for event in events:
-        if event['type'] == 'phase.end':
+        if event['type'] == 'phase.end' and event['phase'] in PHASES:
             phases[event['phase']] = event['payload']
         elif event['type'] == 'reopen':
-            for phase in PHASES[PHASES.index(event['phase']):]:
+            # A legacy reopen still invalidates all later work.
+            start = '7' if event['phase'] == '6.5' else event['phase']
+            for phase in PHASES[PHASES.index(start):]:
                 phases.pop(phase, None)
     return phases
 
@@ -356,10 +358,7 @@ def run_paths(events):
 
 def derive_state(events, out):
     done = completed(events)
-    # Preserve already accepted legacy firmware until phase 7 is reopened.
-    remaining = [p for p in PHASES if p not in done and not (p == '6.5' and '7' in done)]
-    return dict(next_phase=next(iter(remaining), 'complete'),
-                bringup=done.get('6.5', {}).get('bringup', 'unrecorded'),
+    return dict(next_phase=next((p for p in PHASES if p not in done), 'complete'),
                 completed=list(done), paths=run_paths(events),
                 validation=done.get('7.5', {}).get('validation', 'pending'))
 

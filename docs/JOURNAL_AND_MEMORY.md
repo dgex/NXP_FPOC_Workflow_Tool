@@ -10,7 +10,6 @@ It checks the history, hashes and next phase. See [journal details](../skills/fp
 | SDK example or application architecture | 3 |
 | Pin or clock plan | 4 |
 | Board configuration files | 6 |
-| Baseline register evidence | 6.5 |
 | Firmware | 7 |
 | Hardware evidence for unchanged firmware | 7.5 |
 

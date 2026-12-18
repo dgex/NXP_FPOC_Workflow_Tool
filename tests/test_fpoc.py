@@ -39,6 +39,14 @@ class FpocTests(unittest.TestCase):
     def phase(self, phase, answer=None):
         return w.phase_check(phase, self.cfg, self.project, Path('SDK').resolve(), answer)
 
+    def test_phase_6_leads_directly_to_7(self):
+        events = [dict(type='phase.end', phase=str(i), payload={}) for i in range(7)]
+        self.assertEqual(journal.derive_state(events, w.OUT)['next_phase'], '7')
+        events.extend(dict(type='phase.end', phase=p, payload={}) for p in ('6.5', '7'))
+        self.assertEqual(journal.derive_state(events, w.OUT)['next_phase'], '7.5')
+        events.append(dict(type='reopen', phase='6.5'))
+        self.assertEqual(list(journal.completed(events)), [str(i) for i in range(7)])
+
     def test_single_execution_path(self):
         validate(self.cfg, 'fpoc_config')
         for mode in ('quick', 'full'):
@@ -126,42 +134,6 @@ class FpocTests(unittest.TestCase):
         self.assertEqual(read(j.state_path)['next_phase'], '7')
         self.assertEqual(read(j.state_path)['validation'], 'pending')
         self.assertFalse(journal.milestones_of(j.read()[0]))
-
-    def test_bringup_capture(self):
-        manifest = dict(target=self.cfg['target'], application=dict(baseline='example', features=[
-            dict(id='greeting', component='uart', implementation='main.c', test='Observe')]),
-            board_map=dict(pin_map=[dict(net='TX', to_pin='P0', peripheral='UART', evidence='fixture')],
-                           clock_map=[dict(config='Boot', target=dict(id='Core', hz=150000000))]),
-            assumptions=[], capability_gaps=[], register_checks=[
-                dict(kind='pin', id='P0', register='MUX', mask=112, expected=32, source='fixture'),
-                dict(kind='clock', id='Core', register='SEL', mask=3, expected=1, source='fixture')])
-        w.save(w.OUT / 'fpoc_manifest.json', manifest)
-        image = self.project / 'debug/demo.elf'
-        image.parent.mkdir()
-        image.write_bytes(b'fixture')
-        data = dict(status='captured', target=self.cfg['target'], probe='test', breakpoint='main:42',
-                    sha256=w.digest(image), readings=dict(MUX=160, SEL=1))
-        capture = w.OUT / 'debug/bringup.json'
-        w.save(capture, data)
-        result = self.phase('6.5', 'approved')
-        self.assertEqual(result['bringup'], 'verified')
-        self.assertIn(str(capture), result['files'])
-        for change in [dict(readings=dict(MUX=160)), dict(readings=dict(MUX=0, SEL=1)),
-                       dict(readings=dict(MUX=160, SEL=2)), dict(target={}), dict(sha256='wrong')]:
-            w.save(capture, {**data, **change})
-            with self.assertRaises(ValueError):
-                self.phase('6.5', 'approved')
-        manifest['register_checks'].pop()
-        with self.assertRaises(ValueError):
-            w.register_plan(manifest)
-
-    def test_pending_bringup(self):
-        data = dict(status='pending', reason='No probe')
-        self.assertEqual(w.check_bringup(data, {}, self.project, 'pending-acknowledged'), 'pending')
-        with self.assertRaises(ValueError):
-            w.check_bringup(data, {}, self.project, 'approved')
-        with self.assertRaises(ValueError):
-            w.check_bringup(dict(data, readings={}), {}, self.project, 'pending-acknowledged')
 
     def test_wrong_core_build(self):
         debug = self.project / 'debug'

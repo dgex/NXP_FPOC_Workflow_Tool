@@ -51,13 +51,7 @@ flowchart TD
     H -->|Modify| G
     H -->|Approve| I[Create and build standalone baseline]
     I --> J[Configure and validate pins and clocks]
-    J --> B6{Phase 6.5 - Bring-up available and authorized?}
-    B6 -->|Yes| C6[Run baseline and capture registers after initialization]
-    C6 --> D6{Pin and clock fields match the plan?}
-    D6 -->|No| J
-    D6 -->|FAE confirms match| K[Implement firmware]
-    B6 -->|No| P6[FAE acknowledges pending bring-up]
-    P6 --> K
+    J --> K[Implement firmware]
     K --> L[Build and run firmware checks]
     L -->|Build errors| K
     L -->|Passed| T{Hardware ready and access authorized?}
@@ -78,11 +72,6 @@ flowchart TD
     style O fill:#c8efcf,stroke:#278643,color:#111
 ```
 
-[Phase 6.5](skills/fpoc/references/phases/phase_6_5.md) compares debugger readings with
-approved pin and clock register fields. A mismatch blocks implementation. If a capture
-is unavailable, the FAE can acknowledge the gap. Register checks alone cannot establish
-signal frequency or functional acceptance.
-
 ## Project files
 
 ```text
@@ -97,7 +86,6 @@ demo/
     application_plan.json
     fpoc_plan.md
     fpoc_manifest.json
-    debug/bringup.json          baseline register readings or pending reason
     console/                     standalone firmware, build and README
     validation.md                actual results per requirement
     demonstration.md
