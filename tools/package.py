@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from install import SKILLS, SOURCE, inventory
 
-VERSION = '1.0.1'
+VERSION = '1.0.2'
 NAME = 'NXP_FPOC_Workflow_Tool'
 SBOM = 'SBOM-fpoc.spdx.json'
 UPSTREAM = 'SBOM-board-migrator.spdx.json'
